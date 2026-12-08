@@ -1,16 +1,15 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, TextControl, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { PanelBody, TextControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { BUTTON_VARIANTS, BUTTON_HOVERS, BUTTON_WIDTHS, ALIGNMENTS, DEFAULT_GRADIENT } from '../../../utils/design';
-import { OptionGrid, ProGate, ProTag } from './Shared';
-import { BtnGroup, ColorsControl } from '../../../../../bpl-tools/Components';
-import GradientField from './GradientField';
+import { getOptions, BUTTON_WIDTHS, ALIGNMENTS } from '../../../utils/design';
+import { OptionGrid, PremiumNote, ProSlot } from './Shared';
+import { BtnGroup } from '../../../../../bpl-tools/Components';
 
 const ButtonPreview = ({ type }) => (
 	<span className={`svbBtnPreview svbBp-${type}`}>Aa</span>
 );
 
-const ButtonPanel = ({ design, setSection, hasPro, onProClick }) => {
+const ButtonPanel = ({ design, setSection }) => {
 	const { button } = design;
 
 	return (
@@ -24,21 +23,13 @@ const ButtonPanel = ({ design, setSection, hasPro, onProClick }) => {
 
 			<OptionGrid
 				label={__('Style', 'survey-form-block')}
-				options={BUTTON_VARIANTS.map(v => ({ ...v, preview: <ButtonPreview type={v.value} /> }))}
+				options={getOptions('buttonVariants').map(v => ({ ...v, preview: <ButtonPreview type={v.value} /> }))}
 				value={button.variant}
 				onChange={val => setSection('button', { variant: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
-			{'gradient' === button.variant && hasPro && (
-				<GradientField
-					label={__('Button Gradient', 'survey-form-block')}
-					value={button.gradient || DEFAULT_GRADIENT}
-					onChange={val => setSection('button', { gradient: val })}
-				/>
-			)}
+			<ProSlot name="buttonStyle" design={design} setSection={setSection} />
 
 			<BtnGroup
 				className="mt15"
@@ -69,37 +60,17 @@ const ButtonPanel = ({ design, setSection, hasPro, onProClick }) => {
 
 			<OptionGrid
 				label={__('Hover Effect', 'survey-form-block')}
-				options={BUTTON_HOVERS}
+				options={getOptions('buttonHovers')}
 				value={button.hoverEffect || 'none'}
 				onChange={val => setSection('button', { hoverEffect: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
-			<RangeControl
-						label={__('Transition Speed (ms)', 'survey-form-block')}
-						value={parseInt(button.transition) || 250}
-						onChange={val => setSection('button', { transition: val })}
-						min={0}
-						max={1000}
-						step={25}
-					/>
+			<ProSlot name="buttonHover" design={design} setSection={setSection} />
 
-			<div className="svbPanelDivider">
-				<span>{__('Hover Colours', 'survey-form-block')}</span>
-				{!hasPro && <ProTag />}
-			</div>
-
-			{/* Hover colours are drawn by Survey Form Block Pro. */}
-			<ProGate hasPro={hasPro} onProClick={onProClick}>
-				<ColorsControl
-					className="mb10"
-					label={__('On Hover', 'survey-form-block')}
-					value={button.hoverColors}
-					onChange={val => setSection('button', { hoverColors: val })}
-				/>
-			</ProGate>
+			<PremiumNote>
+				{__('Gradient, Soft and Minimal buttons, Scale, Glow and Slide Fill hover effects, hover colours and the transition speed are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

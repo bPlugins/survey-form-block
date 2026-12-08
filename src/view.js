@@ -6,9 +6,8 @@ import { __ } from '@wordpress/i18n';
 import './style.scss';
 import Style from './Style';
 import Form from './Form';
-import { hasPro as checkPro } from './utils/premium';
 
-const RenderForm = ({ attributes, hasPro }) => {
+const RenderForm = ({ attributes }) => {
 	const { cId, fields } = attributes;
 	const [formData, setFormData] = useState({});
 	const [requireError, setRequireError] = useState(false);
@@ -22,7 +21,7 @@ const RenderForm = ({ attributes, hasPro }) => {
 	});
 
 	return <div className={'svbMainArea'}>
-		<Form postData={postData} fieldsEls={fieldsEls} requireError={requireError} setRequireError={setRequireError} attributes={attributes} formData={formData} setFormData={setFormData} __={__} isBackend={false} hasPro={hasPro} />
+		<Form postData={postData} fieldsEls={fieldsEls} requireError={requireError} setRequireError={setRequireError} attributes={attributes} formData={formData} setFormData={setFormData} __={__} isBackend={false} />
 	</div>;
 };
 
@@ -74,11 +73,10 @@ domReady(() => {
 		// print twice on one page (a shortcode, a duplicated block), so make it
 		// unique per render; it is never stored.
 		const attributes = { ...saved, cId: `${saved.cId || 'svb'}-${surveyFormEle.id}` };
-		const hasPro = checkPro();
 
 		createRoot(surveyFormEle).render(<>
-			<Style attributes={attributes} id={surveyFormEle.id} hasPro={hasPro} />
-			<RenderForm attributes={attributes} hasPro={hasPro} />
+			<Style attributes={attributes} id={surveyFormEle.id} />
+			<RenderForm attributes={attributes} />
 		</>);
 		surveyFormEle?.removeAttribute('data-attributes');
 	});

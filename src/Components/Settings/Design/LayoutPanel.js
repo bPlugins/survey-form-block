@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { LAYOUTS } from '../../../utils/design';
-import { OptionGrid } from './Shared';
+import { getOptions } from '../../../utils/design';
+import { OptionGrid, PremiumNote } from './Shared';
 import { BDevice } from '../../../../../bpl-tools/Components/Deprecated';
 
 /** Tiny wireframe drawn for each layout so the choice reads at a glance. */
@@ -14,8 +14,8 @@ const LayoutPreview = ({ type }) => (
 
 const UNITS = [{ value: 'px', label: 'px' }, { value: 'em', label: 'em' }, { value: 'rem', label: 'rem' }];
 
-const LayoutPanel = ({ design, setDesign, setSection, hasPro, onProClick, device, setDevice }) => {
-	const options = LAYOUTS.map(l => ({ ...l, preview: <LayoutPreview type={l.value} /> }));
+const LayoutPanel = ({ design, setDesign, setSection, device, setDevice }) => {
+	const options = getOptions('layouts').map(l => ({ ...l, preview: <LayoutPreview type={l.value} /> }));
 
 	return (
 		<PanelBody className="bPlPanelBody svbDesignPanel" title={__('Layout', 'survey-form-block')} initialOpen={false}>
@@ -24,8 +24,6 @@ const LayoutPanel = ({ design, setDesign, setSection, hasPro, onProClick, device
 				options={options}
 				value={design.layout}
 				onChange={val => setDesign({ layout: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
@@ -60,6 +58,10 @@ const LayoutPanel = ({ design, setDesign, setSection, hasPro, onProClick, device
 				max={1200}
 				step={4}
 			/>
+
+			<PremiumNote>
+				{__('Floating, Split and Full Width layouts are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

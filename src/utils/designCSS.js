@@ -10,18 +10,18 @@
  * the older per-property controls, while every property the design system does
  * not touch keeps flowing from the original controls untouched.
  *
- * This file draws every design this plugin offers. The Pro designs are drawn by
- * Survey Form Block Pro (a separate download, not part of this plugin) through
- * `svb.design.css.<slot>` filters, called at the exact point the rule used to
- * sit so the cascade order is unchanged. Without Pro every slot yields an empty
- * string, and `resolveDesign()` has already mapped any Pro value saved in a
- * survey to its free equivalent.
+ * This file draws every design this plugin offers. An add-on that registers
+ * more choices (see getOptions() in ./design) draws them through the
+ * `svb.design.css.<slot>` filters, called at the exact point each rule sits so
+ * the cascade order holds. With nothing hooked in every slot yields an empty
+ * string, and `resolveDesign()` has already swapped any value this install
+ * cannot draw for its closest equivalent.
  */
 
 import { applyFilters } from '@wordpress/hooks';
 
 import { getBorderCSS, getBoxCSS, getMultiShadowCSS } from '../../../bpl-tools/utils/getCSS';
-import { getDesign, getThemes, safeOption, LAYOUTS, INPUT_STYLES, BUTTON_VARIANTS, BUTTON_HOVERS, ANIMATIONS, PROGRESS_STYLES, SUCCESS_STYLES, SUCCESS_ANIMATIONS, DIVIDER_STYLES } from './design';
+import { getDesign, getThemes, knownOption } from './design';
 
 /** Every text-like control the block can render. */
 export const TEXT_INPUTS = [
@@ -42,22 +42,22 @@ const TABLET = '@media only screen and (max-width: 1024px)';
 const px = val => (val || 0 === val) && !isNaN(val) ? `${val}px` : val;
 
 /**
- * Helpers handed to premium CSS slots, so the premium build does not need its
- * own copy of them.
+ * Helpers handed to the CSS slots, so whatever hooks in does not need its own
+ * copy of them.
  */
 const tools = { px, getBorderCSS, getBoxCSS, getMultiShadowCSS };
 
 /**
- * Premium CSS for one slot, or an empty string in the free build.
+ * CSS an add-on contributes to one slot, or an empty string when none does.
  *
  * @param {string} slot    Slot name.
  * @param {Object} context Selectors and values the slot needs.
  * @return {string} CSS.
  */
-const proSlot = (slot, context) => applyFilters(`svb.design.css.${slot}`, '', { ...context, tools });
+const cssSlot = (slot, context) => applyFilters(`svb.design.css.${slot}`, '', { ...context, tools });
 
 /**
- * Card styling shared by the Card layout and the premium Floating layout.
+ * Card styling for the Card layout, also handed to the layout slot.
  *
  * @param {string} item Field item selector.
  * @return {string} CSS.
@@ -76,47 +76,36 @@ const cardSurfaceCSS = item => `
 
 
 /**
- * Resolves the design values this build can draw.
+ * Resolves the design values this install can draw.
  *
- * A survey designed with Survey Form Block Pro may hold choices only Pro can
- * draw. Without Pro each of those falls back to its closest free equivalent
+ * A stored value nothing here draws - saved by a newer version, or by an
+ * add-on that is no longer active - falls back to its closest equivalent
  * instead of rendering nothing, and no saved attribute is discarded.
  *
  * @param {Object} design Raw design attribute.
- * @param {boolean} hasPro Whether Survey Form Block Pro is loaded.
  * @return {Object} Design object with safe values.
  */
-export const resolveDesign = (design, hasPro = false) => {
+export const resolveDesign = design => {
 	const d = getDesign(design);
-
-	if (hasPro) {
-		return d;
-	}
-
-	const themeIsPro = Boolean(getThemes().find(t => t.name === d.theme)?.pro);
 
 	return {
 		...d,
-		// A Pro theme's colours already live in the normal attributes, so only the
-		// decorative variable layer is withheld.
-		theme: themeIsPro ? 'classic' : d.theme,
-		layout: safeOption(LAYOUTS, d.layout, false, 'card'),
-		inputStyle: safeOption(INPUT_STYLES, d.inputStyle, false, 'outlined'),
-		card: { ...d.card, hoverEffect: 'none' },
+		theme: getThemes().some(t => t.name === d.theme) ? d.theme : 'classic',
+		layout: knownOption('layouts', d.layout, 'card'),
+		inputStyle: knownOption('inputStyles', d.inputStyle, 'outlined'),
 		button: {
 			...d.button,
-			variant: safeOption(BUTTON_VARIANTS, d.button.variant, false, 'filled'),
-			hoverEffect: safeOption(BUTTON_HOVERS, d.button.hoverEffect, false, 'lift')
+			variant: knownOption('buttonVariants', d.button.variant, 'filled'),
+			hoverEffect: knownOption('buttonHovers', d.button.hoverEffect, 'lift')
 		},
-		background: { ...d.background, enable: false },
-		animation: { ...d.animation, type: safeOption(ANIMATIONS, d.animation.type, false, 'fade') },
-		progress: { ...d.progress, style: safeOption(PROGRESS_STYLES, d.progress.style, false, 'linear') },
+		animation: { ...d.animation, type: knownOption('animations', d.animation.type, 'fade') },
+		progress: { ...d.progress, style: knownOption('progressStyles', d.progress.style, 'linear') },
 		success: {
 			...d.success,
-			style: safeOption(SUCCESS_STYLES, d.success.style, false, 'card'),
-			animation: safeOption(SUCCESS_ANIMATIONS, d.success.animation, false, 'fade')
+			style: knownOption('successStyles', d.success.style, 'card'),
+			animation: knownOption('successAnimations', d.success.animation, 'fade')
 		},
-		divider: { ...d.divider, style: safeOption(DIVIDER_STYLES, d.divider.style, false, 'solid') }
+		divider: { ...d.divider, style: knownOption('dividerStyles', d.divider.style, 'solid') }
 	};
 };
 
@@ -182,7 +171,7 @@ const layoutCSS = (root, design) => {
 	}
 
 	// Floating, Split and Full Width.
-	css += proSlot('layout', { root, design, form, item, cardSurfaceCSS });
+	css += cssSlot('layout', { root, design, form, item, cardSurfaceCSS });
 
 	// Column stacking breakpoint, overriding the hard-coded 768px baseline.
 	const bp = parseInt(stackBreakpoint) || 768;
@@ -204,10 +193,10 @@ const layoutCSS = (root, design) => {
 	return css;
 };
 
-/** The question card designer is premium in full. */
-const cardCSS = (root, design, hasPro) => proSlot('card', { root, design, hasPro });
+/** Question cards are drawn entirely through the card slot. */
+const cardCSS = (root, design) => cssSlot('card', { root, design });
 
-const inputCSS = (root, design, hasPro) => {
+const inputCSS = (root, design) => {
 	const { inputStyle, input } = design;
 	const area = `${root} .svbMainArea .fieldItem .fieldArea`;
 	const sel = TEXT_INPUTS.map(s => `${area} ${s}`).join(', ');
@@ -215,10 +204,9 @@ const inputCSS = (root, design, hasPro) => {
 	const hoverSel = TEXT_INPUTS.map(s => `${area} ${s}:hover:not(:focus)`).join(', ');
 	const placeholderSel = TEXT_INPUTS.map(s => `${area} ${s}::placeholder`).join(', ');
 
-	// A custom focus colour is a premium control.
-	const focus = applyFilters('svb.design.inputFocus', 'var(--svb-input-focus, #4527a4)', { design, hasPro });
+	const focus = applyFilters('svb.design.inputFocus', 'var(--svb-input-focus, #4527a4)', { design });
 	const ring = false === input?.focusRing ? '' : `box-shadow: 0 0 0 3px var(--svb-input-focus-ring, rgba(69, 39, 164, .15));`;
-	const context = { root, design, input, hasPro, area, sel, focusSel, hoverSel, placeholderSel, focus };
+	const context = { root, design, input, area, sel, focusSel, hoverSel, placeholderSel, focus };
 
 	let css = `
 		${sel} { transition: border-color var(--svb-transition, .2s) ease, box-shadow var(--svb-transition, .2s) ease, background-color var(--svb-transition, .2s) ease; }
@@ -229,9 +217,13 @@ const inputCSS = (root, design, hasPro) => {
 		${root} .svbMainArea .fieldItem .fieldArea input[type=range] { accent-color: var(--svb-accent, #4527a4); }
 	`;
 
-	// Placeholder colour, field background and corner radius are premium controls.
+	// Placeholder colour and field background come through slots.
 	css += applyFilters('svb.design.css.inputPlaceholder', `${placeholderSel} { color: var(--svb-placeholder, inherit); }`, { ...context, tools });
-	css += proSlot('inputExtras', context);
+	css += cssSlot('inputExtras', context);
+
+	if (input?.radius) {
+		css += `${sel} { border-radius: ${px(input.radius)}; }`;
+	}
 
 	switch (inputStyle) {
 		case 'outlined':
@@ -242,20 +234,21 @@ const inputCSS = (root, design, hasPro) => {
 			break;
 
 		default:
-			// Filled, Underline, Rounded and Floating Label.
-			css += proSlot('inputStyle', context);
+			// Any other registered input style.
+			css += cssSlot('inputStyle', context);
 			break;
 	}
 
 	return css;
 };
 
-const buttonCSS = (root, design, hasPro) => {
+const buttonCSS = (root, design) => {
 	const { button } = design;
 	const btn = `${root} .subBtn`;
 	const area = `${root} .subBtnArea`;
-	const speed = `${parseInt(button.transition) || 250}ms`;
-	const context = { root, design, button, hasPro, btn, area, speed };
+	// The transition speed is a Survey Form Block Pro setting.
+	const speed = applyFilters('svb.design.buttonSpeed', '250ms', { design });
+	const context = { root, design, button, btn, area, speed };
 
 	let css = `
 		${root} { --svb-transition: ${speed}; }
@@ -290,13 +283,13 @@ const buttonCSS = (root, design, hasPro) => {
 			break;
 
 		default:
-			// Gradient, Soft and Minimal.
-			css += proSlot('buttonVariant', context);
+			// Any other registered button style.
+			css += cssSlot('buttonVariant', context);
 			break;
 	}
 
-	// Hover colours are a premium control.
-	css += proSlot('buttonHoverColors', context);
+	// Hover colours come through a slot.
+	css += cssSlot('buttonHoverColors', context);
 
 	switch (button.hoverEffect) {
 		case 'lift':
@@ -304,16 +297,16 @@ const buttonCSS = (root, design, hasPro) => {
 			break;
 
 		default:
-			// Scale, Glow and Slide Fill.
-			css += proSlot('buttonHover', context);
+			// Any other registered hover effect.
+			css += cssSlot('buttonHover', context);
 			break;
 	}
 
 	return css;
 };
 
-/** The survey backdrop is premium in full. */
-const backgroundCSS = (root, design, hasPro) => proSlot('background', { root, design, hasPro });
+/** The backdrop around the survey is drawn entirely through its slot. */
+const backgroundCSS = (root, design) => cssSlot('background', { root, design });
 
 const animationCSS = (root, design) => {
 	const { animation } = design;
@@ -322,8 +315,8 @@ const animationCSS = (root, design) => {
 		return '';
 	}
 
-	const duration = parseInt(animation.duration) || 500;
-	const stagger = parseInt(animation.stagger) || 0;
+	// Duration and stagger are Survey Form Block Pro settings.
+	const { duration, stagger } = { duration: 500, stagger: 0, ...applyFilters('svb.design.animationTiming', {}, { design }) };
 	const item = `${root} .svbMainArea .mainFieldArea .fieldItem`;
 
 	return `
@@ -340,7 +333,7 @@ const animationCSS = (root, design) => {
 	`;
 };
 
-const progressCSS = (root, design, hasPro) => {
+const progressCSS = (root, design) => {
 	const { progress } = design;
 
 	if (!progress?.enable) {
@@ -348,25 +341,25 @@ const progressCSS = (root, design, hasPro) => {
 	}
 
 	const wrap = `${root} .svbProgressArea`;
-	// The gradient fill is a premium progress style.
-	const fill = applyFilters('svb.design.progressFill', progress.color || 'var(--svb-accent, #4527a4)', { design, hasPro });
-	const track = progress.trackColor || 'var(--svb-progress-track, rgba(15, 23, 42, .10))';
-	const height = px(progress.height) || '6px';
+	// The theme's accent on its usual track. Colours and thickness are Survey
+	// Form Block Pro settings.
+	const fill = applyFilters('svb.design.progressFill', 'var(--svb-accent, #4527a4)', { design });
+	const track = applyFilters('svb.design.progressTrack', 'var(--svb-progress-track, rgba(15, 23, 42, .10))', { design });
+	const height = applyFilters('svb.design.progressHeight', '6px', { design });
 
 	return `
 		${wrap} { --svb-progress-fill: ${fill}; --svb-progress-track: ${track}; --svb-progress-height: ${height}; }
 		${wrap} .svbProgressLabel { color: var(--svb-muted, inherit); }
-	` + proSlot('progress', { root, design, hasPro, wrap });
+	` + cssSlot('progress', { root, design, wrap });
 };
 
-const successCSS = (root, design, hasPro) => {
+const successCSS = (root, design) => {
 	const { success } = design;
 	const wrap = `${root} .successArea`;
 
 	let css = `${wrap} .svbSuccessIcon { color: ${success.iconColor || 'var(--svb-success-color, currentColor)'}; }`;
 
-	// A panel background is a premium control.
-	css += proSlot('successBg', { root, design, hasPro, wrap });
+	css += cssSlot('successBg', { root, design, wrap });
 
 	if ('none' !== success.animation) {
 		const anim = `svbSuccess-${success.animation}`;
@@ -379,7 +372,7 @@ const successCSS = (root, design, hasPro) => {
 	return css;
 };
 
-const detailCSS = (root, design, hasPro) => {
+const detailCSS = (root, design) => {
 	const { divider, label } = design;
 	const section = `${root} .svbSectionDivider`;
 	let css = '';
@@ -399,8 +392,7 @@ const detailCSS = (root, design, hasPro) => {
 	if ('none' === divider?.style) {
 		css += `${line} { display: none; }`;
 	} else {
-		// The gradient rule is a premium divider style.
-		css += proSlot('dividerLine', { root, design, hasPro, line, thickness }) || `${line} { border-top: ${thickness} ${divider?.style || 'solid'} ${color}; }`;
+		css += cssSlot('dividerLine', { root, design, line, thickness }) || `${line} { border-top: ${thickness} ${divider?.style || 'solid'} ${color}; }`;
 	}
 
 	// The asterisk is an SVG with a baked-in red fill and the badge carries its
@@ -424,24 +416,23 @@ const detailCSS = (root, design, hasPro) => {
 /**
  * @param {Object} attributes Full block attributes.
  * @param {string} id Instance wrapper id (without `#`).
- * @param {boolean} hasPro Whether Pro is active.
  * @return {string} Scoped CSS for the design system.
  */
-export const getDesignCSS = (attributes, id, hasPro = false) => {
-	const design = resolveDesign(attributes?.design, hasPro);
+export const getDesignCSS = (attributes, id) => {
+	const design = resolveDesign(attributes?.design);
 	const root = `#${id}`;
 
 	return [
-		themeVarsCSS(root, design, hasPro),
+		themeVarsCSS(root, design),
 		layoutCSS(root, design),
-		cardCSS(root, design, hasPro),
-		inputCSS(root, design, hasPro),
-		buttonCSS(root, design, hasPro),
-		backgroundCSS(root, design, hasPro),
+		cardCSS(root, design),
+		inputCSS(root, design),
+		buttonCSS(root, design),
+		backgroundCSS(root, design),
 		animationCSS(root, design),
-		progressCSS(root, design, hasPro),
-		successCSS(root, design, hasPro),
-		detailCSS(root, design, hasPro)
+		progressCSS(root, design),
+		successCSS(root, design),
+		detailCSS(root, design)
 	].filter(Boolean).join('\n');
 };
 

@@ -159,37 +159,21 @@ svb_assert_same('a destination for an unregistered service is ignored',
 
 $reset();
 
-/* ---------- routing by RSVP answer ---------- */
-
-require_once dirname(__DIR__, 2) . '/includes/Rsvp.php';
+/* ---------- settings an add-on keeps on a destination ---------- */
 
 $reset();
-$routed = BPSVB_Notify_Destinations::save([
-    'channel' => 'slack',
-    'config' => ['url' => $slackUrl],
-    'rsvpStatuses' => ['going', 'waitlist', 'nonsense', 'going'],
-]);
+$kept = BPSVB_Notify_Destinations::save(['channel' => 'slack', 'config' => ['url' => $slackUrl]]);
 
-svb_assert_same('routing: unknown answers are dropped and duplicates collapsed', $routed['rsvp_statuses'], ['going', 'waitlist']);
+// Something this plugin does not know about, stored on the destination.
+$stored = BPSVB_Notify_Destinations::all();
+$stored[0]['addon_setting'] = ['kept'];
+$GLOBALS['svb_options'][BPSVB_Notify_Destinations::KEY] = $stored;
 
-// Every save before this feature existed sent no narrowing at all. Treating
-// "absent" as "clear" would have silently widened a destination each time it
-// was edited - which is how the survey narrowing beside it had been behaving.
-$again = BPSVB_Notify_Destinations::save(['id' => $routed['id'], 'channel' => 'slack', 'config' => ['url' => $slackUrl]]);
-svb_assert_same('routing: a save that does not mention it leaves the narrowing alone', $again['rsvp_statuses'], ['going', 'waitlist']);
+$resaved = BPSVB_Notify_Destinations::save(['id' => $kept['id'], 'channel' => 'slack', 'label' => 'Renamed', 'config' => ['url' => $slackUrl]]);
+svb_assert_same('a setting this plugin does not know about survives a save', $resaved['addon_setting'], ['kept']);
+svb_assert_same('while the settings it does know are updated', $resaved['label'], 'Renamed');
+svb_assert_same('the admin screen is not told about it', isset(BPSVB_Notify_Destinations::forAdmin()[0]['addon_setting']), false);
+svb_assert_same('this plugin stores no RSVP routing of its own', isset(BPSVB_Notify_Destinations::save(['channel' => 'slack', 'config' => ['url' => $slackUrl], 'rsvpStatuses' => ['going']])['rsvp_statuses']), false);
 
-$cleared = BPSVB_Notify_Destinations::save(['id' => $routed['id'], 'channel' => 'slack', 'config' => ['url' => $slackUrl], 'rsvpStatuses' => []]);
-svb_assert_same('routing: an empty list sent on purpose does clear it', $cleared['rsvp_statuses'], []);
-
-$all = BPSVB_Notify_Destinations::save([
-    'id' => $routed['id'],
-    'channel' => 'slack',
-    'config' => ['url' => $slackUrl],
-    'rsvpStatuses' => ['going', 'not_going', 'maybe', 'waitlist'],
-]);
-svb_assert_same('routing: every answer ticked is stored as no narrowing at all', $all['rsvp_statuses'], []);
-
-svb_assert_same('routing: the admin screen is told about it, without credentials', BPSVB_Notify_Destinations::forAdmin()[0]['rsvpStatuses'], []);
-svb_assert_same('routing: and the credential still never leaves the server', isset(BPSVB_Notify_Destinations::forAdmin()[0]['config']), false);
 
 $reset();

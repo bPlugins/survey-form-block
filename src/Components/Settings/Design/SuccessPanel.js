@@ -1,13 +1,14 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl, RangeControl } from '@wordpress/components';
 
-import { SUCCESS_STYLES, SUCCESS_ANIMATIONS } from '../../../utils/design';
+import { getOptions } from '../../../utils/design';
 import { SUCCESS_ICON_OPTIONS, getIcon } from '../../../utils/svbIcons';
-import { OptionGrid, ProGate, ProTag } from './Shared';
+import { OptionGrid, PremiumNote, ProSlot } from './Shared';
 import { ColorControl } from '../../../../../bpl-tools/Components';
 
-const SuccessPanel = ({ design, setSection, form, updateObject, hasPro, onProClick }) => {
+const SuccessPanel = ({ design, setSection, form, updateObject }) => {
 	const { success } = design;
+	const styles = getOptions('successStyles');
 
 	const iconOptions = SUCCESS_ICON_OPTIONS.map(o => ({
 		value: o.value,
@@ -32,12 +33,10 @@ const SuccessPanel = ({ design, setSection, form, updateObject, hasPro, onProCli
 
 			<OptionGrid
 				label={__('Presentation', 'survey-form-block')}
-				options={SUCCESS_STYLES}
+				options={styles}
 				value={success.style}
 				onChange={val => setSection('success', { style: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
-				help={__('“Replace Form” swaps the questions for the thank-you panel on the frontend.', 'survey-form-block')}
+				help={styles.some(o => 'replace' === o.value) ? __('“Replace Form” swaps the questions for the thank-you panel on the frontend.', 'survey-form-block') : ''}
 			/>
 
 			<OptionGrid
@@ -45,8 +44,6 @@ const SuccessPanel = ({ design, setSection, form, updateObject, hasPro, onProCli
 				options={iconOptions}
 				value={success.icon}
 				onChange={val => setSection('success', { icon: val })}
-				hasPro={true}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
@@ -68,27 +65,21 @@ const SuccessPanel = ({ design, setSection, form, updateObject, hasPro, onProCli
 
 			<div className="svbPanelDivider">
 				<span>{__('Motion & Surface', 'survey-form-block')}</span>
-				{!hasPro && <ProTag />}
 			</div>
 
 			<OptionGrid
 				label={__('Animation', 'survey-form-block')}
-				options={SUCCESS_ANIMATIONS}
+				options={getOptions('successAnimations')}
 				value={success.animation}
 				onChange={val => setSection('success', { animation: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
-			<ProGate hasPro={hasPro} onProClick={onProClick}>
-				<ColorControl
-					className="mb10"
-					label={__('Panel Background', 'survey-form-block')}
-					value={success.bg}
-					onChange={val => setSection('success', { bg: val })}
-				/>
-			</ProGate>
+			<ProSlot name="successPanel" design={design} setSection={setSection} />
+
+			<PremiumNote>
+				{__('Banner and Replace Form presentations, Pop, Scale and Slide Up animations, and a panel background colour are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

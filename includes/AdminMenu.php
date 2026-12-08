@@ -46,9 +46,6 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                 // CSV download; see includes/Export.php.
                 'exportUrl' => admin_url('admin-post.php'),
                 'exportNonce' => wp_create_nonce('svb_export_csv'),
-                // Pro features that are installed, so their screens are drawn
-                // instead of a note about them. Empty without Survey Form Block Pro.
-                'proFeatures' => class_exists('BPSVB_Pro') ? BPSVB_Pro::features() : [],
                 'pricingUrl' => class_exists('BPSVB_Pro') ? BPSVB_Pro::pricingUrl() : '',
                 // Response emails; see includes/Notifications.php.
                 'notify' => [
@@ -105,7 +102,6 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                 'destinations' => BPSVB_Notify_Destinations::forAdmin(),
                 'status' => class_exists('BPSVB_Notify_Log') ? BPSVB_Notify_Log::latest() : [],
                 'trouble' => class_exists('BPSVB_Notify_Log') ? BPSVB_Notify_Log::trouble() : null,
-                'proFeatures' => class_exists('BPSVB_Pro') ? BPSVB_Pro::features() : [],
                 'nonce' => wp_create_nonce(BPSVB_Notify_Ajax::ACTION),
             ];
         }

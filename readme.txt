@@ -88,12 +88,13 @@ Survey Form Block Pro is a separate download from bPlugins. It adds an advanced 
 - **Floating**, **Split** and **Full-Width** survey layouts
 - Question card designer — background or gradient, border, radius, shadow, padding and hover states
 - **Filled**, **Underline**, **Rounded** and **Floating Label** input styles, plus focus color, field background and placeholder color
-- **Gradient**, **Soft** and **Minimal** button styles with scale, glow and slide-fill hovers, and hover colours
-- Slide, scale and reveal entrance animations
-- **Gradient**, **Segmented**, **Circular** and **Step-Dot** progress indicators
+- **Gradient**, **Soft** and **Minimal** button styles with scale, glow and slide-fill hovers, hover colours and transition speed
+- Slide, scale and reveal entrance animations, with their duration and stagger
+- **Gradient**, **Segmented**, **Circular** and **Step-Dot** progress indicators, and progress colours and thickness
 - Survey backdrop: gradient, image, readability overlay and glass blur
 - Banner and full-replace success states with pop, scale and slide animations
-- 23 more question icons and a gradient divider
+- An icon on each question, from thirty
+- Dashed, dotted and gradient section dividers
 
 A survey designed with Pro still works without it: its saved Pro choices are kept, and it is drawn with the closest free equivalent instead of breaking.
 
@@ -323,7 +324,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 
 = 1.4.1 - 8 December, 2026 =
 * Changed: Chat notifications have no limit on destinations. Every destination you switch on is sent to;
-* Changed: Progress bar colours and thickness, button transition speed, animation timing, dashed and dotted section dividers, and seven question icons are free for everyone;
+* Changed: The block settings show no locked controls. Where Survey Form Block Pro adds something to a panel - progress colours and thickness, button transition speed, animation timing, dashed and dotted dividers, question icons and the rest - the panel says so in one line;
 * Changed: Nothing in this plugin checks for a licence. Pro features ship only in Survey Form Block Pro, a separate download;
 * Changed: The Demo & Help screen loads nothing from another site until you ask. Its images now ship with the plugin, and the Demos, Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them;
 * Changed: The source code of the compiled scripts is public at github.com/bPlugins/survey-form-block, with build instructions under Source code;

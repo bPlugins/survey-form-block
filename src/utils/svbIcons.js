@@ -4,10 +4,11 @@
  * Deliberately self-contained: the block never loads an external icon font, so
  * icons cost nothing extra at runtime and inherit `currentColor`.
  *
- * This plugin draws the icons below, for success states and questions alike.
- * The other question icon names are listed for the icon picker; their
- * drawings come with Survey Form Block Pro, supplied
- * through the `svb.icon` filter.
+ * This plugin draws the icons below for the success state. Question icons are
+ * a Survey Form Block Pro feature (a separate download): Pro lists them through
+ * `svb.design.questionIcons`, adds the drawings it has beyond these through
+ * `svb.icon`, and supplies the picker. Here that list is empty, so a question
+ * saved with an icon is drawn without one.
  */
 
 import { applyFilters } from '@wordpress/hooks';
@@ -28,16 +29,12 @@ export const SVB_ICONS = {
 	rocket: svg(<><path d="M9 15c-3 1-4 4-4 6 2 0 5-1 6-4" /><path d="M15 9a10 10 0 0 1 6-6 10 10 0 0 1-6 12l-3 1-4-4 1-3a10 10 0 0 1 6-6Z" /><circle cx="15.5" cy="8.5" r="1.4" /></>)
 };
 
-/** Every question icon name, in picker order. */
-export const QUESTION_ICON_NAMES = ['user', 'mail', 'phone', 'link', 'home', 'building', 'calendar', 'clock', 'star', 'heart', 'thumbsUp', 'chat', 'check', 'edit', 'list', 'tag', 'gift', 'cart', 'globe', 'shield', 'lightbulb', 'target', 'chart', 'award', 'book', 'camera', 'music', 'sparkle', 'party', 'rocket'];
+/** The question icons this install draws, in picker order. None without Pro. */
+export const getQuestionIconNames = () => {
+	const names = applyFilters('svb.design.questionIcons', []);
 
-export const ICON_OPTIONS = [
-	{ value: '', label: 'None' },
-	...QUESTION_ICON_NAMES.map(key => ({
-		value: key,
-		label: key.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase())
-	}))
-];
+	return Array.isArray(names) ? names : [];
+};
 
 /** Icons offered for the success state. */
 export const SUCCESS_ICON_OPTIONS = [
@@ -52,3 +49,6 @@ export const SUCCESS_ICON_OPTIONS = [
 ];
 
 export const getIcon = name => SVB_ICONS[name] || applyFilters('svb.icon', null, name);
+
+/** A question's icon, when this install draws question icons. */
+export const getQuestionIcon = name => (name && getQuestionIconNames().includes(name) ? getIcon(name) : null);

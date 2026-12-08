@@ -12,7 +12,7 @@ export const changelogs = [
 		"type": "update",
 		"list": [
 			"<strong>Changed:</strong> Chat notifications have no limit on destinations. Every destination you switch on is sent to.",
-			"<strong>Changed:</strong> Progress bar colours and thickness, button transition speed, animation timing, dashed and dotted section dividers, and seven question icons are free for everyone.",
+			"<strong>Changed:</strong> The block settings show no locked controls. Where Survey Form Block Pro adds something to a panel - progress colours and thickness, button transition speed, animation timing, dashed and dotted dividers, question icons and the rest - the panel says so in one line.",
 			"<strong>Changed:</strong> Nothing in this plugin checks for a licence. Pro features ship only in Survey Form Block Pro, a separate download.",
 			"<strong>Changed:</strong> The Demo &amp; Help screen loads nothing from another site until you ask. Its images now ship with the plugin, and the Demos, Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.",
 			"<strong>Changed:</strong> The source code of the compiled scripts is public at github.com/bPlugins/survey-form-block, with build instructions under Source code.",

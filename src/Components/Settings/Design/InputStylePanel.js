@@ -1,17 +1,16 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { INPUT_STYLES } from '../../../utils/design';
-import { OptionGrid, ProGate, ProTag } from './Shared';
-import { ColorControl } from '../../../../../bpl-tools/Components';
+import { getOptions } from '../../../utils/design';
+import { OptionGrid, PremiumNote, ProSlot } from './Shared';
 
 const InputPreview = ({ type }) => (
 	<span className={`svbInputPreview svbIp-${type}`}><i /></span>
 );
 
-const InputStylePanel = ({ design, setDesign, setSection, hasPro, onProClick }) => {
+const InputStylePanel = ({ design, setDesign, setSection }) => {
 	const { input } = design;
-	const options = INPUT_STYLES.map(o => ({ ...o, preview: <InputPreview type={o.value} /> }));
+	const options = getOptions('inputStyles').map(o => ({ ...o, preview: <InputPreview type={o.value} /> }));
 
 	return (
 		<PanelBody className="bPlPanelBody svbDesignPanel" title={__('Input Style', 'survey-form-block')} initialOpen={false}>
@@ -20,8 +19,6 @@ const InputStylePanel = ({ design, setDesign, setSection, hasPro, onProClick }) 
 				options={options}
 				value={design.inputStyle}
 				onChange={val => setDesign({ inputStyle: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
@@ -42,35 +39,11 @@ const InputStylePanel = ({ design, setDesign, setSection, hasPro, onProClick }) 
 				onChange={val => setSection('input', { focusRing: val })}
 			/>
 
-			<div className="svbPanelDivider">
-				<span>{__('Advanced', 'survey-form-block')}</span>
-				<ProTag />
-			</div>
+			<ProSlot name="inputStyle" design={design} setSection={setSection} />
 
-			<ProGate hasPro={hasPro} onProClick={onProClick}>
-				<>
-					<ColorControl
-						className="mb10"
-						label={__('Field Background', 'survey-form-block')}
-						value={input.bg}
-						onChange={val => setSection('input', { bg: val })}
-					/>
-
-					<ColorControl
-						className="mb10"
-						label={__('Focus Colour', 'survey-form-block')}
-						value={input.focusColor}
-						onChange={val => setSection('input', { focusColor: val })}
-					/>
-
-					<ColorControl
-						className="mb10"
-						label={__('Placeholder Colour', 'survey-form-block')}
-						value={input.placeholderColor}
-						onChange={val => setSection('input', { placeholderColor: val })}
-					/>
-				</>
-			</ProGate>
+			<PremiumNote>
+				{__('Filled, Underline, Rounded and Floating Label fields, and field background, focus and placeholder colours, are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

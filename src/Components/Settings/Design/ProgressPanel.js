@@ -6,18 +6,17 @@
  */
 
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 
-import { PROGRESS_STYLES, PROGRESS_POSITIONS, DEFAULT_GRADIENT } from '../../../utils/design';
-import { OptionGrid } from './Shared';
-import { BtnGroup, ColorControl } from '../../../../../bpl-tools/Components';
-import GradientField from './GradientField';
+import { getOptions, PROGRESS_POSITIONS } from '../../../utils/design';
+import { OptionGrid, PremiumNote, ProSlot } from './Shared';
+import { BtnGroup } from '../../../../../bpl-tools/Components';
 
 const ProgressPreview = ({ type }) => (
 	<span className={`svbProgPreview svbPp-${type}`}><i /><i /><i /></span>
 );
 
-const ProgressPanel = ({ design, setSection, hasPro, onProClick }) => {
+const ProgressPanel = ({ design, setSection }) => {
 	const { progress } = design;
 
 	return (
@@ -32,11 +31,9 @@ const ProgressPanel = ({ design, setSection, hasPro, onProClick }) => {
 			{progress.enable && <>
 				<OptionGrid
 					label={__('Style', 'survey-form-block')}
-					options={PROGRESS_STYLES.map(p => ({ ...p, preview: <ProgressPreview type={p.value} /> }))}
+					options={getOptions('progressStyles').map(p => ({ ...p, preview: <ProgressPreview type={p.value} /> }))}
 					value={progress.style}
 					onChange={val => setSection('progress', { style: val })}
-					hasPro={hasPro}
-					onProClick={onProClick}
 					columns="three"
 				/>
 
@@ -55,40 +52,12 @@ const ProgressPanel = ({ design, setSection, hasPro, onProClick }) => {
 					onChange={val => setSection('progress', { showLabel: val })}
 				/>
 
-				<div className="svbPanelDivider">
-					<span>{__('Progress Colours', 'survey-form-block')}</span>
-				</div>
-
-				<>
-						{/* The gradient fill is drawn by Survey Form Block Pro. */}
-						{'gradient' === progress.style && hasPro
-							? <GradientField
-								label={__('Fill Gradient', 'survey-form-block')}
-								value={progress.gradient || DEFAULT_GRADIENT}
-								onChange={val => setSection('progress', { gradient: val })}
-							/>
-							: <ColorControl
-								className="mb10"
-								label={__('Fill', 'survey-form-block')}
-								value={progress.color}
-								onChange={val => setSection('progress', { color: val })}
-							/>}
-
-						<ColorControl
-							className="mb10"
-							label={__('Track', 'survey-form-block')}
-							value={progress.trackColor}
-							onChange={val => setSection('progress', { trackColor: val })}
-						/>
-
-						<UnitControl
-							label={__('Thickness', 'survey-form-block')}
-							value={progress.height || '6px'}
-							onChange={val => setSection('progress', { height: val })}
-							units={[{ value: 'px', label: 'px' }, { value: 'em', label: 'em' }]}
-						/>
-				</>
+				<ProSlot name="progressColours" design={design} setSection={setSection} />
 			</>}
+
+			<PremiumNote>
+				{__('Gradient, Segmented, Circular and Step Dots progress styles, and the progress colours and thickness, are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T05:29:58+00:00\n"
+"POT-Creation-Date: 2026-12-08T11:02:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: survey-form-block\n"
@@ -39,46 +39,45 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
-#: includes/AdminMenu.php:122
-#: includes/AdminMenu.php:123
+#: includes/AdminMenu.php:118
+#: includes/AdminMenu.php:119
 msgid "Survey List"
 msgstr ""
 
-#: includes/AdminMenu.php:131
+#: includes/AdminMenu.php:127
 msgid "Demo and Help"
 msgstr ""
 
-#: includes/AdminMenu.php:132
+#: includes/AdminMenu.php:128
 msgid "Demo & Help"
 msgstr ""
 
-#: includes/AdminMenu.php:161
+#: includes/AdminMenu.php:157
 msgid "New"
 msgstr ""
 
-#: includes/AdminMenu.php:223
-#: src/admin/Components/Screen.js:22
-#: src/admin/Components/Table.js:417
+#: includes/AdminMenu.php:219
+#: build/admin-script.js:1
 msgid "Responses"
 msgstr ""
 
-#: includes/AdminMenu.php:224
+#: includes/AdminMenu.php:220
 msgid "Survey Responses"
 msgstr ""
 
-#: includes/AdminMenu.php:225
+#: includes/AdminMenu.php:221
 msgid "Everything submitted through your survey blocks, newest first."
 msgstr ""
 
-#: includes/AdminMenu.php:284
+#: includes/AdminMenu.php:280
 msgid "Six ready-made survey demos are live: see each one in action before you build your own."
 msgstr ""
 
-#: includes/AdminMenu.php:287
+#: includes/AdminMenu.php:283
 msgid "View Live Demos"
 msgstr ""
 
-#: includes/AdminMenu.php:288
+#: includes/AdminMenu.php:284
 msgid "View Stored Responses"
 msgstr ""
 
@@ -95,21 +94,21 @@ msgid "Response ID"
 msgstr ""
 
 #: includes/Export.php:96
-#: src/admin/Components/Table.js:562
+#: build/admin-script.js:1
 msgid "Submitted"
 msgstr ""
 
 #: includes/Export.php:156
 #: includes/Notifications.php:195
 #: includes/NotifySafe.php:182
-#: src/admin/Components/Table.js:26
+#: build/admin-script.js:1
 msgid "Yes"
 msgstr ""
 
 #: includes/Export.php:156
 #: includes/Notifications.php:195
 #: includes/NotifySafe.php:182
-#: src/admin/Components/Table.js:26
+#: build/admin-script.js:1
 msgid "No"
 msgstr ""
 
@@ -169,32 +168,32 @@ msgstr ""
 msgid "Too many test messages. Wait a few minutes and try again."
 msgstr ""
 
-#: includes/NotifyAjax.php:137
-#: includes/NotifyDestinations.php:150
+#: includes/NotifyAjax.php:138
+#: includes/NotifyDestinations.php:158
 msgid "That destination no longer exists."
 msgstr ""
 
-#: includes/NotifyAjax.php:159
+#: includes/NotifyAjax.php:160
 msgid "Save the destination first, then send a test."
 msgstr ""
 
-#: includes/NotifyAjax.php:168
+#: includes/NotifyAjax.php:169
 msgid "The service refused the message."
 msgstr ""
 
-#: includes/NotifyAjax.php:173
+#: includes/NotifyAjax.php:174
 msgid "Test message sent. Check the channel."
 msgstr ""
 
-#: includes/NotifyAjax.php:206
+#: includes/NotifyAjax.php:207
 msgid "Paste the bot token from BotFather first."
 msgstr ""
 
-#: includes/NotifyAjax.php:228
+#: includes/NotifyAjax.php:229
 msgid "Telegram did not accept that token."
 msgstr ""
 
-#: includes/NotifyAjax.php:259
+#: includes/NotifyAjax.php:260
 msgid "No chats found yet. Add the bot to your group, send it a message, then try again."
 msgstr ""
 
@@ -239,16 +238,16 @@ msgid "The chat ID is a number. Use Detect to find it."
 msgstr ""
 
 #. translators: %s: Telegram chat id.
-#: includes/NotifyDestinations.php:119
+#: includes/NotifyDestinations.php:127
 #, php-format
 msgid "chat %s"
 msgstr ""
 
-#: includes/NotifyDestinations.php:143
+#: includes/NotifyDestinations.php:151
 msgid "Choose a service to send to."
 msgstr ""
 
-#: includes/NotifyDestinations.php:156
+#: includes/NotifyDestinations.php:164
 msgid "Choose when this destination should be notified."
 msgstr ""
 
@@ -382,7 +381,7 @@ msgid "Surveys"
 msgstr ""
 
 #: includes/PostType.php:46
-#: src/admin/Components/Table.js:402
+#: build/admin-script.js:1
 msgid "Survey"
 msgstr ""
 
@@ -420,7 +419,7 @@ msgid "ShortCode"
 msgstr ""
 
 #: includes/PostType.php:134
-#: src/admin/post.js:40
+#: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -433,8 +432,6 @@ msgid "No survey was chosen."
 msgstr ""
 
 #: includes/Reports.php:423
-#: src/admin/Components/Channels.js:86
-#: src/Settings.js:356
 msgid "Waiting list"
 msgstr ""
 
@@ -451,23 +448,20 @@ msgid "Write a review"
 msgstr ""
 
 #: includes/SchemaIndex.php:166
-#: src/admin/Components/Channels.js:83
-#: src/Components/FrontEnd/Fields/Rsvp.js:66
-#: src/Settings.js:264
+#: build/index.js:1
+#: build/view.js:1
 msgid "Going"
 msgstr ""
 
 #: includes/SchemaIndex.php:167
-#: src/admin/Components/Channels.js:84
-#: src/Components/FrontEnd/Fields/Rsvp.js:67
-#: src/Settings.js:271
+#: build/index.js:1
+#: build/view.js:1
 msgid "Not going"
 msgstr ""
 
 #: includes/SchemaIndex.php:171
-#: src/admin/Components/Channels.js:85
-#: src/Components/FrontEnd/Fields/Rsvp.js:71
-#: src/Settings.js:278
+#: build/index.js:1
+#: build/view.js:1
 msgid "Maybe"
 msgstr ""
 
@@ -492,7 +486,7 @@ msgid "Nothing to save."
 msgstr ""
 
 #: includes/SVBAjax.php:126
-#: src/admin/Components/Table.js:337
+#: build/admin-script.js:1
 msgid "The response could not be saved."
 msgstr ""
 
@@ -513,2221 +507,1691 @@ msgstr ""
 msgid "Go Pro"
 msgstr ""
 
-#: src/admin/Components/Channels.js:17
-msgid "First response only"
+#: build/admin-dashboard.js:1
+msgid "Every saved survey (Survey Forms → Surveys)"
 msgstr ""
 
-#: src/admin/Components/Channels.js:17
-msgid "One message the first time a survey is answered."
+#: build/admin-dashboard.js:1
+msgid "Every response collected by those surveys"
 msgstr ""
 
-#: src/admin/Components/Channels.js:18
-msgid "Every response"
+#: build/admin-dashboard.js:1
+msgid "The plugin's own database tables and settings"
 msgstr ""
 
-#: src/admin/Components/Channels.js:18
-msgid "A message each time, up to 60 an hour."
-msgstr ""
-
-#: src/admin/Components/Channels.js:19
-msgid "Paused"
-msgstr ""
-
-#: src/admin/Components/Channels.js:19
-msgid "Keep the settings, send nothing."
-msgstr ""
-
-#: src/admin/Components/Channels.js:32
-msgid "Post into a workspace channel."
-msgstr ""
-
-#: src/admin/Components/Channels.js:34
-msgid "In Slack, create an app for your workspace (or reuse one)."
-msgstr ""
-
-#: src/admin/Components/Channels.js:35
-msgid "Turn on Incoming Webhooks and add one to the channel you want."
-msgstr ""
-
-#: src/admin/Components/Channels.js:36
-msgid "Copy the webhook URL it gives you and paste it below."
-msgstr ""
-
-#: src/admin/Components/Channels.js:38
-#: src/admin/Components/Channels.js:48
-msgid "Webhook URL"
-msgstr ""
-
-#: src/admin/Components/Channels.js:42
-msgid "Post into a server channel."
-msgstr ""
-
-#: src/admin/Components/Channels.js:44
-msgid "Open Server Settings → Integrations → Webhooks."
-msgstr ""
-
-#: src/admin/Components/Channels.js:45
-msgid "Create a webhook and choose the channel it should post to."
-msgstr ""
-
-#: src/admin/Components/Channels.js:46
-msgid "Copy the webhook URL and paste it below."
-msgstr ""
-
-#: src/admin/Components/Channels.js:52
-msgid "Message yourself or a group."
-msgstr ""
-
-#: src/admin/Components/Channels.js:54
-msgid "Message @BotFather on Telegram and send /newbot."
-msgstr ""
-
-#: src/admin/Components/Channels.js:55
-msgid "Paste the token it gives you below."
-msgstr ""
-
-#: src/admin/Components/Channels.js:56
-msgid "Add the bot to your group (or message it directly), send /start, then press Detect."
-msgstr ""
-
-#: src/admin/Components/Channels.js:59
-msgid "Bot token"
-msgstr ""
-
-#: src/admin/Components/Channels.js:60
-msgid "Chat"
-msgstr ""
-
-#: src/admin/Components/Channels.js:111
-msgid "Not tested yet"
-msgstr ""
-
-#. translators: %s: date and time of the last successful delivery.
-#: src/admin/Components/Channels.js:117
+#: build/admin-dashboard.js:1
 #, js-format
-msgid "Delivered %s"
+msgid "This tab loads content from %s."
 msgstr ""
 
-#: src/admin/Components/Channels.js:123
-msgid "Retrying…"
+#: build/admin-dashboard.js:1
+msgid "Stop loading it"
 msgstr ""
 
-#. translators: 1: date and time, 2: reason given by the service.
-#: src/admin/Components/Channels.js:128
+#: build/admin-dashboard.js:1
 #, js-format
-msgid "Failed %1$s — %2$s"
+msgid "Nothing is loaded from %s until you choose to. Your browser will then contact that site, which sees your IP address and browser details; no data from your site is sent."
 msgstr ""
 
-#: src/admin/Components/Channels.js:130
-msgid "no reason given"
+#: build/admin-dashboard.js:1
+msgid "Privacy policy"
 msgstr ""
 
-#: src/admin/Components/Channels.js:184
-msgid "That could not be saved."
-msgstr ""
-
-#: src/admin/Components/Channels.js:191
-msgid "Saved. Send a test to make sure it works."
-msgstr ""
-
-#: src/admin/Components/Channels.js:192
-#: src/admin/Components/Channels.js:209
-#: src/admin/Components/Channels.js:236
-#: src/admin/Components/Notifications.js:74
-#: src/admin/Components/Table.js:315
-#: src/admin/Components/Table.js:350
-msgid "Could not reach the server."
-msgstr ""
-
-#: src/admin/Components/Channels.js:206
-msgid "Test message sent."
-msgstr ""
-
-#: src/admin/Components/Channels.js:207
-msgid "The test message did not get through."
-msgstr ""
-
-#: src/admin/Components/Channels.js:220
-msgid "Destination removed."
-msgstr ""
-
-#: src/admin/Components/Channels.js:221
-msgid "That could not be removed."
-msgstr ""
-
-#: src/admin/Components/Channels.js:231
-msgid "No chats found."
-msgstr ""
-
-#: src/admin/Components/Channels.js:248
-msgid "Send responses to a chat"
-msgstr ""
-
-#: src/admin/Components/Channels.js:249
-msgid "A message arrives the moment someone answers. No mail server involved, so this works on hosts where email does not."
-msgstr ""
-
-#. translators: %s: number of destinations that are switched on.
-#: src/admin/Components/Channels.js:253
+#: build/admin-dashboard.js:1
 #, js-format
-msgid "%s sending"
-msgid_plural "%s sending"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/admin/Components/Channels.js:259
-msgid "Nothing set up yet. Pick a service to get started — it takes about a minute."
+msgid "Load from %s"
 msgstr ""
 
-#: src/admin/Components/Channels.js:273
-msgid "Connect"
+#: build/admin-dashboard.js:1
+msgid "Live demos"
 msgstr ""
 
-#: src/admin/Components/Channels.js:298
-msgid "Answers included"
+#: build/admin-dashboard.js:1
+msgid "The demos are real surveys on a demo site run by bPlugins, shown here in a frame."
 msgstr ""
 
-#: src/admin/Components/Channels.js:299
-msgid "Answers hidden"
+#: build/admin-dashboard.js:1
+msgid "Pricing"
 msgstr ""
 
-#: src/admin/Components/Channels.js:307
-msgid "Remove it?"
+#: build/admin-dashboard.js:1
+msgid "Current Pro prices and plans are fetched from bPlugins."
 msgstr ""
 
-#: src/admin/Components/Channels.js:309
-msgid "Yes, remove"
+#: build/admin-dashboard.js:1
+msgid "Feature comparison"
 msgstr ""
 
-#: src/admin/Components/Channels.js:312
-msgid "Keep"
+#: build/admin-dashboard.js:1
+msgid "The list of what is in each plan is fetched from bPlugins."
 msgstr ""
 
-#: src/admin/Components/Channels.js:317
-msgid "Send test"
+#: build/admin-dashboard.js:1
+msgid "Our plugins"
 msgstr ""
 
-#: src/admin/Components/Channels.js:324
-#: src/admin/Components/Table.js:629
-msgid "Edit"
+#: build/admin-dashboard.js:1
+msgid "The list of other bPlugins plugins, with their icons, is fetched from the WordPress.org plugin directory."
 msgstr ""
 
-#: src/admin/Components/Channels.js:326
-#: src/Components/Settings/Fields/MultipleInput.js:54
-msgid "Remove"
+#: build/admin-post.js:1
+msgid "Copied Successfully!"
 msgstr ""
 
-#. translators: %s: service name.
-#: src/admin/Components/Channels.js:341
-#, js-format
-msgid "Edit %s destination"
+#: build/admin-post.js:1
+msgid "Press Ctrl/Cmd + C to copy"
 msgstr ""
 
-#. translators: %s: service name.
-#: src/admin/Components/Channels.js:346
-#, js-format
-msgid "Connect %s"
-msgstr ""
-
-#: src/admin/Components/Channels.js:354
-msgid "1. Get the connection details"
-msgstr ""
-
-#: src/admin/Components/Channels.js:361
-msgid "2. Paste them here"
-msgstr ""
-
-#: src/admin/Components/Channels.js:372
-msgid "Saved — type a new one to replace it"
-msgstr ""
-
-#: src/admin/Components/Channels.js:375
-msgid "Stored on your site and never shown again."
-msgstr ""
-
-#: src/admin/Components/Channels.js:379
-msgid "Name this destination"
-msgstr ""
-
-#: src/admin/Components/Channels.js:384
-msgid "Team leads"
-msgstr ""
-
-#: src/admin/Components/Channels.js:387
-msgid "Only you see this."
-msgstr ""
-
-#: src/admin/Components/Channels.js:393
-msgid "Looking…"
-msgstr ""
-
-#: src/admin/Components/Channels.js:393
-msgid "Detect my chat"
-msgstr ""
-
-#: src/admin/Components/Channels.js:395
-msgid "Send your bot a message first, then press this."
-msgstr ""
-
-#: src/admin/Components/Channels.js:413
-msgid "3. Decide what gets sent"
-msgstr ""
-
-#: src/admin/Components/Channels.js:436
-msgid "Include the answers in the message"
-msgstr ""
-
-#: src/admin/Components/Channels.js:438
-msgid "Off by default. A survey can hold personal information and a chat channel is often read by more people than you expect. Left off, the message names the survey and links to the response."
-msgstr ""
-
-#: src/admin/Components/Channels.js:447
-msgid "Sending a destination only certain RSVP answers is part of Survey Form Block Pro."
-msgstr ""
-
-#: src/admin/Components/Channels.js:448
-msgid "See Pro"
-msgstr ""
-
-#: src/admin/Components/Channels.js:453
-msgid "Only for these RSVP answers"
-msgstr ""
-
-#: src/admin/Components/Channels.js:456
-msgid "Leave them all unticked to hear about every response. Catering wants the people coming; the organiser wants the cancellations. A survey without an RSVP question is unaffected either way."
-msgstr ""
-
-#: src/admin/Components/Channels.js:483
-#: src/admin/Components/Notifications.js:115
-msgid "Saving…"
-msgstr ""
-
-#: src/admin/Components/Channels.js:483
-msgid "Save destination"
-msgstr ""
-
-#: src/admin/Components/Channels.js:486
-#: src/admin/Components/ConfirmDialog.js:97
-#: src/admin/Components/Table.js:622
+#: build/admin-script.js:1
 msgid "Cancel"
 msgstr ""
 
-#: src/admin/Components/ConfirmDialog.js:106
+#: build/admin-script.js:1
 msgid "Working…"
 msgstr ""
 
-#: src/admin/Components/DeliveryWarning.js:27
-msgid "The last response email could not be sent"
-msgstr ""
-
-#: src/admin/Components/DeliveryWarning.js:28
-msgid "The last notification could not be delivered"
-msgstr ""
-
-#. translators: 1: where the message was headed, 2: date and time.
-#: src/admin/Components/DeliveryWarning.js:32
-#, js-format
-msgid "Headed for %1$s at %2$s."
-msgstr ""
-
-#: src/admin/Components/DeliveryWarning.js:33
-msgid "its destination"
-msgstr ""
-
-#: src/admin/Components/DeliveryWarning.js:40
-msgid "Many hosts cannot send email without help. A free SMTP service and an SMTP plugin will fix it — or send responses to Slack, Discord or Telegram instead, which needs no mail server at all."
-msgstr ""
-
-#: src/admin/Components/DeliveryWarning.js:41
-msgid "Check that the webhook still exists in the service and has not been revoked, then send a test message."
-msgstr ""
-
-#: src/admin/Components/Notifications.js:11
-msgid "When a survey gets its first response"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:12
-msgid "For every response (at most 30 emails an hour)"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:13
-msgid "Never"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:34
-msgid "Response emails are off."
-msgstr ""
-
-#. translators: %s: email address(es).
-#: src/admin/Components/Notifications.js:39
-#, js-format
-msgid "An email goes to %s when a survey receives its first response."
-msgstr ""
-
-#. translators: %s: email address(es).
-#: src/admin/Components/Notifications.js:45
-#, js-format
-msgid "Every new response is emailed to %s."
-msgstr ""
-
-#: src/admin/Components/Notifications.js:65
-msgid "The settings could not be saved."
-msgstr ""
-
-#: src/admin/Components/Notifications.js:72
-msgid "Email settings saved."
-msgstr ""
-
-#: src/admin/Components/Notifications.js:82
-msgid "Response emails"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:87
-msgid "Close"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:87
-msgid "Change"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:93
-msgid "Send an email"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:101
-msgid "Send to"
-msgstr ""
-
-#: src/admin/Components/Notifications.js:111
-msgid "Leave empty to use the site admin email. Separate several addresses with commas."
-msgstr ""
-
-#: src/admin/Components/Notifications.js:115
-#: src/admin/Components/Table.js:618
-msgid "Save"
-msgstr ""
-
-#: src/admin/Components/Roster.js:49
-msgid "See who is coming"
-msgstr ""
-
-#: src/admin/Components/Roster.js:55
-msgid "Working out the attendee list…"
-msgstr ""
-
-#: src/admin/Components/Roster.js:60
-msgid "Could not load the attendee list."
-msgstr ""
-
-#. translators: %s: number of people.
-#: src/admin/Components/Roster.js:77
-#, js-format
-msgid "%s person replied"
-msgid_plural "%s people replied"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: how many responses were received, already formatted.
-#: src/admin/Components/Roster.js:82
-#: src/admin/Components/Summary.js:182
-#, js-format
-msgid "%s response"
-msgid_plural "%s responses"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/admin/Components/Roster.js:87
-msgid "Download as CSV"
-msgstr ""
-
-#: src/admin/Components/Roster.js:93
-msgid "Answer"
-msgstr ""
-
-#: src/admin/Components/Roster.js:95
-#: src/utils/options.js:20
-msgid "Email"
-msgstr ""
-
-#: src/admin/Components/Roster.js:96
-msgid "Guests"
-msgstr ""
-
-#: src/admin/Components/Roster.js:97
-msgid "Seats"
-msgstr ""
-
-#: src/admin/Components/Roster.js:98
-msgid "Answered"
-msgstr ""
-
-#: src/admin/Components/Roster.js:105
-msgid "Not given"
-msgstr ""
-
-#: src/admin/Components/Roster.js:114
-msgid "This survey has no Email question, so every response is listed as its own person. Add one and repeat replies will merge."
-msgstr ""
-
-#: src/admin/Components/Screen.js:23
-msgid "Notifications"
-msgstr ""
-
-#: src/admin/Components/Screen.js:37
-msgid "Survey responses"
-msgstr ""
-
-#: src/admin/Components/Screen.js:49
-msgid "Something is failing"
-msgstr ""
-
-#. translators: 1: scale point, 2: number of answers.
-#: src/admin/Components/Summary.js:57
-#: src/admin/Components/Summary.js:68
+#: build/admin-script.js:1
 #, js-format
 msgid "%1$s: %2$d answer"
 msgid_plural "%1$s: %2$d answers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/Components/Summary.js:85
+#: build/admin-script.js:1
 msgid "Promoters (9–10)"
 msgstr ""
 
-#: src/admin/Components/Summary.js:86
+#: build/admin-script.js:1
 msgid "Passives (7–8)"
 msgstr ""
 
-#: src/admin/Components/Summary.js:87
+#: build/admin-script.js:1
 msgid "Detractors (0–6)"
 msgstr ""
 
-#: src/admin/Components/Summary.js:92
+#: build/admin-script.js:1
 msgid "Net Promoter Score"
 msgstr ""
 
-#: src/admin/Components/Summary.js:112
+#: build/admin-script.js:1
 msgid "Scores"
 msgstr ""
 
-#: src/admin/Components/Summary.js:120
+#: build/admin-script.js:1
 msgid "Average rating"
 msgstr ""
 
-#. translators: 1: second-highest rating, 2: highest rating.
-#: src/admin/Components/Summary.js:126
+#: build/admin-script.js:1
 #, js-format
 msgid "CSAT (%1$d–%2$d stars)"
 msgstr ""
 
-#. translators: %d: number of stars.
-#: src/admin/Components/Summary.js:138
+#: build/admin-script.js:1
 #, js-format
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/Components/Summary.js:148
-#: src/admin/Components/Summary.js:155
+#: build/admin-script.js:1
 msgid "Average"
 msgstr ""
 
-#: src/admin/Components/Summary.js:151
+#: build/admin-script.js:1
 msgid "Answers per point"
 msgstr ""
 
-#: src/admin/Components/Summary.js:156
+#: build/admin-script.js:1
 msgid "Lowest"
 msgstr ""
 
-#: src/admin/Components/Summary.js:157
+#: build/admin-script.js:1
 msgid "Highest"
 msgstr ""
 
-#. translators: 1: "8 people", 2: "11 responses".
-#: src/admin/Components/Summary.js:174
+#: build/admin-script.js:1
 #, js-format
 msgid "From %1$s across %2$s — the newest RSVP from each email address is the one that counts."
 msgstr ""
 
-#. translators: %s: how many people answered, already formatted.
-#: src/admin/Components/Summary.js:177
+#: build/admin-script.js:1
 #, js-format
 msgid "%s person"
 msgid_plural "%s people"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/Components/Summary.js:186
+#: build/admin-script.js:1
+#, js-format
+msgid "%s response"
+msgid_plural "%s responses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-script.js:1
 msgid "Counted once per response. Add an Email question and repeat RSVPs from the same person will merge into one."
 msgstr ""
 
-#: src/admin/Components/Summary.js:192
+#: build/admin-script.js:1
 msgid "Expected attendees"
 msgstr ""
 
-#: src/admin/Components/Summary.js:193
+#: build/admin-script.js:1
 msgid "Said going"
 msgstr ""
 
-#: src/admin/Components/Summary.js:194
+#: build/admin-script.js:1
 msgid "Guests they bring"
 msgstr ""
 
-#: src/admin/Components/Summary.js:198
+#: build/admin-script.js:1
 msgid "Seats left"
 msgstr ""
 
-#. translators: %s: how many people are on the waiting list.
-#: src/admin/Components/Summary.js:213
+#: build/admin-script.js:1
 #, js-format
 msgid "This event is full. %s person is on the waiting list."
 msgid_plural "This event is full. %s people are on the waiting list."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/Components/Summary.js:216
+#: build/admin-script.js:1
 msgid "This event is full."
 msgstr ""
 
-#: src/admin/Components/Summary.js:223
-msgid "A capacity limit, a waiting list and the attendee list - one line per person, with their guests - are part of Survey Form Block Pro."
+#: build/admin-script.js:1
+msgid "A capacity limit, a waiting list and the attendee list - one line per person, with their guests - are available in the Premium version."
 msgstr ""
 
-#: src/admin/Components/Summary.js:224
+#: build/admin-script.js:1
 msgid "See what is in it"
 msgstr ""
 
-#. translators: 1: answers shown, 2: answers in total.
-#: src/admin/Components/Summary.js:243
+#: build/admin-script.js:1
 #, js-format
 msgid "The %1$d newest of %2$d answers."
 msgstr ""
 
-#: src/admin/Components/Summary.js:249
+#: build/admin-script.js:1
 msgid "See them all"
 msgstr ""
 
-#: src/admin/Components/Summary.js:274
+#: build/admin-script.js:1
 msgid "People could pick more than one, so shares can add up to more than 100%."
 msgstr ""
 
-#. translators: 1: people who answered, 2: responses in total.
-#: src/admin/Components/Summary.js:289
+#: build/admin-script.js:1
 #, js-format
 msgid "%1$d of %2$d answered"
 msgstr ""
 
-#: src/admin/Components/Summary.js:344
+#: build/admin-script.js:1
 msgid "Could not load the summary. Please try again."
 msgstr ""
 
-#: src/admin/Components/Summary.js:349
+#: build/admin-script.js:1
 msgid "Adding up the responses…"
 msgstr ""
 
-#: src/admin/Components/Summary.js:354
-#: src/admin/Components/Table.js:531
+#: build/admin-script.js:1
 msgid "No responses yet"
 msgstr ""
 
-#: src/admin/Components/Summary.js:355
+#: build/admin-script.js:1
 msgid "The summary fills in as responses arrive."
 msgstr ""
 
-#: src/admin/Components/Summary.js:366
+#: build/admin-script.js:1
 msgid "Response"
 msgid_plural "Responses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/Components/Summary.js:368
+#: build/admin-script.js:1
 msgid "NPS"
 msgstr ""
 
-#: src/admin/Components/Summary.js:369
+#: build/admin-script.js:1
 msgid "CSAT"
 msgstr ""
 
-#: src/admin/Components/Summary.js:373
+#: build/admin-script.js:1
 msgid "Collected"
 msgstr ""
 
-#: src/admin/Components/Summary.js:379
+#: build/admin-script.js:1
 msgid "This survey is not on any page or post any more, so its question types are unknown. Only answer counts are shown."
 msgstr ""
 
-#: src/admin/Components/Summary.js:385
+#: build/admin-script.js:1
 msgid "No questions recorded"
 msgstr ""
 
-#: src/admin/Components/Summary.js:386
+#: build/admin-script.js:1
 msgid "Open the page containing this survey and update it once so its questions are registered."
 msgstr ""
 
-#: src/admin/Components/Table.js:163
+#: build/admin-script.js:1
 msgid "Could not refresh the responses. Please try again."
 msgstr ""
 
-#: src/admin/Components/Table.js:165
+#: build/admin-script.js:1
 msgid "Could not load submissions. Please reload the page."
 msgstr ""
 
-#: src/admin/Components/Table.js:185
+#: build/admin-script.js:1
 msgid "Responses refreshed."
 msgstr ""
 
-#: src/admin/Components/Table.js:194
+#: build/admin-script.js:1
 msgid "Could not reach the server. Please try again."
 msgstr ""
 
-#: src/admin/Components/Table.js:196
+#: build/admin-script.js:1
 msgid "Could not reach the server. Please reload the page."
 msgstr ""
 
-#: src/admin/Components/Table.js:301
-msgid "The responses could not be deleted."
-msgstr ""
-
-#. translators: %d: number of responses deleted.
-#: src/admin/Components/Table.js:310
-#, js-format
-msgid "%d response(s) deleted."
-msgstr ""
-
-#: src/admin/Components/Table.js:348
+#: build/admin-script.js:1
 msgid "Response updated."
 msgstr ""
 
-#: src/admin/Components/Table.js:376
+#: build/admin-script.js:1
+msgid "Could not reach the server."
+msgstr ""
+
+#: build/admin-script.js:1
 msgid "Loading submissions…"
 msgstr ""
 
-#: src/admin/Components/Table.js:387
+#: build/admin-script.js:1
 msgid "No surveys yet"
 msgstr ""
 
-#: src/admin/Components/Table.js:388
+#: build/admin-script.js:1
 msgid "Add a Survey Form Block to a page and publish it. Responses will appear here."
 msgstr ""
 
-#: src/admin/Components/Table.js:413
+#: build/admin-script.js:1
 msgid "View"
 msgstr ""
 
-#: src/admin/Components/Table.js:421
+#: build/admin-script.js:1
 msgid "Summary"
 msgstr ""
 
-#: src/admin/Components/Table.js:428
+#: build/admin-script.js:1
 msgid "Search"
 msgstr ""
 
-#: src/admin/Components/Table.js:435
+#: build/admin-script.js:1
 msgid "Filter responses…"
 msgstr ""
 
-#: src/admin/Components/Table.js:442
+#: build/admin-script.js:1
 msgid "Per page"
 msgstr ""
 
-#. translators: %d: number of responses.
-#: src/admin/Components/Table.js:451
+#: build/admin-script.js:1
 #, js-format
 msgid "%d responses"
 msgstr ""
 
-#: src/admin/Components/Table.js:464
+#: build/admin-script.js:1
 msgid "Export CSV"
 msgstr ""
 
-#: src/admin/Components/Table.js:475
+#: build/admin-script.js:1
 msgid "Refreshing…"
 msgstr ""
 
-#: src/admin/Components/Table.js:475
+#: build/admin-script.js:1
 msgid "Refresh"
 msgstr ""
 
-#. translators: %d: number selected.
-#: src/admin/Components/Table.js:484
+#: build/admin-script.js:1
 #, js-format
 msgid "%d selected"
 msgstr ""
 
-#: src/admin/Components/Table.js:491
+#: build/admin-script.js:1
 msgid "Delete selected"
 msgstr ""
 
-#: src/admin/Components/Table.js:496
+#: build/admin-script.js:1
 msgid "Clear"
 msgstr ""
 
-#. translators: 1: rows loaded, 2: total stored.
-#: src/admin/Components/Table.js:513
+#: build/admin-script.js:1
 #, js-format
 msgid "Showing the %1$d most recent of %2$d stored responses."
 msgstr ""
 
-#: src/admin/Components/Table.js:525
-msgid "No fields recorded"
-msgstr ""
-
-#: src/admin/Components/Table.js:526
-msgid "Open the page containing this survey and save it once so its fields are registered."
-msgstr ""
-
-#: src/admin/Components/Table.js:531
-msgid "No matches"
-msgstr ""
-
-#: src/admin/Components/Table.js:533
-msgid "Try a different search term."
-msgstr ""
-
-#: src/admin/Components/Table.js:534
-msgid "Responses to this survey will show up here as they come in."
-msgstr ""
-
-#: src/admin/Components/Table.js:547
+#: build/admin-script.js:1
 msgid "Select all responses on this page"
 msgstr ""
 
-#: src/admin/Components/Table.js:567
+#: build/admin-script.js:1
 msgid "Actions"
 msgstr ""
 
-#: src/admin/Components/Table.js:584
+#: build/admin-script.js:1
 msgid "Select response"
 msgstr ""
 
-#: src/admin/Components/Table.js:633
-#: src/admin/Components/Table.js:682
+#: build/admin-script.js:1
+msgid "Save"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Edit"
+msgstr ""
+
+#: build/admin-script.js:1
 msgid "Delete"
 msgstr ""
 
-#: src/admin/Components/Table.js:648
+#: build/admin-script.js:1
 msgid "Previous"
 msgstr ""
 
-#. translators: 1: current page, 2: total pages.
-#: src/admin/Components/Table.js:654
+#: build/admin-script.js:1
 #, js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: src/admin/Components/Table.js:661
+#: build/admin-script.js:1
 msgid "Next"
 msgstr ""
 
-#: src/admin/Components/Table.js:673
+#: build/admin-script.js:1
+msgid "No matches"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Try a different search term."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Responses to this survey will show up here as they come in."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "No fields recorded"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Open the page containing this survey and save it once so its fields are registered."
+msgstr ""
+
+#: build/admin-script.js:1
 msgid "Delete response"
 msgstr ""
 
-#: src/admin/Components/Table.js:674
+#: build/admin-script.js:1
 msgid "Delete responses"
 msgstr ""
 
-#: src/admin/Components/Table.js:676
+#: build/admin-script.js:1
 msgid "This response will be permanently removed. This cannot be undone."
 msgstr ""
 
-#. translators: %d: number of responses.
-#: src/admin/Components/Table.js:679
+#: build/admin-script.js:1
 #, js-format
 msgid "%d responses will be permanently removed. This cannot be undone."
 msgstr ""
 
-#: src/admin/post.js:32
-msgid "Copied Successfully!"
-msgstr ""
-
-#: src/admin/post.js:33
-msgid "Press Ctrl/Cmd + C to copy"
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:34
-msgid "Live demos"
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:36
-msgid "The demos are real surveys on a demo site run by bPlugins, shown here in a frame."
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:47
-msgid "Pricing"
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:49
-msgid "Current Pro prices and plans are fetched from bPlugins."
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:61
-msgid "Feature comparison"
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:63
-msgid "The list of what is in each plan is fetched from bPlugins."
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:76
-msgid "Our plugins"
-msgstr ""
-
-#: src/bplugins-admin/Components/App.js:78
-msgid "The list of other bPlugins plugins, with their icons, is fetched from the WordPress.org plugin directory."
-msgstr ""
-
-#. translators: %s: Host name, e.g. bblockswp.com.
-#: src/bplugins-admin/Components/RemoteConsent.js:50
+#: build/admin-script.js:1
 #, js-format
-msgid "This tab loads content from %s."
+msgid "%d response(s) deleted."
 msgstr ""
 
-#: src/bplugins-admin/Components/RemoteConsent.js:54
-msgid "Stop loading it"
+#: build/admin-script.js:1
+msgid "The responses could not be deleted."
 msgstr ""
 
-#. translators: %s: Host name, e.g. bblockswp.com.
-#: src/bplugins-admin/Components/RemoteConsent.js:67
+#: build/admin-script.js:1
+msgid "When a survey gets its first response"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "For every response (at most 30 emails an hour)"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Never"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Response emails are off."
+msgstr ""
+
+#: build/admin-script.js:1
 #, js-format
-msgid "Nothing is loaded from %s until you choose to. Your browser will then contact that site, which sees your IP address and browser details; no data from your site is sent."
+msgid "An email goes to %s when a survey receives its first response."
 msgstr ""
 
-#: src/bplugins-admin/Components/RemoteConsent.js:70
-msgid "Privacy policy"
-msgstr ""
-
-#. translators: %s: Host name, e.g. bblockswp.com.
-#: src/bplugins-admin/Components/RemoteConsent.js:75
+#: build/admin-script.js:1
 #, js-format
-msgid "Load from %s"
+msgid "Every new response is emailed to %s."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:147
-msgid "Every saved survey (Survey Forms → Surveys)"
+#: build/admin-script.js:1
+msgid "Response emails"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:148
-msgid "Every response collected by those surveys"
+#: build/admin-script.js:1
+msgid "Close"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:149
-msgid "The plugin's own database tables and settings"
+#: build/admin-script.js:1
+msgid "Change"
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/NPS.js:36
-msgid "0-6 Detractors"
+#: build/admin-script.js:1
+msgid "Email settings saved."
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/NPS.js:37
-msgid "7-8 Passives"
+#: build/admin-script.js:1
+msgid "The settings could not be saved."
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/NPS.js:38
-msgid "9-10 Promoters"
+#: build/admin-script.js:1
+msgid "Send an email"
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/OpinionScale.js:26
-msgid "Not at all likely"
+#: build/admin-script.js:1
+msgid "Send to"
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/OpinionScale.js:27
-msgid "Extremely likely"
+#: build/admin-script.js:1
+msgid "Leave empty to use the site admin email. Separate several addresses with commas."
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/RangeSlider.js:40
-#: src/Components/FrontEnd/Fields/RangeSlider.js:46
-msgid "Not answered"
+#: build/admin-script.js:1
+msgid "Saving…"
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/Rsvp.js:137
-#: src/Settings.js:298
-msgid "How many extra guests?"
+#: build/admin-script.js:1
+msgid "First response only"
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/Rsvp.js:146
-msgid "One fewer guest"
+#: build/admin-script.js:1
+msgid "One message the first time a survey is answered."
 msgstr ""
 
-#: src/Components/FrontEnd/Fields/Rsvp.js:181
-msgid "One more guest"
+#: build/admin-script.js:1
+msgid "Every response"
 msgstr ""
 
-#: src/Components/FrontEnd/MainEle/LabelArea.js:33
-#: src/Components/Settings/Design/DetailsPanel.js:31
-#: src/Components/Settings/Fields/Date.js:74
-#: src/Components/Settings/Fields/MultipleInput.js:81
-#: src/Components/Settings/Fields/Text.js:57
-msgid "Required"
+#: build/admin-script.js:1
+msgid "A message each time, up to 60 an hour."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:22
-msgid "Survey Backdrop"
+#: build/admin-script.js:1
+msgid "Paused"
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:28
-msgid "Enable backdrop"
+#: build/admin-script.js:1
+msgid "Keep the settings, send nothing."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:29
-msgid "Paints the area around the survey card."
+#: build/admin-script.js:1
+msgid "Post into a workspace channel."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:37
-msgid "Type"
+#: build/admin-script.js:1
+msgid "In Slack, create an app for your workspace (or reuse one)."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:40
-#: src/Components/Settings/Design/QuestionCardPanel.js:44
-#: src/utils/design.js:391
-#: src/utils/design.js:399
-msgid "Solid"
+#: build/admin-script.js:1
+msgid "Turn on Incoming Webhooks and add one to the channel you want."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:41
-#: src/Components/Settings/Design/QuestionCardPanel.js:45
-#: src/utils/design.js:316
-#: src/utils/design.js:358
-#: src/utils/design.js:394
-#: src/utils/design.js:400
-msgid "Gradient"
+#: build/admin-script.js:1
+msgid "Copy the webhook URL it gives you and paste it below."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:42
-#: src/Components/Settings/Design/BackgroundPanel.js:66
-#: src/utils/design.js:401
-msgid "Image"
+#: build/admin-script.js:1
+msgid "Webhook URL"
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:50
-#: src/Components/Settings/Design/QuestionCardPanel.js:57
-msgid "Colour"
+#: build/admin-script.js:1
+msgid "Post into a server channel."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:74
-msgid "Size"
+#: build/admin-script.js:1
+msgid "Open Server Settings → Integrations → Webhooks."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:77
-msgid "Cover"
+#: build/admin-script.js:1
+msgid "Create a webhook and choose the channel it should post to."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:78
-msgid "Contain"
+#: build/admin-script.js:1
+msgid "Copy the webhook URL and paste it below."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:79
-#: src/utils/design.js:331
-msgid "Auto"
+#: build/admin-script.js:1
+msgid "Message yourself or a group."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:85
-#: src/Components/Settings/Design/ProgressPanel.js:45
-msgid "Position"
+#: build/admin-script.js:1
+msgid "Message @BotFather on Telegram and send /newbot."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:88
-#: src/utils/design.js:336
-#: src/utils/options.js:7
-msgid "Center"
+#: build/admin-script.js:1
+msgid "Paste the token it gives you below."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:89
-#: src/utils/design.js:365
-#: src/utils/options.js:12
-msgid "Top"
+#: build/admin-script.js:1
+msgid "Add the bot to your group (or message it directly), send /start, then press Detect."
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:90
-#: src/utils/design.js:366
-msgid "Bottom"
+#: build/admin-script.js:1
+msgid "Bot token"
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:91
-#: src/utils/design.js:335
-#: src/utils/options.js:6
-#: src/utils/options.js:13
+#: build/admin-script.js:1
+msgid "Chat"
+msgstr ""
+
+#: build/admin-script.js:1
+#, js-format
+msgid "Delivered %s"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Retrying…"
+msgstr ""
+
+#: build/admin-script.js:1
+#, js-format
+msgid "Failed %1$s — %2$s"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "no reason given"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Not tested yet"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Send responses to a chat"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "A message arrives the moment someone answers. No mail server involved, so this works on hosts where email does not."
+msgstr ""
+
+#: build/admin-script.js:1
+#, js-format
+msgid "%s sending"
+msgid_plural "%s sending"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-script.js:1
+msgid "Nothing set up yet. Pick a service to get started — it takes about a minute."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Connect"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Answers included"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Answers hidden"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Remove it?"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Destination removed."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "That could not be removed."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Yes, remove"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Keep"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Test message sent."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "The test message did not get through."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Send test"
+msgstr ""
+
+#: build/admin-script.js:1
+#: build/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Saved. Send a test to make sure it works."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "That could not be saved."
+msgstr ""
+
+#: build/admin-script.js:1
+#, js-format
+msgid "Edit %s destination"
+msgstr ""
+
+#: build/admin-script.js:1
+#, js-format
+msgid "Connect %s"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "1. Get the connection details"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "2. Paste them here"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Saved — type a new one to replace it"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Stored on your site and never shown again."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Name this destination"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Team leads"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Only you see this."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "No chats found."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Looking…"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Detect my chat"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Send your bot a message first, then press this."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "3. Decide what gets sent"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Include the answers in the message"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Off by default. A survey can hold personal information and a chat channel is often read by more people than you expect. Left off, the message names the survey and links to the response."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Sending a destination only certain RSVP answers is available in the Premium version."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "See Pro"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Save destination"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "The last response email could not be sent"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "The last notification could not be delivered"
+msgstr ""
+
+#: build/admin-script.js:1
+#, js-format
+msgid "Headed for %1$s at %2$s."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "its destination"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Many hosts cannot send email without help. A free SMTP service and an SMTP plugin will fix it — or send responses to Slack, Discord or Telegram instead, which needs no mail server at all."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Check that the webhook still exists in the service and has not been revoked, then send a test message."
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Notifications"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Survey responses"
+msgstr ""
+
+#: build/admin-script.js:1
+msgid "Something is failing"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
 msgid "Left"
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:92
-#: src/utils/design.js:337
-#: src/utils/options.js:8
+#: build/index.js:1
+#: build/view.js:1
+msgid "Center"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
 msgid "Right"
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:99
-msgid "Readability Overlay"
+#: build/index.js:1
+#: build/view.js:1
+msgid "Top"
 msgstr ""
 
-#: src/Components/Settings/Design/BackgroundPanel.js:107
-msgid "Glass Blur"
-msgstr ""
-
-#: src/Components/Settings/Design/BackgroundPanel.js:108
-msgid "Frosts the form over the backdrop. 0 disables it."
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:17
-msgid "Submit Button"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:19
-msgid "Button Label"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:21
-msgid "Submit"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:26
-#: src/Components/Settings/Design/ProgressPanel.js:34
-#: src/utils/options.js:43
-msgid "Style"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:37
-msgid "Button Gradient"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:45
-#: src/Components/Settings/FieldAttr/Size.js:13
-msgid "Width"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:54
-#: src/Settings.js:434
-#: src/Settings.js:447
-msgid "Align"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:63
-#: src/Components/Settings/Design/InputStylePanel.js:30
-msgid "Corner Radius"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:66
-#: src/Components/Settings/Design/InputStylePanel.js:33
-msgid "Inherit"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:71
-#: src/Components/Settings/Design/QuestionCardPanel.js:83
-msgid "Hover Effect"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:81
-msgid "Transition Speed (ms)"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:90
-msgid "Hover Colours"
-msgstr ""
-
-#: src/Components/Settings/Design/ButtonPanel.js:98
-msgid "On Hover"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:17
-msgid "Labels & Dividers"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:19
-msgid "Required Field Marker"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:29
-msgid "Required Badge Text"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:32
-msgid "Shown beside the label of every required question."
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:38
-msgid "Required Marker Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:45
-msgid "Help Icon Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:50
-msgid "Section Divider"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:53
-msgid "Line Style"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:64
-msgid "Line Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:70
-msgid "Line Thickness"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:78
-msgid "Section Heading Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:85
-msgid "Section Description Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:91
-msgid "Question Icons"
-msgstr ""
-
-#: src/Components/Settings/Design/DetailsPanel.js:95
-msgid "Pick an icon per question in the General tab → Fields panel."
-msgstr ""
-
-#: src/Components/Settings/Design/EffectsPanel.js:11
-msgid "Effects & Motion"
-msgstr ""
-
-#: src/Components/Settings/Design/EffectsPanel.js:13
-msgid "Question Entrance"
-msgstr ""
-
-#: src/Components/Settings/Design/EffectsPanel.js:24
-msgid "Timing"
-msgstr ""
-
-#: src/Components/Settings/Design/EffectsPanel.js:29
-msgid "Duration (ms)"
-msgstr ""
-
-#: src/Components/Settings/Design/EffectsPanel.js:38
-msgid "Stagger Between Questions (ms)"
-msgstr ""
-
-#: src/Components/Settings/Design/EffectsPanel.js:49
-msgid "Animations are automatically disabled for visitors who prefer reduced motion."
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:12
-msgid "Indigo Violet"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:13
-msgid "Ocean"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:14
-msgid "Sunset"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:15
-msgid "Forest"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:16
-msgid "Midnight"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:17
-msgid "Blush"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:18
-msgid "Citrus"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:19
-msgid "Aurora"
-msgstr ""
-
-#: src/Components/Settings/Design/GradientField.js:24
-msgid "Gradient CSS"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:17
-msgid "Input Style"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:19
-msgid "Field Appearance"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:39
-msgid "Visible Focus Ring"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:40
-msgid "Keeps keyboard navigation obvious. Recommended."
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:46
-msgid "Advanced"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:54
-msgid "Field Background"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:61
-msgid "Focus Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/InputStylePanel.js:68
-msgid "Placeholder Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:21
-msgid "Layout"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:23
-msgid "Survey Layout"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:33
-msgid "Question Spacing"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:40
-msgid "16px"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:46
-msgid "Max Width"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:49
-msgid "Full width"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:55
-msgid "Stack Columns Below"
-msgstr ""
-
-#: src/Components/Settings/Design/LayoutPanel.js:56
-msgid "Screen width at which multi-column questions become full width."
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:24
-msgid "Progress Indicator"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:26
-msgid "Show completion progress"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:27
-msgid "Reflects how many questions have been answered."
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:53
-msgid "Show counter"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:59
-msgid "Progress Colours"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:66
-msgid "Fill Gradient"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:72
-msgid "Fill"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:79
-msgid "Track"
-msgstr ""
-
-#: src/Components/Settings/Design/ProgressPanel.js:85
-msgid "Thickness"
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:26
-msgid "Question Card"
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:32
-msgid "Style question containers"
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:33
-msgid "Turns each question into a designed card."
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:41
-msgid "Background"
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:63
-#: src/Settings.js:420
-#: src/Settings.js:465
-msgid "Border"
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:69
-#: src/Settings.js:418
-#: src/Settings.js:463
-#: src/Settings.js:479
-msgid "Padding"
-msgstr ""
-
-#: src/Components/Settings/Design/QuestionCardPanel.js:76
-msgid "Shadow"
-msgstr ""
-
-#: src/Components/Settings/Design/Shared.js:17
-#: src/Components/Settings/Design/Shared.js:79
-#: src/Components/Settings/Design/ThemePanel.js:52
-msgid "Pro"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:19
-msgid "Success State"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:21
-msgid "Headline"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:23
-msgid "Optional, e.g. “Thank you!”"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:28
-msgid "Message"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:34
-msgid "Presentation"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:40
-msgid "“Replace Form” swaps the questions for the thank-you panel on the frontend."
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:44
-msgid "Icon"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:55
-msgid "Icon Colour"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:61
-msgid "Visible For (ms)"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:70
-msgid "Motion & Surface"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:75
-msgid "Animation"
-msgstr ""
-
-#: src/Components/Settings/Design/SuccessPanel.js:87
-msgid "Panel Background"
-msgstr ""
-
-#: src/Components/Settings/Design/ThemePanel.js:58
-msgid "Theme Presets"
-msgstr ""
-
-#: src/Components/Settings/Design/ThemePanel.js:62
-msgid "Premium Themes"
-msgstr ""
-
-#: src/Components/Settings/Design/ThemePanel.js:69
-msgid "Applying a theme updates colours, borders and button styles. Your questions, wording and typography stay exactly as they are."
-msgstr ""
-
-#: src/Components/Settings/FieldAttr/Size.js:17
-msgid "Full Width (100%)"
-msgstr ""
-
-#: src/Components/Settings/FieldAttr/Size.js:18
-msgid "Two Thirds (66%)"
-msgstr ""
-
-#: src/Components/Settings/FieldAttr/Size.js:19
-msgid "Half Width (50%)"
-msgstr ""
-
-#: src/Components/Settings/FieldAttr/Size.js:20
-msgid "One Third (33%)"
-msgstr ""
-
-#: src/Components/Settings/FieldAttr/Size.js:21
-msgid "One Fourth (25%)"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:24
-#: src/Components/Settings/Fields/MultipleInput.js:16
-#: src/Components/Settings/Fields/Text.js:20
-#: src/Settings.js:452
-msgid "Label"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:26
-#: src/Components/Settings/Fields/MultipleInput.js:18
-#: src/Components/Settings/Fields/Text.js:22
-msgid "Label here"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:31
-#: src/Components/Settings/Fields/MultipleInput.js:23
-#: src/Components/Settings/Fields/Text.js:27
-msgid "Label Position"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:40
-msgid "First Year"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:48
-msgid "Last Year"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:55
-msgid "Leave blank for no limit. Visitors pick the date from their browser's calendar."
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:58
-#: src/Components/Settings/Fields/MultipleInput.js:30
-#: src/Components/Settings/Fields/Text.js:41
-msgid "Help Text"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:60
-#: src/Components/Settings/Fields/MultipleInput.js:32
-#: src/Components/Settings/Fields/Text.js:43
-msgid "Shown in a tooltip beside the label"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:68
-#: src/Components/Settings/Fields/MultipleInput.js:75
-#: src/Components/Settings/Fields/Text.js:51
-msgid "Disable"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:81
-#: src/Components/Settings/Fields/MultipleInput.js:88
-#: src/Components/Settings/Fields/Text.js:64
-msgid "CSS Class"
-msgstr ""
-
-#: src/Components/Settings/Fields/Date.js:83
-#: src/Components/Settings/Fields/MultipleInput.js:90
-#: src/Components/Settings/Fields/Text.js:66
-msgid "class name"
-msgstr ""
-
-#: src/Components/Settings/Fields/MultipleInput.js:37
-msgid "Choices"
-msgstr ""
-
-#: src/Components/Settings/Fields/MultipleInput.js:53
-msgid "Duplicate"
-msgstr ""
-
-#: src/Components/Settings/Fields/MultipleInput.js:59
-msgid "Add Choice"
-msgstr ""
-
-#: src/Components/Settings/Fields/MultipleInput.js:66
-msgid "Choice Columns"
-msgstr ""
-
-#: src/Components/Settings/Fields/Text.js:34
-msgid "Placeholder"
-msgstr ""
-
-#: src/Components/Settings/Fields/Text.js:36
-msgid "Placeholder here"
-msgstr ""
-
-#: src/Components/ShortcodeClip.js:98
-msgid "Shortcode"
-msgstr ""
-
-#: src/Components/ShortcodeClip.js:105
-msgid "Click to copy"
-msgstr ""
-
-#: src/Components/ShortcodeClip.js:112
-msgid "Copied!"
-msgstr ""
-
-#: src/Components/ShortcodeClip.js:112
-msgid "Copy"
-msgstr ""
-
-#: src/Components/ShortcodeClip.js:119
-msgid "Shortcode copied to clipboard"
-msgstr ""
-
-#: src/Components/ShortcodeClip.js:123
-msgid "Paste it into any post, page, or widget."
-msgstr ""
-
-#: src/Edit.js:111
-msgid "Extra guests"
-msgstr ""
-
-#: src/Edit.js:156
-msgid "Untitled question"
-msgstr ""
-
-#: src/Edit.js:181
-#: src/Edit.js:182
-msgid "Option 1"
-msgstr ""
-
-#: src/Edit.js:219
-msgid "Enter your label"
-msgstr ""
-
-#: src/Form.js:49
-msgid "Sorry, your response could not be sent. Please try again."
-msgstr ""
-
-#: src/Form.js:173
-msgid "Title Here"
-msgstr ""
-
-#: src/Form.js:177
-msgid "Description Here"
-msgstr ""
-
-#: src/Form.js:217
-#: src/Settings.js:373
-msgid "Select Field Type"
-msgstr ""
-
-#: src/Form.js:266
-#: src/Settings.js:388
-msgid "Add New Field"
-msgstr ""
-
-#: src/Form.js:284
-msgid "Required Field Missing"
-msgstr ""
-
-#: src/Settings.js:121
-#: src/Settings.js:415
-msgid "Form"
-msgstr ""
-
-#: src/Settings.js:122
-#: src/Settings.js:426
-msgid "Title"
-msgstr ""
-
-#: src/Settings.js:124
-#: src/Settings.js:439
-msgid "Description"
-msgstr ""
-
-#: src/Settings.js:126
-msgid "Success message"
-msgstr ""
-
-#: src/Settings.js:130
-msgid "Fields"
-msgstr ""
-
-#: src/Settings.js:161
-msgid "Marking a question required flags it in the form. Change how that flag looks - asterisk, badge or hidden - and its wording under Design → Labels & Dividers."
-msgstr ""
-
-#: src/Settings.js:166
-msgid "Number of stars"
-msgstr ""
-
-#: src/Settings.js:178
-#: src/Settings.js:213
-msgid "Minimum"
-msgstr ""
-
-#: src/Settings.js:185
-#: src/Settings.js:220
-msgid "Maximum"
-msgstr ""
-
-#: src/Settings.js:193
-#: src/Settings.js:227
-msgid "Step"
-msgstr ""
-
-#: src/Settings.js:200
-msgid "Starting value"
-msgstr ""
-
-#: src/Settings.js:233
-msgid "Leave blank for no limit."
-msgstr ""
-
-#: src/Settings.js:238
-msgid "Label when on"
-msgstr ""
-
-#: src/Settings.js:241
-msgid "Stored with the response, so it reads as words rather than true/false."
-msgstr ""
-
-#: src/Settings.js:246
-msgid "Label when off"
-msgstr ""
-
-#: src/Settings.js:255
-msgid "Offer a \"Maybe\" answer"
-msgstr ""
-
-#: src/Settings.js:262
-msgid "\"Going\" label"
-msgstr ""
-
-#: src/Settings.js:269
-msgid "\"Not going\" label"
-msgstr ""
-
-#: src/Settings.js:276
-msgid "\"Maybe\" label"
-msgstr ""
-
-#: src/Settings.js:284
-msgid "Renaming an answer changes only what visitors read. Every response stores the same three values either way, so a rename or a translation never splits the tally or orphans past answers."
-msgstr ""
-
-#: src/Settings.js:288
-msgid "Ask how many guests are coming"
-msgstr ""
-
-#: src/Settings.js:290
-msgid "Appears only once someone picks Going, and is stored as its own column so it can be totalled."
-msgstr ""
-
-#: src/Settings.js:296
-msgid "Guest question"
-msgstr ""
-
-#: src/Settings.js:303
-msgid "Most guests one person can bring"
-msgstr ""
-
-#: src/Settings.js:322
-msgid "Capacity"
-msgstr ""
-
-#: src/Settings.js:327
-msgid "No limit"
-msgstr ""
-
-#: src/Settings.js:329
-msgid "Seats, counted as the people going plus the guests they bring. Leave it empty for no limit. Checked as the response is saved, so it holds even where the page itself is cached."
-msgstr ""
-
-#: src/Settings.js:330
-msgid "Capacity, the waiting list and the attendee list are part of Survey Form Block Pro."
-msgstr ""
-
-#: src/Settings.js:336
-msgid "Once it is full"
-msgstr ""
-
-#: src/Settings.js:339
-msgid "Keep taking RSVPs, on a waiting list"
-msgstr ""
-
-#: src/Settings.js:340
-msgid "Refuse any further bookings"
-msgstr ""
-
-#: src/Settings.js:347
-msgid "Message when bookings are closed"
-msgstr ""
-
-#: src/Settings.js:349
-msgid "Sorry, this event is now full and is no longer taking bookings."
-msgstr ""
-
-#: src/Settings.js:354
-msgid "What to call the waiting list"
-msgstr ""
-
-#: src/Settings.js:357
-msgid "Used on the results Summary and the attendee list."
-msgstr ""
-
-#: src/Settings.js:362
-msgid "Message for someone put on the waiting list"
-msgstr ""
-
-#: src/Settings.js:364
-msgid "This event is full, so you are on the waiting list. We will be in touch if a place opens up."
-msgstr ""
-
-#: src/Settings.js:379
-msgid "Question Icon"
-msgstr ""
-
-#: src/Settings.js:391
-msgid "Sortable"
-msgstr ""
-
-#: src/Settings.js:416
-msgid "Background Color"
-msgstr ""
-
-#: src/Settings.js:423
-msgid "Success message color"
-msgstr ""
-
-#: src/Settings.js:427
-#: src/Settings.js:440
-#: src/Settings.js:453
-#: src/Settings.js:459
-#: src/Settings.js:469
-#: src/Settings.js:475
-msgid "Typography"
-msgstr ""
-
-#: src/Settings.js:429
-#: src/Settings.js:442
-#: src/Settings.js:455
-#: src/Settings.js:461
-#: src/Settings.js:471
-msgid "Color"
-msgstr ""
-
-#: src/Settings.js:431
-#: src/Settings.js:444
-msgid "Margin"
-msgstr ""
-
-#: src/Settings.js:458
-msgid "Input"
-msgstr ""
-
-#: src/Settings.js:468
-msgid "Radio and checkbox label"
-msgstr ""
-
-#: src/Settings.js:474
-msgid "Button"
-msgstr ""
-
-#: src/Settings.js:477
-msgid " Colors"
-msgstr ""
-
-#: src/Settings.js:489
-msgid "Unlock More with<br/>Survey Form Block Pro!"
-msgstr ""
-
-#: src/Settings.js:490
-msgid "The free design tools already go a long way - Pro adds the themes, layouts and motion that make a survey look bespoke."
-msgstr ""
-
-#: src/utils/design.js:36
-#: src/utils/design.js:295
-#: src/utils/design.js:304
-#: src/utils/design.js:313
-msgid "Classic"
-msgstr ""
-
-#: src/utils/design.js:39
-msgid "The original Survey Form Block look."
-msgstr ""
-
-#: src/utils/design.js:69
-msgid "Modern Minimal"
-msgstr ""
-
-#: src/utils/design.js:72
-msgid "Airy white surface, quiet borders, confident blue accent."
-msgstr ""
-
-#: src/utils/design.js:121
-msgid "Soft Card"
-msgstr ""
-
-#: src/utils/design.js:124
-msgid "Every question sits on its own softly elevated card."
-msgstr ""
-
-#: src/utils/design.js:173
-msgid "Clean Professional"
-msgstr ""
-
-#: src/utils/design.js:176
-#: src/variations.js:57
-msgid "Crisp business styling with a calm teal accent."
-msgstr ""
-
-#: src/utils/design.js:232
-msgid "Glassmorphism"
-msgstr ""
-
-#: src/utils/design.js:235
-msgid "Frosted translucent panel floating over a colour wash."
-msgstr ""
-
-#: src/utils/design.js:239
-msgid "Bold Gradient"
-msgstr ""
-
-#: src/utils/design.js:242
-msgid "Landing-page energy: saturated gradient with white type."
-msgstr ""
-
-#: src/utils/design.js:246
-msgid "Midnight Dark"
-msgstr ""
-
-#: src/utils/design.js:249
-msgid "Deep slate dark mode with a luminous sky accent."
-msgstr ""
-
-#: src/utils/design.js:253
-msgid "Elegant"
-msgstr ""
-
-#: src/utils/design.js:256
-msgid "Warm editorial cream with a refined gold rule."
-msgstr ""
-
-#: src/utils/design.js:260
-msgid "Neumorphic"
-msgstr ""
-
-#: src/utils/design.js:263
-msgid "Soft extruded surfaces, no hard borders."
-msgstr ""
-
-#: src/utils/design.js:267
-msgid "Sunset Warm"
-msgstr ""
-
-#: src/utils/design.js:270
-msgid "Friendly warm palette for feedback and NPS surveys."
-msgstr ""
-
-#: src/utils/design.js:274
-msgid "Ocean Cool"
-msgstr ""
-
-#: src/utils/design.js:277
-msgid "Fresh aquatic tones, generous rounding, calm contrast."
-msgstr ""
-
-#: src/utils/design.js:295
-msgid "Original stacked questions."
-msgstr ""
-
-#: src/utils/design.js:296
-#: src/utils/design.js:371
-msgid "Card"
-msgstr ""
-
-#: src/utils/design.js:296
-msgid "Each question in its own card."
-msgstr ""
-
-#: src/utils/design.js:297
-#: src/utils/design.js:318
-msgid "Minimal"
-msgstr ""
-
-#: src/utils/design.js:297
-msgid "Roomy spacing, hairline separators."
-msgstr ""
-
-#: src/utils/design.js:298
-msgid "Floating"
-msgstr ""
-
-#: src/utils/design.js:298
-msgid "Elevated cards that lift on focus."
-msgstr ""
-
-#: src/utils/design.js:299
-msgid "Split"
-msgstr ""
-
-#: src/utils/design.js:299
-msgid "Heading column beside the questions."
-msgstr ""
-
-#: src/utils/design.js:300
-msgid "Full Width"
-msgstr ""
-
-#: src/utils/design.js:300
-msgid "Landing-page scale and spacing."
-msgstr ""
-
-#: src/utils/design.js:305
-msgid "Outlined"
-msgstr ""
-
-#: src/utils/design.js:306
-#: src/utils/design.js:314
-msgid "Filled"
-msgstr ""
-
-#: src/utils/design.js:307
-msgid "Underline"
-msgstr ""
-
-#: src/utils/design.js:308
-msgid "Rounded"
-msgstr ""
-
-#: src/utils/design.js:309
-msgid "Floating Label"
-msgstr ""
-
-#: src/utils/design.js:315
-msgid "Outline"
-msgstr ""
-
-#: src/utils/design.js:317
-msgid "Soft"
-msgstr ""
-
-#: src/utils/design.js:322
-#: src/utils/design.js:341
-#: src/utils/design.js:350
-#: src/utils/design.js:377
-#: src/utils/design.js:395
-msgid "None"
-msgstr ""
-
-#: src/utils/design.js:323
-#: src/utils/design.js:351
-msgid "Lift"
-msgstr ""
-
-#: src/utils/design.js:324
-#: src/utils/design.js:380
-msgid "Scale"
-msgstr ""
-
-#: src/utils/design.js:325
-msgid "Glow"
-msgstr ""
-
-#: src/utils/design.js:326
-msgid "Slide Fill"
-msgstr ""
-
-#: src/utils/design.js:330
-msgid "Full"
-msgstr ""
-
-#: src/utils/design.js:342
-msgid "Fade In"
-msgstr ""
-
-#: src/utils/design.js:343
-#: src/utils/design.js:381
-msgid "Slide Up"
-msgstr ""
-
-#: src/utils/design.js:344
-msgid "Slide Left"
-msgstr ""
-
-#: src/utils/design.js:345
-msgid "Scale In"
-msgstr ""
-
-#: src/utils/design.js:346
-msgid "Reveal"
-msgstr ""
-
-#: src/utils/design.js:352
-msgid "Accent Glow"
-msgstr ""
-
-#: src/utils/design.js:353
-msgid "Accent Border"
-msgstr ""
-
-#: src/utils/design.js:357
-msgid "Linear"
-msgstr ""
-
-#: src/utils/design.js:359
-msgid "Segmented"
-msgstr ""
-
-#: src/utils/design.js:360
-msgid "Circular"
-msgstr ""
-
-#: src/utils/design.js:361
-msgid "Step Dots"
-msgstr ""
-
-#: src/utils/design.js:370
-msgid "Inline"
-msgstr ""
-
-#: src/utils/design.js:372
-msgid "Banner"
-msgstr ""
-
-#: src/utils/design.js:373
-msgid "Replace Form"
-msgstr ""
-
-#: src/utils/design.js:378
-msgid "Fade"
-msgstr ""
-
-#: src/utils/design.js:379
-msgid "Pop"
-msgstr ""
-
-#: src/utils/design.js:385
-msgid "Asterisk"
-msgstr ""
-
-#: src/utils/design.js:386
-msgid "“Required” badge"
-msgstr ""
-
-#: src/utils/design.js:387
-msgid "Hidden"
-msgstr ""
-
-#: src/utils/design.js:392
-msgid "Dashed"
-msgstr ""
-
-#: src/utils/design.js:393
-msgid "Dotted"
-msgstr ""
-
-#: src/utils/options.js:18
+#: build/index.js:1
 msgid "Text (Single Line)"
 msgstr ""
 
-#: src/utils/options.js:19
+#: build/index.js:1
 msgid "Paragraph (Multi Line)"
 msgstr ""
 
-#: src/utils/options.js:21
+#: build/index.js:1
+msgid "Email"
+msgstr ""
+
+#: build/index.js:1
 msgid "Number"
 msgstr ""
 
-#: src/utils/options.js:22
+#: build/index.js:1
 msgid "Phone"
 msgstr ""
 
-#: src/utils/options.js:23
+#: build/index.js:1
 msgid "Website / URL"
 msgstr ""
 
-#: src/utils/options.js:25
+#: build/index.js:1
 msgid "Checkbox Group"
 msgstr ""
 
-#: src/utils/options.js:26
+#: build/index.js:1
 msgid "Radio Buttons"
 msgstr ""
 
-#: src/utils/options.js:27
+#: build/index.js:1
 msgid "Dropdown Menu"
 msgstr ""
 
-#: src/utils/options.js:28
+#: build/index.js:1
 msgid "Switch / Toggle"
 msgstr ""
 
-#: src/utils/options.js:30
+#: build/index.js:1
 msgid "Star Rating"
 msgstr ""
 
-#: src/utils/options.js:31
+#: build/index.js:1
 msgid "Opinion Scale (1-10)"
 msgstr ""
 
-#: src/utils/options.js:32
+#: build/index.js:1
 msgid "NPS (Net Promoter Score)"
 msgstr ""
 
-#: src/utils/options.js:33
+#: build/index.js:1
 msgid "Range Slider"
 msgstr ""
 
-#: src/utils/options.js:34
+#: build/index.js:1
 msgid "RSVP (Going / Not going / Maybe)"
 msgstr ""
 
-#: src/utils/options.js:36
+#: build/index.js:1
 msgid "Date Picker"
 msgstr ""
 
-#: src/utils/options.js:37
+#: build/index.js:1
 msgid "Section Divider Header"
 msgstr ""
 
-#: src/utils/options.js:41
+#: build/index.js:1
 msgid "General"
 msgstr ""
 
-#: src/utils/options.js:42
+#: build/index.js:1
 msgid "Design"
 msgstr ""
 
-#: src/variations.js:46
+#: build/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Classic"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "The original Survey Form Block look."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Modern Minimal"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Airy white surface, quiet borders, confident blue accent."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Soft Card"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Every question sits on its own softly elevated card."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Clean Professional"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Crisp business styling with a calm teal accent."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Original stacked questions."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Card"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Each question in its own card."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Minimal"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Roomy spacing, hairline separators."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Outlined"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Filled"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Outline"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Lift"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Fade In"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Linear"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Inline"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Fade"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Full"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Asterisk"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "“Required” badge"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Full Width (100%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Two Thirds (66%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Half Width (50%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "One Third (33%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "One Fourth (25%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label here"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Placeholder"
+msgstr ""
+
+#: build/index.js:1
+msgid "Placeholder here"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shown in a tooltip beside the label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Disable"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Required"
+msgstr ""
+
+#: build/index.js:1
+msgid "CSS Class"
+msgstr ""
+
+#: build/index.js:1
+msgid "class name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Choices"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Choice"
+msgstr ""
+
+#: build/index.js:1
+msgid "Choice Columns"
+msgstr ""
+
+#: build/index.js:1
+msgid "First Year"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last Year"
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank for no limit. Visitors pick the date from their browser's calendar."
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Presets"
+msgstr ""
+
+#: build/index.js:1
+msgid "Applying a theme updates colours, borders and button styles. Your questions, wording and typography stay exactly as they are."
+msgstr ""
+
+#: build/index.js:1
+msgid "Seven more themes - Glassmorphism, Bold Gradient, Midnight Dark, Elegant, Neumorphic, Sunset Warm and Ocean Cool - are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:1
+msgid "Survey Layout"
+msgstr ""
+
+#: build/index.js:1
+msgid "Question Spacing"
+msgstr ""
+
+#: build/index.js:1
+msgid "16px"
+msgstr ""
+
+#: build/index.js:1
+msgid "Max Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Full width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stack Columns Below"
+msgstr ""
+
+#: build/index.js:1
+msgid "Screen width at which multi-column questions become full width."
+msgstr ""
+
+#: build/index.js:1
+msgid "Floating, Split and Full Width layouts are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Input Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Field Appearance"
+msgstr ""
+
+#: build/index.js:1
+msgid "Corner Radius"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inherit"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible Focus Ring"
+msgstr ""
+
+#: build/index.js:1
+msgid "Keeps keyboard navigation obvious. Recommended."
+msgstr ""
+
+#: build/index.js:1
+msgid "Filled, Underline, Rounded and Floating Label fields, and field background, focus and placeholder colours, are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Submit Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Submit"
+msgstr ""
+
+#: build/index.js:1
+msgid "Align"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Effect"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient, Soft and Minimal buttons, Scale, Glow and Slide Fill hover effects, hover colours and the transition speed are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Effects & Motion"
+msgstr ""
+
+#: build/index.js:1
+msgid "Question Entrance"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animations are automatically disabled for visitors who prefer reduced motion."
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide Up, Slide Left, Scale In and Reveal entrances, and their duration and stagger, are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Progress Indicator"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show completion progress"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reflects how many questions have been answered."
+msgstr ""
+
+#: build/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show counter"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient, Segmented, Circular and Step Dots progress styles, and the progress colours and thickness, are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Success State"
+msgstr ""
+
+#: build/index.js:1
+msgid "Headline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Optional, e.g. “Thank you!”"
+msgstr ""
+
+#: build/index.js:1
+msgid "Message"
+msgstr ""
+
+#: build/index.js:1
+msgid "Presentation"
+msgstr ""
+
+#: build/index.js:1
+msgid "“Replace Form” swaps the questions for the thank-you panel on the frontend."
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Colour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible For (ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Motion & Surface"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Banner and Replace Form presentations, Pop, Scale and Slide Up animations, and a panel background colour are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Labels & Dividers"
+msgstr ""
+
+#: build/index.js:1
+msgid "Required Field Marker"
+msgstr ""
+
+#: build/index.js:1
+msgid "Required Badge Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shown beside the label of every required question."
+msgstr ""
+
+#: build/index.js:1
+msgid "Required Marker Colour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help Icon Colour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Section Divider"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Colour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Thickness"
+msgstr ""
+
+#: build/index.js:1
+msgid "Section Heading Colour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Section Description Colour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed, dotted and gradient divider lines are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Form"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Description"
+msgstr ""
+
+#: build/index.js:1
+msgid "Success message"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fields"
+msgstr ""
+
+#: build/index.js:1
+msgid "Marking a question required flags it in the form. Change how that flag looks - asterisk, badge or hidden - and its wording under Design → Labels & Dividers."
+msgstr ""
+
+#: build/index.js:1
+msgid "Number of stars"
+msgstr ""
+
+#: build/index.js:1
+msgid "Minimum"
+msgstr ""
+
+#: build/index.js:1
+msgid "Maximum"
+msgstr ""
+
+#: build/index.js:1
+msgid "Step"
+msgstr ""
+
+#: build/index.js:1
+msgid "Starting value"
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank for no limit."
+msgstr ""
+
+#: build/index.js:1
+msgid "Label when on"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stored with the response, so it reads as words rather than true/false."
+msgstr ""
+
+#: build/index.js:1
+msgid "Label when off"
+msgstr ""
+
+#: build/index.js:1
+msgid "Offer a \"Maybe\" answer"
+msgstr ""
+
+#: build/index.js:1
+msgid "\"Going\" label"
+msgstr ""
+
+#: build/index.js:1
+msgid "\"Not going\" label"
+msgstr ""
+
+#: build/index.js:1
+msgid "\"Maybe\" label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Renaming an answer changes only what visitors read. Every response stores the same three values either way, so a rename or a translation never splits the tally or orphans past answers."
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask how many guests are coming"
+msgstr ""
+
+#: build/index.js:1
+msgid "Appears only once someone picks Going, and is stored as its own column so it can be totalled."
+msgstr ""
+
+#: build/index.js:1
+msgid "Guest question"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "How many extra guests?"
+msgstr ""
+
+#: build/index.js:1
+msgid "Most guests one person can bring"
+msgstr ""
+
+#: build/index.js:1
+msgid "Capacity limits, a waiting list and the attendee list are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Field Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "An icon on each question, from thirty to choose from, is available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sortable"
+msgstr ""
+
+#: build/index.js:1
+msgid "Question Card"
+msgstr ""
+
+#: build/index.js:1
+msgid "Design the container of every question - background or gradient, border, padding, shadow and a hover effect - in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Survey Backdrop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Frame the survey with a colour, gradient or photo backdrop, a readability overlay and a frosted-glass blur in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border"
+msgstr ""
+
+#: build/index.js:1
+msgid "Success message color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Margin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Input"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radio and checkbox label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/index.js:1
+msgid " Colors"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Not at all likely"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Extremely likely"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "0-6 Detractors"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "7-8 Passives"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "9-10 Promoters"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Not answered"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "One fewer guest"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "One more guest"
+msgstr ""
+
+#: build/index.js:1
+msgid "Extra guests"
+msgstr ""
+
+#: build/index.js:1
+msgid "Untitled question"
+msgstr ""
+
+#: build/index.js:1
+msgid "Option 1"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter your label"
+msgstr ""
+
+#: build/index.js:1
 msgid "Survey Form – Modern Minimal"
 msgstr ""
 
-#: src/variations.js:47
+#: build/index.js:1
 msgid "Airy white survey with quiet borders and a blue accent."
 msgstr ""
 
-#: src/variations.js:51
+#: build/index.js:1
 msgid "Survey Form – Soft Card"
 msgstr ""
 
-#: src/variations.js:52
+#: build/index.js:1
 msgid "Each question on its own softly elevated card."
 msgstr ""
 
-#: src/variations.js:56
+#: build/index.js:1
 msgid "Survey Form – Clean Professional"
 msgstr ""
 
-#: src/block.json
+#: build/index.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Click to copy"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copied!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shortcode copied to clipboard"
+msgstr ""
+
+#: build/index.js:1
+msgid "Paste it into any post, page, or widget."
+msgstr ""
+
+#: build/block.json
 msgctxt "block title"
 msgid "Survey Form Block"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block description"
 msgid "Create custom survey forms easily with the Survey Form Block plugin"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "survey"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "block"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "form"
 msgstr ""

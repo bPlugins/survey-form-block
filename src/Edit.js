@@ -226,10 +226,10 @@ const Edit = props => {
 		<Settings updateObject={updateObject} setFormData={setFormData} formData={formData} attributes={attributes} setAttributes={setAttributes} activeIndex={activeIndex} setActiveIndex={setActiveIndex} updateFields={updateFields} addField={addField} onDuplicateFields={onDuplicateFields} removeField={removeField} hasPro={hasPro} />
 
 		<div id={elId}>
-			<Style attributes={attributes} id={elId} hasPro={hasPro} />
+			<Style attributes={attributes} id={elId} />
 
 			<div className={'svbMainArea'}>
-				<Form RichText={RichText} fieldsEls={fieldsEls} updateObject={updateObject} postData={postData} Tooltip={Tooltip} requireError={requireError} setRequireError={setRequireError} LabelPositionOpt={LabelPositionOpt} fieldTypeOpt={fieldTypeOpt} __={__} SelectControl={SelectControl} attributes={attributes} setAttributes={setAttributes} updateFields={updateFields} addField={addField} onDuplicateFields={onDuplicateFields} removeField={removeField} activeIndex={activeIndex} setActiveIndex={setActiveIndex} formData={formData} setFormData={setFormData} isBackend={true} hasPro={hasPro} />
+				<Form RichText={RichText} fieldsEls={fieldsEls} updateObject={updateObject} postData={postData} Tooltip={Tooltip} requireError={requireError} setRequireError={setRequireError} LabelPositionOpt={LabelPositionOpt} fieldTypeOpt={fieldTypeOpt} __={__} SelectControl={SelectControl} attributes={attributes} setAttributes={setAttributes} updateFields={updateFields} addField={addField} onDuplicateFields={onDuplicateFields} removeField={removeField} activeIndex={activeIndex} setActiveIndex={setActiveIndex} formData={formData} setFormData={setFormData} isBackend={true} />
 			</div>
 		</div>
 	</div>;

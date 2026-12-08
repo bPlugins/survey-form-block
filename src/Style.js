@@ -3,7 +3,7 @@ import { getBorderCSS, getColorsCSS, getTypoCSS } from '../../bpl-tools/utils/ge
 import { getDesignCSS, TEXT_INPUTS } from './utils/designCSS';
 import { withAttributeDefaults } from './utils/attributes';
 
-const Style = ({ attributes: rawAttributes, id, hasPro = false }) => {
+const Style = ({ attributes: rawAttributes, id }) => {
 	// A block saved before a style sub-key existed would otherwise hand undefined
 	// to getBoxValue()/getBorderCSS() and throw, blanking the whole survey.
 	const attributes = withAttributeDefaults(rawAttributes);
@@ -118,7 +118,7 @@ const Style = ({ attributes: rawAttributes, id, hasPro = false }) => {
 			`;
 		}).join(' ')}
 
-		${getDesignCSS(attributes, id, hasPro)}
+		${getDesignCSS(attributes, id)}
 
 	`}} />;
 };

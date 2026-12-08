@@ -255,12 +255,13 @@ export const welcomeInfo = (adminUrl) => ({
 		'Question card designer — background or gradient, border, radius, shadow, padding and hover states',
 		'Filled, Underline, Rounded and Floating Label input styles',
 		'Focus colour, field background and placeholder colour controls',
-		'Gradient, Soft and Minimal button styles with scale, glow and slide-fill hovers, and hover colours',
-		'Slide, scale and reveal entrance animations',
-		'Gradient, Segmented, Circular and Step-Dot progress indicators',
+		'Gradient, Soft and Minimal button styles with scale, glow and slide-fill hovers, hover colours and transition speed',
+		'Slide, scale and reveal entrance animations, with their duration and stagger',
+		'Gradient, Segmented, Circular and Step-Dot progress indicators, and progress colours and thickness',
 		'Survey backdrop: gradient, image, readability overlay and glass blur',
 		'Banner and full-replace success states with pop, scale and slide animations',
-		'23 more question icons and a gradient divider'
+		'An icon on each question, from thirty',
+		'Dashed, dotted and gradient section dividers'
 	]
 });
 

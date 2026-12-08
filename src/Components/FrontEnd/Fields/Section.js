@@ -1,7 +1,7 @@
-import { getIcon } from '../../../utils/svbIcons';
+import { getQuestionIcon } from '../../../utils/svbIcons';
 
 const Section = ({ fieldEls, help, icon = '' }) => {
-	const iconEl = icon ? getIcon(icon) : null;
+	const iconEl = getQuestionIcon(icon);
 
 	return (
 		<div className="svbSectionDivider">

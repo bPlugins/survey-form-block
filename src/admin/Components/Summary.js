@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-
-import Roster from './Roster';
+import { applyFilters } from '@wordpress/hooks';
 
 /**
  * Results summary for one survey.
@@ -216,13 +215,12 @@ export const RsvpBody = ({ q, formId }) => {
 				: __('This event is full.', 'survey-form-block')}
 		</p>}
 
-		{/* The attendee list is part of Survey Form Block Pro, which says so here. */}
-		{window.svbData?.proFeatures?.rsvpRoster
-			? <Roster formId={formId} />
-			: <p className="svbCardNote">
-				{__('A capacity limit, a waiting list and the attendee list - one line per person, with their guests - are part of Survey Form Block Pro.', 'survey-form-block')}
-				{window.svbData?.pricingUrl ? <> <a className="svbLinkButton" href={window.svbData.pricingUrl}>{__('See what is in it', 'survey-form-block')}</a></> : null}
-			</p>}
+		{/* Survey Form Block Pro adds the attendee list here; this plugin has
+			none, and says so in one line. */}
+		{applyFilters('svb.admin.rsvpRoster', null, { formId }) || <p className="svbCardNote">
+			{__('A capacity limit, a waiting list and the attendee list - one line per person, with their guests - are available in the Premium version.', 'survey-form-block')}
+			{window.svbData?.pricingUrl ? <> <a className="svbLinkButton" href={window.svbData.pricingUrl}>{__('See what is in it', 'survey-form-block')}</a></> : null}
+		</p>}
 	</>;
 };
 

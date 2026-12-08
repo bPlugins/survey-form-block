@@ -104,14 +104,15 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
                 'config' => $config,
             ];
 
-            // Sent as one comma-separated field rather than an array, so that
-            // "none ticked" still arrives. An empty array appends nothing to a
-            // FormData, which would read as "not sent" and keep the old list.
-            if (isset($_POST['rsvpStatuses'])) {
-                $input['rsvpStatuses'] = array_values(array_filter(
-                    array_map('trim', explode(',', sanitize_text_field(wp_unslash($_POST['rsvpStatuses']))))
-                ));
-            }
+            /**
+             * The destination settings read from this request, before they are
+             * validated and stored. Lets an add-on read the settings of the
+             * destination fields it adds; the nonce and capability are already
+             * checked by the time this runs.
+             *
+             * @param array $input
+             */
+            $input = apply_filters('svb_notify_save_input', $input);
 
             $saved = BPSVB_Notify_Destinations::save($input);
 

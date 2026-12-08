@@ -87,7 +87,7 @@ if (!class_exists('BPSVB_Notify_Destinations')) {
             return array_map(function ($destination) {
                 $channel = BPSVB_Notify_Channels::get($destination['channel']);
 
-                return [
+                $row = [
                     'id' => $destination['id'],
                     'channel' => $destination['channel'],
                     'channelLabel' => $channel ? $channel->label() : $destination['channel'],
@@ -95,11 +95,19 @@ if (!class_exists('BPSVB_Notify_Destinations')) {
                     'mode' => $destination['mode'],
                     'includeAnswers' => (bool) $destination['include_answers'],
                     'surveys' => isset($destination['surveys']) ? (array) $destination['surveys'] : [],
-                    'rsvpStatuses' => isset($destination['rsvp_statuses']) ? (array) $destination['rsvp_statuses'] : [],
                     'target' => self::describe($destination),
                     'active' => 'off' !== $destination['mode'],
                     'created' => (int) $destination['created'],
                 ];
+
+                /**
+                 * One destination as the admin screen sees it. Must never
+                 * carry credentials.
+                 *
+                 * @param array $row         Admin view.
+                 * @param array $destination Stored destination.
+                 */
+                return apply_filters('svb_notify_destination_admin', $row, $destination);
             }, self::all());
         }
 
@@ -187,17 +195,30 @@ if (!class_exists('BPSVB_Notify_Destinations')) {
                 'mode' => $mode,
                 'include_answers' => !empty($input['include_answers']),
                 // Absent means "leave as it was", not "clear". Saving from a
-                // form that does not carry a narrowing - which was every save
-                // until the RSVP routing form existed - must not silently widen
+                // form that does not carry a narrowing must not silently widen
                 // a destination that had been narrowed through the API.
                 'surveys' => array_key_exists('surveys', $input)
                     ? self::cleanSurveys($input['surveys'])
                     : (isset($existing['surveys']) ? (array) $existing['surveys'] : []),
-                'rsvp_statuses' => array_key_exists('rsvpStatuses', $input)
-                    ? self::cleanStatuses($input['rsvpStatuses'])
-                    : (isset($existing['rsvp_statuses']) ? (array) $existing['rsvp_statuses'] : []),
                 'created' => $existing ? (int) $existing['created'] : time(),
             ];
+
+            // Anything stored that this plugin does not know about - a setting
+            // an add-on keeps on the destination - is carried over untouched,
+            // so a save from here never erases it.
+            if ($existing) {
+                $destination = array_merge($existing, $destination);
+            }
+
+            /**
+             * A destination about to be stored. Lets an add-on keep the
+             * settings of the destination fields it adds.
+             *
+             * @param array      $destination Validated destination.
+             * @param array      $input       What was submitted.
+             * @param array|null $existing    The stored destination, if any.
+             */
+            $destination = apply_filters('svb_notify_destination_save', $destination, $input, $existing);
 
             if ('' === $destination['label']) {
                 $destination['label'] = $channel->label();
@@ -278,35 +299,6 @@ if (!class_exists('BPSVB_Notify_Destinations')) {
             }
 
             return in_array($form_id, $surveys, true);
-        }
-
-        /**
-         * Narrows a destination to particular RSVP answers.
-         *
-         * Only stored here. Sending by RSVP answer is part of Survey Form Block
-         * Pro, a separate download, which reads this list through the
-         * svb_notify_destination_wants filter.
-         *
-         * @param mixed $input
-         * @return string[] Known values only, deduplicated.
-         */
-        private static function cleanStatuses($input)
-        {
-            $known = class_exists('BPSVB_Rsvp')
-                ? array_merge(BPSVB_Rsvp::CHOOSABLE, [BPSVB_Rsvp::WAITLIST])
-                : ['going', 'not_going', 'maybe', 'waitlist'];
-
-            $picked = array_values(array_unique(array_filter(
-                array_map('sanitize_key', (array) $input),
-                function ($status) use ($known) {
-                    return in_array($status, $known, true);
-                }
-            )));
-
-            // Every answer ticked means the same thing as none ticked, and
-            // saying it the short way keeps a destination from quietly going
-            // silent if a later release adds a status this list predates.
-            return count($picked) === count($known) ? [] : $picked;
         }
 
         /**

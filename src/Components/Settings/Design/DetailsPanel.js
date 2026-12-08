@@ -6,11 +6,11 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, __experimentalUnitControl as UnitControl, TextControl } from '@wordpress/components';
 
-import { REQUIRED_MARKS, DIVIDER_STYLES } from '../../../utils/design';
-import { OptionGrid } from './Shared';
+import { REQUIRED_MARKS, getOptions } from '../../../utils/design';
+import { OptionGrid, PremiumNote, ProSlot } from './Shared';
 import { ColorControl } from '../../../../../bpl-tools/Components';
 
-const DetailsPanel = ({ design, setSection, hasPro, onProClick }) => {
+const DetailsPanel = ({ design, setSection }) => {
 	const { divider, label } = design;
 
 	return (
@@ -20,8 +20,6 @@ const DetailsPanel = ({ design, setSection, hasPro, onProClick }) => {
 				options={REQUIRED_MARKS}
 				value={label.requiredMark || 'asterisk'}
 				onChange={val => setSection('label', { requiredMark: val })}
-				hasPro={true}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
@@ -51,11 +49,9 @@ const DetailsPanel = ({ design, setSection, hasPro, onProClick }) => {
 
 			<OptionGrid
 				label={__('Line Style', 'survey-form-block')}
-				options={DIVIDER_STYLES}
+				options={getOptions('dividerStyles')}
 				value={divider.style || 'solid'}
 				onChange={val => setSection('divider', { style: val })}
-				hasPro={hasPro}
-				onProClick={onProClick}
 				columns="three"
 			/>
 
@@ -87,13 +83,11 @@ const DetailsPanel = ({ design, setSection, hasPro, onProClick }) => {
 				onChange={val => setSection('divider', { descriptionColor: val })}
 			/>
 
-			<div className="svbPanelDivider">
-				<span>{__('Question Icons', 'survey-form-block')}</span>
-			</div>
+			<ProSlot name="questionIconsHelp" design={design} setSection={setSection} />
 
-			<p className="svbControlHelp">
-				{__('Pick an icon per question in the General tab → Fields panel.', 'survey-form-block')}
-			</p>
+			<PremiumNote>
+				{__('Dashed, dotted and gradient divider lines are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

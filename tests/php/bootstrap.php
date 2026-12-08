@@ -66,7 +66,6 @@ if (!class_exists('BPSVB_Pro')) {
 
         public static function active() { return (bool) self::$premium; }
 
-        public static function features() { return []; }
     }
 }
 

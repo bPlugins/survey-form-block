@@ -11,8 +11,8 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, Notice } from '@wordpress/components';
 
-import { THEMES, applyTheme } from '../../../utils/design';
-import { ProTag } from './Shared';
+import { getThemes, applyTheme } from '../../../utils/design';
+import { PremiumNote } from './Shared';
 
 const ThemeSwatch = ({ swatch }) => (
 	<span className="svbThemeSwatch" style={{ background: swatch.bg, borderColor: swatch.border }}>
@@ -22,54 +22,36 @@ const ThemeSwatch = ({ swatch }) => (
 	</span>
 );
 
-const ThemePanel = ({ attributes, setAttributes, design, hasPro, onProClick }) => {
-	const free = THEMES.filter(t => !t.pro);
-	const pro = THEMES.filter(t => t.pro);
+const ThemePanel = ({ attributes, setAttributes, design }) => (
+	<PanelBody className="bPlPanelBody svbDesignPanel" title={__('Theme Presets', 'survey-form-block')} initialOpen={true}>
+		<div className="svbThemeGrid">
+			{getThemes().map(theme => {
+				const active = design.theme === theme.name;
 
-	const pick = theme => {
-		if (theme.pro && !hasPro) {
-			return onProClick();
-		}
+				return (
+					<button
+						key={theme.name}
+						type="button"
+						className={`svbThemeCard ${active ? 'isActive' : ''}`}
+						onClick={() => setAttributes(applyTheme(theme.name, attributes))}
+						title={theme.description}
+						aria-pressed={active}
+					>
+						<ThemeSwatch swatch={theme.swatch} />
+						<span className="svbThemeName">{theme.label}</span>
+					</button>
+				);
+			})}
+		</div>
 
-		setAttributes(applyTheme(theme.name, attributes));
-	};
+		<Notice status="info" isDismissible={false} className="svbInlineNotice">
+			{__('Applying a theme updates colours, borders and button styles. Your questions, wording and typography stay exactly as they are.', 'survey-form-block')}
+		</Notice>
 
-	const renderTheme = theme => {
-		const locked = theme.pro && !hasPro;
-		const active = design.theme === theme.name;
-
-		return (
-			<button
-				key={theme.name}
-				type="button"
-				className={`svbThemeCard ${active ? 'isActive' : ''} ${locked ? 'isLocked' : ''}`}
-				onClick={() => pick(theme)}
-				title={theme.description}
-				aria-pressed={active}
-			>
-				<ThemeSwatch swatch={theme.swatch} />
-				<span className="svbThemeName">{theme.label}</span>
-				{locked && <span className="svbThemeLock">{__('Pro', 'survey-form-block')}</span>}
-			</button>
-		);
-	};
-
-	return (
-		<PanelBody className="bPlPanelBody svbDesignPanel" title={__('Theme Presets', 'survey-form-block')} initialOpen={true}>
-			<div className="svbThemeGrid">{free.map(renderTheme)}</div>
-
-			<div className="svbPanelDivider">
-				<span>{__('Premium Themes', 'survey-form-block')}</span>
-				<ProTag />
-			</div>
-
-			<div className="svbThemeGrid">{pro.map(renderTheme)}</div>
-
-			<Notice status="info" isDismissible={false} className="svbInlineNotice">
-				{__('Applying a theme updates colours, borders and button styles. Your questions, wording and typography stay exactly as they are.', 'survey-form-block')}
-			</Notice>
-		</PanelBody>
-	);
-};
+		<PremiumNote>
+			{__('Seven more themes - Glassmorphism, Bold Gradient, Midnight Dark, Elegant, Neumorphic, Sunset Warm and Ocean Cool - are available in the Premium version.', 'survey-form-block')}
+		</PremiumNote>
+	</PanelBody>
+);
 
 export default ThemePanel;

@@ -10,8 +10,9 @@
  *
  * Pro sets that answer itself, through the bpsvb_pro_active filter, from its
  * own code. Pro features (premium themes and layouts, RSVP capacity, the
- * attendee list, routing by RSVP answer) live entirely in that code and plug
- * into this plugin through filters.
+ * attendee list, routing by RSVP answer) live entirely in that code - their
+ * settings included - and plug into this plugin through filters. Where Pro has
+ * more, this plugin's screens say so in one line of text.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -53,23 +54,6 @@ if ( ! class_exists( 'BPSVB_Pro' ) ) {
 		}
 
 		/**
-		 * The Pro features that are present, so an admin screen can show their
-		 * controls instead of a note about them.
-		 *
-		 * @return array Feature name => true.
-		 */
-		public static function features() {
-			/**
-			 * Filled in by Survey Form Block Pro with the features it adds.
-			 *
-			 * @param array $features
-			 */
-			$features = apply_filters( 'bpsvb_pro_features', [] );
-
-			return is_array( $features ) ? $features : [];
-		}
-
-		/**
 		 * Where "Upgrade" links point.
 		 *
 		 * @return string
@@ -86,7 +70,7 @@ if ( ! class_exists( 'BPSVB_Pro' ) ) {
 
 		/**
 		 * Gives the block editor the address of the pricing page, for the
-		 * "available in Pro" notes in the block settings.
+		 * "available in the Premium version" notes in the block settings.
 		 *
 		 * @return void
 		 */

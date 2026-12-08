@@ -8,13 +8,12 @@ import { produce } from 'immer';
 // Settings Components
 import { ColorControl, ColorsControl, Label, SortableControl, Typography } from '../../bpl-tools/Components';
 import { BorderControl } from '../../bpl-tools/Components/Deprecated';
-import { AdvertiseCard, ProModal } from '../../bpl-tools/ProControls';
+import { AdvertiseCard } from '../../bpl-tools/ProControls';
 
 import { tabController } from '../../bpl-tools/utils/functions';
 import { fieldTypeOpt, generalStyleTabs, titleAlignOpt } from './utils/options';
 import { getDesign } from './utils/design';
-import { getPricingUrl, PRO_FEATURES } from './utils/premium';
-import { ICON_OPTIONS, SVB_ICONS, getIcon } from './utils/svbIcons';
+import { getPricingUrl } from './utils/premium';
 
 import Text from './Components/Settings/Fields/Text';
 import TextArea from './Components/Settings/Fields/TextArea';
@@ -24,15 +23,13 @@ import Date from './Components/Settings/Fields/Date';
 // Design tab panels
 import ThemePanel from './Components/Settings/Design/ThemePanel';
 import LayoutPanel from './Components/Settings/Design/LayoutPanel';
-import QuestionCardPanel from './Components/Settings/Design/QuestionCardPanel';
 import InputStylePanel from './Components/Settings/Design/InputStylePanel';
 import ButtonPanel from './Components/Settings/Design/ButtonPanel';
 import EffectsPanel from './Components/Settings/Design/EffectsPanel';
 import ProgressPanel from './Components/Settings/Design/ProgressPanel';
-import BackgroundPanel from './Components/Settings/Design/BackgroundPanel';
 import SuccessPanel from './Components/Settings/Design/SuccessPanel';
 import DetailsPanel from './Components/Settings/Design/DetailsPanel';
-import { OptionGrid, ProGate } from './Components/Settings/Design/Shared';
+import { PremiumNote, PremiumOnlyPanel, ProSlot } from './Components/Settings/Design/Shared';
 
 import { emUnit, pxUnit } from '../../bpl-tools/utils/options';
 
@@ -54,7 +51,6 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 	const { form, fields, labelS, input, radioCheckLabelTypo, radioCheckLabelColor, button } = attributes;
 	const { bgColor, padding, border, title, description, descriptionTypo, descriptionColor, descriptionMargin, descriptionAlign, titleTypo, titleColor, titleMargin, titleAlign, successMsg, successMsgColor } = form;
 
-	const [isProModalOpen, setIsProModalOpen] = useState(false);
 	const [device, setDevice] = useState('desktop');
 
 	const design = getDesign(attributes.design);
@@ -67,9 +63,7 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 		design: { ...design, [section]: { ...design[section], ...patch } }
 	});
 
-	const onProClick = () => setIsProModalOpen(true);
-
-	const designProps = { design, setDesign, setSection, hasPro, onProClick };
+	const designProps = { design, setDesign, setSection };
 
 	// Child Field Add
 	const addChildField = (index) => {
@@ -104,15 +98,6 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 		...myFields,
 		updateFields
 	};
-
-	// The icons drawn by this plugin can be used by everyone; the rest are
-	// drawn by Survey Form Block Pro and are only listed here.
-	const iconOptions = ICON_OPTIONS.map(o => ({
-		value: o.value,
-		label: o.label,
-		pro: Boolean(o.value) && !SVB_ICONS[o.value],
-		preview: o.value ? <span className="svbIconPreview">{getIcon(o.value)}</span> : <span className="svbIconPreview svbIconNone">—</span>
-	}));
 
 	return <>
 		<InspectorControls>
@@ -308,66 +293,11 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 								/>
 							</>}
 
-							{/* ProGate, not a disabled input: a disabled control fires no
-								click at all, so the upsell underneath it was unreachable
-								exactly where an interested author would press. */}
-							<ProGate hasPro={hasPro} onProClick={onProClick}>
-								{/* One child, not two: with Pro ProGate returns its
-									children untouched, and handing it a bare array makes
-									React ask for keys on controls that are not a list. */}
-								<>
-									<TextControl
-										type='number'
-										min={0}
-										label={__('Capacity', 'survey-form-block')}
-										// Empty, not "0". A capacity box reading zero looks
-										// like an event nobody can join; the placeholder says
-										// what an empty one actually means.
-										value={0 < numberOr(myFields.capacity, 0) ? numberOr(myFields.capacity, 0) : ''}
-										placeholder={__('No limit', 'survey-form-block')}
-										help={hasPro
-											? __('Seats, counted as the people going plus the guests they bring. Leave it empty for no limit. Checked as the response is saved, so it holds even where the page itself is cached.', 'survey-form-block')
-											: __('Capacity, the waiting list and the attendee list are part of Survey Form Block Pro.', 'survey-form-block')}
-										onChange={(val) => updateFields(activeIndex, 'capacity', Math.max(0, toNumber(val, 0)))}
-									/>
+							<ProSlot name="rsvpCapacity" field={myFields} index={activeIndex} updateFields={updateFields} />
 
-									{0 < numberOr(myFields.capacity, 0) && <>
-										<SelectControl
-											label={__('Once it is full', 'survey-form-block')}
-											value={myFields.capacityFull ?? 'waitlist'}
-											options={[
-												{ label: __('Keep taking RSVPs, on a waiting list', 'survey-form-block'), value: 'waitlist' },
-												{ label: __('Refuse any further bookings', 'survey-form-block'), value: 'close' }
-											]}
-											onChange={(val) => updateFields(activeIndex, 'capacityFull', val)}
-										/>
-
-										{'close' === (myFields.capacityFull ?? 'waitlist')
-											? <TextareaControl
-												label={__('Message when bookings are closed', 'survey-form-block')}
-												value={myFields.fullMsg ?? ''}
-												placeholder={__('Sorry, this event is now full and is no longer taking bookings.', 'survey-form-block')}
-												onChange={(val) => updateFields(activeIndex, 'fullMsg', val)}
-											/>
-											: <>
-												<TextControl
-													label={__('What to call the waiting list', 'survey-form-block')}
-													value={myFields.waitlistLabel ?? ''}
-													placeholder={__('Waiting list', 'survey-form-block')}
-													help={__('Used on the results Summary and the attendee list.', 'survey-form-block')}
-													onChange={(val) => updateFields(activeIndex, 'waitlistLabel', val)}
-												/>
-
-												<TextareaControl
-													label={__('Message for someone put on the waiting list', 'survey-form-block')}
-													value={myFields.waitlistMsg ?? ''}
-													placeholder={__('This event is full, so you are on the waiting list. We will be in touch if a place opens up.', 'survey-form-block')}
-													onChange={(val) => updateFields(activeIndex, 'waitlistMsg', val)}
-												/>
-											</>}
-									</>}
-								</>
-							</ProGate>
+							<PremiumNote>
+								{__('Capacity limits, a waiting list and the attendee list are available in the Premium version.', 'survey-form-block')}
+							</PremiumNote>
 						</div>}
 
 						{myFields.type && <SelectControl label={__('Select Field Type', 'survey-form-block')} options={[{ label: 'Select', value: '' }, ...fieldTypeOpt]} value={myFields.type} onChange={(val) => {
@@ -375,15 +305,11 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 							setFormData({ ...formData, [label]: val === 'checkbox' ? [] : '' });
 						}} />}
 
-						{myFields.type && <OptionGrid
-							label={__('Question Icon', 'survey-form-block')}
-							options={iconOptions}
-							value={myFields.icon || ''}
-							onChange={val => updateFields(activeIndex, 'icon', val)}
-							hasPro={hasPro}
-							onProClick={onProClick}
-							columns="three"
-						/>}
+						{myFields.type && <ProSlot name="questionIcon" field={myFields} index={activeIndex} updateFields={updateFields} />}
+
+						{myFields.type && <PremiumNote>
+							{__('An icon on each question, from thirty to choose from, is available in the Premium version.', 'survey-form-block')}
+						</PremiumNote>}
 
 						<button type='button' onClick={addField} className='addField'>{__('Add New Field', 'survey-form-block')}</button>
 					</PanelBody>
@@ -397,12 +323,22 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 				{'design' === tab.name && <>
 					<ThemePanel attributes={attributes} setAttributes={setAttributes} {...designProps} />
 					<LayoutPanel {...designProps} device={device} setDevice={setDevice} />
-					<QuestionCardPanel {...designProps} />
+					<PremiumOnlyPanel
+						slot="questionCard"
+						title={__('Question Card', 'survey-form-block')}
+						description={__('Design the container of every question - background or gradient, border, padding, shadow and a hover effect - in the Premium version.', 'survey-form-block')}
+						{...designProps}
+					/>
 					<InputStylePanel {...designProps} />
 					<ButtonPanel {...designProps} />
 					<ProgressPanel {...designProps} />
 					<EffectsPanel {...designProps} />
-					<BackgroundPanel {...designProps} />
+					<PremiumOnlyPanel
+						slot="backdrop"
+						title={__('Survey Backdrop', 'survey-form-block')}
+						description={__('Frame the survey with a colour, gradient or photo backdrop, a readability overlay and a frosted-glass blur in the Premium version.', 'survey-form-block')}
+						{...designProps}
+					/>
 					<SuccessPanel {...designProps} form={form} updateObject={updateObject} />
 					<DetailsPanel {...designProps} />
 
@@ -482,14 +418,6 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 			</>}</TabPanel>
 		</InspectorControls>
 
-		<ProModal
-			isProModalOpen={isProModalOpen}
-			setIsProModalOpen={setIsProModalOpen}
-			link={getPricingUrl()}
-			title={__('Unlock More with<br/>Survey Form Block Pro!', 'survey-form-block')}
-			description={__('The free design tools already go a long way - Pro adds the themes, layouts and motion that make a survey look bespoke.', 'survey-form-block')}
-			features={PRO_FEATURES}
-		/>
 	</>;
 };
 

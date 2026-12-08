@@ -27,7 +27,7 @@ import Rsvp from './Components/FrontEnd/Fields/Rsvp';
 /** Field types that cannot host a floating label (no single text input). */
 const NON_FLOATING = ['checkbox', 'radio', 'toggle', 'star_rating', 'opinion_scale', 'nps', 'range_slider', 'rsvp', 'section', 'date', ''];
 
-const Form = ({ fieldsEls, RichText, updateObject, postData, Tooltip, requireError, setRequireError, formData, setFormData, __, SelectControl, isBackend, fieldTypeOpt, attributes: rawAttributes, updateFields, addField, onDuplicateFields, removeField, activeIndex, setActiveIndex, hasPro = false }) => {
+const Form = ({ fieldsEls, RichText, updateObject, postData, Tooltip, requireError, setRequireError, formData, setFormData, __, SelectControl, isBackend, fieldTypeOpt, attributes: rawAttributes, updateFields, addField, onDuplicateFields, removeField, activeIndex, setActiveIndex }) => {
 	// Render-only normalisation: a survey saved before a key existed still draws
 	// correctly, and nothing is written back to the post.
 	const attributes = useMemo(() => withAttributeDefaults(rawAttributes), [rawAttributes]);
@@ -43,7 +43,7 @@ const Form = ({ fieldsEls, RichText, updateObject, postData, Tooltip, requireErr
 	// thank-you wording can come back with the response.
 	const [notice, setNotice] = useState('');
 
-	const design = useMemo(() => resolveDesign(attributes.design, hasPro), [attributes.design, hasPro]);
+	const design = useMemo(() => resolveDesign(attributes.design), [attributes.design]);
 	const { progress, success: successDesign, button, label: labelDesign } = design;
 
 	const errorMessage = __('Sorry, your response could not be sent. Please try again.', 'survey-form-block');

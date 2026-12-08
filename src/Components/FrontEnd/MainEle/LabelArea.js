@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
 import { questions, star } from '../../../utils/icons';
-import { getIcon } from '../../../utils/svbIcons';
+import { getQuestionIcon } from '../../../utils/svbIcons';
 import Help from '../FieldAttr/Help';
 
 /**
@@ -19,7 +19,7 @@ import Help from '../FieldAttr/Help';
  *                                     can name itself with `aria-labelledby`.
  */
 const LabelArea = ({ isRequired, labelEl, help, buttonArea, index, icon = '', requiredMark = 'asterisk', requiredText = '', labelId = '' }) => {
-	const iconEl = icon ? getIcon(icon) : null;
+	const iconEl = getQuestionIcon(icon);
 
 	return <div className='labelArea'>
 		<div className="labelHelp" id={labelId || undefined}>

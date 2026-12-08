@@ -1,5 +1,4 @@
 $primaryColor: #4527a4;
-$proColor: #FF7A00;
 $panelBorder: #e0e3eb;
 
 .svbNowEditing {
@@ -55,18 +54,6 @@ $panelBorder: #e0e3eb;
 				padding-left: 12px;
 				height: initial;
 			}
-		}
-
-		// The editor always shows the label above the input, even for the floating
-		// label style, so the RichText target stays clickable.
-		form.svbInput-floating .mainFieldArea .fieldItem .labelArea {
-			position: static;
-			transform: none;
-			pointer-events: auto;
-		}
-
-		form.svbInput-floating .mainFieldArea .fieldItem .fieldMainArea {
-			padding-top: 0;
 		}
 	}
 }
@@ -142,27 +129,6 @@ $panelBorder: #e0e3eb;
 /* -------------------------------------------------------------------------- */
 /* Design tab                                                                  */
 /* -------------------------------------------------------------------------- */
-
-.svbProTag {
-	display: inline-flex;
-	align-items: center;
-	gap: 3px;
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: .03em;
-	text-transform: uppercase;
-	padding: 2px 7px;
-	border-radius: 999px;
-	color: #fff;
-	background: $proColor;
-	flex: 0 0 auto;
-
-	svg {
-		width: 10px;
-		height: 10px;
-		fill: currentColor;
-	}
-}
 
 .svbPanelDivider {
 	display: flex;
@@ -260,38 +226,12 @@ $panelBorder: #e0e3eb;
 			background: rgba(69, 39, 164, .04);
 		}
 
-		&.isLocked {
-			.svbOptionLabel,
-			.svbOptionPreview {
-				opacity: .55;
-			}
-		}
-
 		.svbOptionLabel {
 			font-size: 10.5px;
 			font-weight: 500;
 			line-height: 1.25;
 			color: #1e1e1e;
 			word-break: break-word;
-		}
-
-		.svbOptionLock {
-			position: absolute;
-			top: 3px;
-			right: 3px;
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			width: 16px;
-			height: 16px;
-			border-radius: 50%;
-			color: #fff;
-			background: $proColor;
-
-			svg {
-				width: 9px;
-				height: 9px;
-			}
 		}
 
 		.svbOptionPreview {
@@ -335,29 +275,11 @@ $panelBorder: #e0e3eb;
 		box-shadow: 0 0 0 1px $primaryColor;
 	}
 
-	&.isLocked .svbThemeSwatch {
-		opacity: .82;
-	}
-
 	.svbThemeName {
 		font-size: 11px;
 		font-weight: 600;
 		line-height: 1.3;
 		color: #1e1e1e;
-	}
-
-	.svbThemeLock {
-		position: absolute;
-		top: 5px;
-		right: 5px;
-		font-size: 9px;
-		font-weight: 700;
-		letter-spacing: .04em;
-		text-transform: uppercase;
-		padding: 1px 6px;
-		border-radius: 999px;
-		color: #fff;
-		background: $proColor;
 	}
 }
 
@@ -409,8 +331,7 @@ $panelBorder: #e0e3eb;
 		background: #c6cbd9;
 	}
 
-	&.svbLp-card i,
-	&.svbLp-floating i {
+	&.svbLp-card i {
 		height: 5px;
 		border-radius: 2px;
 		box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
@@ -419,29 +340,6 @@ $panelBorder: #e0e3eb;
 
 	&.svbLp-minimal i {
 		height: 2px;
-	}
-
-	&.svbLp-split {
-		flex-direction: row;
-		align-items: stretch;
-		height: 16px;
-
-		i {
-			height: auto;
-			width: 8px;
-
-			&:first-child {
-				width: 11px;
-			}
-		}
-	}
-
-	&.svbLp-fullwidth {
-		width: 34px;
-
-		i:first-child {
-			height: 6px;
-		}
 	}
 }
 
@@ -461,37 +359,6 @@ $panelBorder: #e0e3eb;
 		border-radius: 2px;
 		background: #d7dbe6;
 	}
-
-	&.svbIp-filled {
-		border-color: transparent;
-		background: #e6e9f2;
-	}
-
-	&.svbIp-underline {
-		border: none;
-		border-bottom: 2px solid #c6cbd9;
-		border-radius: 0;
-	}
-
-	&.svbIp-rounded {
-		border-radius: 999px;
-	}
-
-	&.svbIp-floating {
-		position: relative;
-		overflow: visible;
-
-		&::after {
-			content: '';
-			position: absolute;
-			top: -3px;
-			left: 4px;
-			width: 12px;
-			height: 3px;
-			border-radius: 2px;
-			background: #9aa2ba;
-		}
-	}
 }
 
 .svbBtnPreview {
@@ -510,22 +377,6 @@ $panelBorder: #e0e3eb;
 		color: $primaryColor;
 		background: transparent;
 		border: 1.5px solid $primaryColor;
-	}
-
-	&.svbBp-gradient {
-		background: linear-gradient(135deg, #667eea, #764ba2);
-	}
-
-	&.svbBp-soft {
-		color: $primaryColor;
-		background: rgba(69, 39, 164, .14);
-	}
-
-	&.svbBp-minimal {
-		color: $primaryColor;
-		background: transparent;
-		border-bottom: 1.5px solid $primaryColor;
-		border-radius: 0;
 	}
 }
 
@@ -547,8 +398,7 @@ $panelBorder: #e0e3eb;
 		}
 	}
 
-	&.svbPp-linear,
-	&.svbPp-gradient {
+	&.svbPp-linear {
 		i {
 			border-radius: 0;
 			&:first-child { border-radius: 999px 0 0 999px; }
@@ -556,33 +406,6 @@ $panelBorder: #e0e3eb;
 		}
 
 		i:nth-child(2) { background: $primaryColor; }
-	}
-
-	&.svbPp-gradient i:first-child {
-		background: linear-gradient(90deg, #667eea, #764ba2);
-	}
-
-	&.svbPp-circular i {
-		height: 12px;
-		width: 12px;
-		flex: 0 0 auto;
-		border-radius: 50%;
-		background: transparent;
-		border: 2px solid #d7dbe6;
-
-		&:first-child {
-			border-color: $primaryColor;
-			background: transparent;
-		}
-
-		&:nth-child(n+3) { display: none; }
-	}
-
-	&.svbPp-steps i {
-		height: 8px;
-		width: 8px;
-		flex: 0 0 auto;
-		border-radius: 50%;
 	}
 }
 
@@ -596,65 +419,6 @@ $panelBorder: #e0e3eb;
 	&.svbIconNone {
 		font-size: 13px;
 		color: #9aa2ba;
-	}
-}
-
-/* -------------------------------- Pro gate -------------------------------- */
-
-.svbProGate {
-	position: relative;
-	border: 1px dashed #f0c48a;
-	border-radius: 8px;
-	padding: 12px 12px 4px;
-	margin: 12px 0;
-	background: rgba(255, 122, 0, .035);
-	cursor: pointer;
-
-	.svbProGateInner {
-		opacity: .55;
-		pointer-events: none;
-		filter: saturate(.75);
-	}
-
-	.svbProGateBadge {
-		position: absolute;
-		top: -9px;
-		right: 10px;
-		display: inline-flex;
-		align-items: center;
-		gap: 3px;
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: .03em;
-		text-transform: uppercase;
-		padding: 2px 8px;
-		border-radius: 999px;
-		color: #fff;
-		background: $proColor;
-
-		svg {
-			width: 10px;
-			height: 10px;
-			fill: currentColor;
-		}
-	}
-
-	&:hover {
-		border-color: $proColor;
-	}
-}
-
-.svbGradientField {
-	margin: 10px 0;
-
-	.svbGradientLabel {
-		display: block;
-		font-size: 11px;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: .02em;
-		margin-bottom: 6px;
-		color: #1e1e1e;
 	}
 }
 

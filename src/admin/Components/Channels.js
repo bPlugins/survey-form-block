@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { applyFilters } from '@wordpress/hooks';
 
 /**
  * Chat destinations: where a response goes besides email.
@@ -72,20 +73,6 @@ const Tile = ({ channel, size = 32 }) => <span
 	</svg>
 </span>;
 
-/**
- * The values an RSVP response can hold.
- *
- * Generic wording on purpose: a destination is global, but each survey names
- * its own answers, so "Yes, count me in" on one event and "I'll be there" on
- * another are both this list's `going`.
- */
-const RSVP_STATUSES = [
-	{ value: 'going', label: __('Going', 'survey-form-block') },
-	{ value: 'not_going', label: __('Not going', 'survey-form-block') },
-	{ value: 'maybe', label: __('Maybe', 'survey-form-block') },
-	{ value: 'waitlist', label: __('Waiting list', 'survey-form-block') }
-];
-
 const post = (action, data, nonce) => {
 	const body = new FormData();
 	body.append('action', action);
@@ -147,8 +134,6 @@ const Channels = () => {
 	}
 
 	const nonce = boot.nonce;
-	// Routing by RSVP answer is part of Survey Form Block Pro, which says so here.
-	const hasRsvpRouting = !!boot.proFeatures?.rsvpRouting;
 	const sending = destinations.filter(d => 'off' !== d.mode).length;
 
 	const absorb = (data) => {
@@ -157,7 +142,7 @@ const Channels = () => {
 	};
 
 	const start = (channel) => {
-		setEditing({ id: '', channel, label: '', mode: 'first', includeAnswers: false, rsvpStatuses: [], config: {} });
+		setEditing({ id: '', channel, label: '', mode: 'first', includeAnswers: false, config: {} });
 		setChats(null);
 		setNotice(null);
 		setConfirming(null);
@@ -168,18 +153,23 @@ const Channels = () => {
 		setBusy(true);
 		setNotice(null);
 
-		post('svb_notify_save', {
+		/**
+		 * The fields sent when a destination is saved. Survey Form Block Pro
+		 * adds the settings of its own destination fields here.
+		 *
+		 * @param {Object} payload Form fields.
+		 * @param {Object} editing The destination being edited.
+		 */
+		const payload = applyFilters('svb.admin.destination.payload', {
 			id: editing.id,
 			channel: editing.channel,
 			label: editing.label,
 			mode: editing.mode,
 			include_answers: editing.includeAnswers ? 'true' : 'false',
-			// One field, not an array: an empty array appends nothing to a
-			// FormData, and the server would read that as "unchanged" rather
-			// than "cleared".
-			rsvpStatuses: (editing.rsvpStatuses || []).join(','),
 			config: editing.config
-		}, nonce).then(res => {
+		}, editing);
+
+		post('svb_notify_save', payload, nonce).then(res => {
 			if (!res?.success) {
 				setNotice({ type: 'error', text: res?.data || __('That could not be saved.', 'survey-form-block') });
 				return;
@@ -440,42 +430,13 @@ const Channels = () => {
 						</span>
 					</label>
 
-					{/* Routing by RSVP answer is drawn only where Survey Form
-						Block Pro provides it. Without Pro this is a one-line
-						note, not a set of switched-off controls. */}
-					{!hasRsvpRouting && <p className="svbNotifyHint svbRsvpRoutingNote">
-						{__('Sending a destination only certain RSVP answers is part of Survey Form Block Pro.', 'survey-form-block')}
+					{/* Survey Form Block Pro adds its destination settings here
+						(routing by RSVP answer). This plugin has none, and says
+						so in one line. */}
+					{applyFilters('svb.admin.destination.fields', null, { editing, setEditing }) || <p className="svbNotifyHint svbRsvpRoutingNote">
+						{__('Sending a destination only certain RSVP answers is available in the Premium version.', 'survey-form-block')}
 						{window.svbData?.pricingUrl ? <> <a href={window.svbData.pricingUrl}>{__('See Pro', 'survey-form-block')}</a></> : null}
 					</p>}
-
-					{hasRsvpRouting && <div className="svbRsvpRouting">
-						<span className="svbRsvpRoutingTitle">
-							{__('Only for these RSVP answers', 'survey-form-block')}
-						</span>
-						<span className="svbNotifyHint">
-							{__('Leave them all unticked to hear about every response. Catering wants the people coming; the organiser wants the cancellations. A survey without an RSVP question is unaffected either way.', 'survey-form-block')}
-						</span>
-
-						<div className="svbRsvpRoutingRow">
-							{RSVP_STATUSES.map(option => {
-								const picked = (editing.rsvpStatuses || []).includes(option.value);
-
-								return <label key={option.value} className={`svbRsvpChoice ${picked ? 'isPicked' : ''}`}>
-									<input
-										type="checkbox"
-										checked={picked}
-										onChange={e => setEditing({
-											...editing,
-											rsvpStatuses: e.target.checked
-												? [...(editing.rsvpStatuses || []), option.value]
-												: (editing.rsvpStatuses || []).filter(value => value !== option.value)
-										})}
-									/>
-									<span>{option.label}</span>
-								</label>;
-							})}
-						</div>
-					</div>}
 				</section>
 
 				<footer className="svbChannelButtons">

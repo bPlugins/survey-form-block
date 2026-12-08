@@ -34,7 +34,6 @@ export const THEMES = [
 	{
 		name: 'classic',
 		label: __('Classic', 'survey-form-block'),
-		pro: false,
 		swatch: { bg: '#f9f9f9', accent: '#4527a4', text: '#111111', border: '#000000' },
 		description: __('The original Survey Form Block look.', 'survey-form-block'),
 		vars: {},
@@ -67,7 +66,6 @@ export const THEMES = [
 	{
 		name: 'modern-minimal',
 		label: __('Modern Minimal', 'survey-form-block'),
-		pro: false,
 		swatch: { bg: '#ffffff', accent: '#2563eb', text: '#0f172a', border: '#e2e8f0' },
 		description: __('Airy white surface, quiet borders, confident blue accent.', 'survey-form-block'),
 		vars: {
@@ -119,7 +117,6 @@ export const THEMES = [
 	{
 		name: 'soft-card',
 		label: __('Soft Card', 'survey-form-block'),
-		pro: false,
 		swatch: { bg: '#f8fafc', accent: '#6366f1', text: '#1e293b', border: '#e9ecf5' },
 		description: __('Every question sits on its own softly elevated card.', 'survey-form-block'),
 		vars: {
@@ -171,7 +168,6 @@ export const THEMES = [
 	{
 		name: 'clean-professional',
 		label: __('Clean Professional', 'survey-form-block'),
-		pro: false,
 		swatch: { bg: '#ffffff', accent: '#0f766e', text: '#111827', border: '#d8dee9' },
 		description: __('Crisp business styling with a calm teal accent.', 'survey-form-block'),
 		vars: {
@@ -221,67 +217,11 @@ export const THEMES = [
 		}
 	},
 
-	/* ----------------------------- Premium themes ----------------------------- */
-
-	// Listed here by name and swatch only, for the upgrade prompt. Their variable
-	// layer and attribute payload ship with Survey Form Block Pro
-	// and are merged in through the svb.design.themes filter; see getThemes().
-
-	{
-		name: 'glassmorphism',
-		label: __('Glassmorphism', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: 'linear-gradient(135deg,#c7d2fe,#a5f3fc)', accent: '#7c3aed', text: '#1e1b4b', border: 'rgba(255,255,255,.7)' },
-		description: __('Frosted translucent panel floating over a colour wash.', 'survey-form-block')
-	},
-	{
-		name: 'bold-gradient',
-		label: __('Bold Gradient', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: 'linear-gradient(135deg,#6366f1,#ec4899)', accent: '#ffffff', text: '#ffffff', border: 'rgba(255,255,255,.35)' },
-		description: __('Landing-page energy: saturated gradient with white type.', 'survey-form-block')
-	},
-	{
-		name: 'midnight',
-		label: __('Midnight Dark', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: '#0f172a', accent: '#38bdf8', text: '#e2e8f0', border: '#1e293b' },
-		description: __('Deep slate dark mode with a luminous sky accent.', 'survey-form-block')
-	},
-	{
-		name: 'elegant',
-		label: __('Elegant', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: '#fbf8f3', accent: '#8a6a3d', text: '#3f3222', border: '#e6dcc9' },
-		description: __('Warm editorial cream with a refined gold rule.', 'survey-form-block')
-	},
-	{
-		name: 'neumorphic',
-		label: __('Neumorphic', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: '#e8ecf1', accent: '#5b7cfa', text: '#3d4658', border: '#dbe1e9' },
-		description: __('Soft extruded surfaces, no hard borders.', 'survey-form-block')
-	},
-	{
-		name: 'sunset',
-		label: __('Sunset Warm', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: '#fff7ed', accent: '#ea580c', text: '#431407', border: '#fed7aa' },
-		description: __('Friendly warm palette for feedback and NPS surveys.', 'survey-form-block')
-	},
-	{
-		name: 'ocean',
-		label: __('Ocean Cool', 'survey-form-block'),
-		pro: true,
-		swatch: { bg: '#f0f9ff', accent: '#0ea5e9', text: '#0c4a6e', border: '#bae6fd' },
-		description: __('Fresh aquatic tones, generous rounding, calm contrast.', 'survey-form-block')
-	}
 ];
 
 /**
- * Every theme, with the premium definitions merged in when the premium build
- * is loaded. Read through this rather than `THEMES` wherever a theme's `vars`
- * or `apply` payload matters.
+ * Every theme this install can draw: the four above, plus any that Survey Form
+ * Block Pro (a separate download) adds through the `svb.design.themes` filter.
  *
  * @return {Array} Theme definitions.
  */
@@ -291,40 +231,89 @@ export const getThemes = () => applyFilters('svb.design.themes', THEMES);
 /* Option lists                                                                */
 /* -------------------------------------------------------------------------- */
 
-export const LAYOUTS = [
-	{ value: 'classic', label: __('Classic', 'survey-form-block'), pro: false, hint: __('Original stacked questions.', 'survey-form-block') },
-	{ value: 'card', label: __('Card', 'survey-form-block'), pro: false, hint: __('Each question in its own card.', 'survey-form-block') },
-	{ value: 'minimal', label: __('Minimal', 'survey-form-block'), pro: false, hint: __('Roomy spacing, hairline separators.', 'survey-form-block') },
-	{ value: 'floating', label: __('Floating', 'survey-form-block'), pro: true, hint: __('Elevated cards that lift on focus.', 'survey-form-block') },
-	{ value: 'split', label: __('Split', 'survey-form-block'), pro: true, hint: __('Heading column beside the questions.', 'survey-form-block') },
-	{ value: 'fullwidth', label: __('Full Width', 'survey-form-block'), pro: true, hint: __('Landing-page scale and spacing.', 'survey-form-block') }
-];
+/**
+ * The choices this plugin draws for each design setting.
+ *
+ * Read them through getOptions(): Survey Form Block Pro, a separate download,
+ * adds its own choices - and the CSS that draws them - through the
+ * `svb.design.options` filter.
+ */
+const OPTIONS = {
+	layouts: [
+		{ value: 'classic', label: __('Classic', 'survey-form-block'), hint: __('Original stacked questions.', 'survey-form-block') },
+		{ value: 'card', label: __('Card', 'survey-form-block'), hint: __('Each question in its own card.', 'survey-form-block') },
+		{ value: 'minimal', label: __('Minimal', 'survey-form-block'), hint: __('Roomy spacing, hairline separators.', 'survey-form-block') }
+	],
 
-export const INPUT_STYLES = [
-	{ value: 'classic', label: __('Classic', 'survey-form-block'), pro: false },
-	{ value: 'outlined', label: __('Outlined', 'survey-form-block'), pro: false },
-	{ value: 'filled', label: __('Filled', 'survey-form-block'), pro: true },
-	{ value: 'underline', label: __('Underline', 'survey-form-block'), pro: true },
-	{ value: 'rounded', label: __('Rounded', 'survey-form-block'), pro: true },
-	{ value: 'floating', label: __('Floating Label', 'survey-form-block'), pro: true }
-];
+	inputStyles: [
+		{ value: 'classic', label: __('Classic', 'survey-form-block') },
+		{ value: 'outlined', label: __('Outlined', 'survey-form-block') }
+	],
 
-export const BUTTON_VARIANTS = [
-	{ value: 'classic', label: __('Classic', 'survey-form-block'), pro: false },
-	{ value: 'filled', label: __('Filled', 'survey-form-block'), pro: false },
-	{ value: 'outline', label: __('Outline', 'survey-form-block'), pro: false },
-	{ value: 'gradient', label: __('Gradient', 'survey-form-block'), pro: true },
-	{ value: 'soft', label: __('Soft', 'survey-form-block'), pro: true },
-	{ value: 'minimal', label: __('Minimal', 'survey-form-block'), pro: true }
-];
+	buttonVariants: [
+		{ value: 'classic', label: __('Classic', 'survey-form-block') },
+		{ value: 'filled', label: __('Filled', 'survey-form-block') },
+		{ value: 'outline', label: __('Outline', 'survey-form-block') }
+	],
 
-export const BUTTON_HOVERS = [
-	{ value: 'none', label: __('None', 'survey-form-block'), pro: false },
-	{ value: 'lift', label: __('Lift', 'survey-form-block'), pro: false },
-	{ value: 'scale', label: __('Scale', 'survey-form-block'), pro: true },
-	{ value: 'glow', label: __('Glow', 'survey-form-block'), pro: true },
-	{ value: 'slide', label: __('Slide Fill', 'survey-form-block'), pro: true }
-];
+	buttonHovers: [
+		{ value: 'none', label: __('None', 'survey-form-block') },
+		{ value: 'lift', label: __('Lift', 'survey-form-block') }
+	],
+
+	animations: [
+		{ value: 'none', label: __('None', 'survey-form-block') },
+		{ value: 'fade', label: __('Fade In', 'survey-form-block') }
+	],
+
+	progressStyles: [
+		{ value: 'linear', label: __('Linear', 'survey-form-block') }
+	],
+
+	successStyles: [
+		{ value: 'inline', label: __('Inline', 'survey-form-block') },
+		{ value: 'card', label: __('Card', 'survey-form-block') }
+	],
+
+	successAnimations: [
+		{ value: 'none', label: __('None', 'survey-form-block') },
+		{ value: 'fade', label: __('Fade', 'survey-form-block') }
+	],
+
+	dividerStyles: [
+		{ value: 'solid', label: __('Solid', 'survey-form-block') },
+		{ value: 'none', label: __('None', 'survey-form-block') }
+	]
+};
+
+/**
+ * The choices available for one design setting on this install.
+ *
+ * @param {string} key One of the OPTIONS keys, e.g. 'layouts'.
+ * @return {Array} `{ value, label, hint? }` entries.
+ */
+export const getOptions = key => {
+	const base = OPTIONS[key] || [];
+	const list = applyFilters('svb.design.options', base, key);
+
+	return Array.isArray(list) ? list : base;
+};
+
+/**
+ * A stored value if this install can draw it, otherwise the fallback.
+ *
+ * Plain validation: a survey can carry a value nothing here knows - saved by a
+ * newer version, or by an add-on that is no longer active - and the renderer
+ * should draw the closest thing it has rather than an unstyled form.
+ *
+ * @param {string} key      One of the OPTIONS keys.
+ * @param {string} value    Stored value.
+ * @param {string} fallback Value to use instead.
+ * @return {string} A value this install draws.
+ */
+export const knownOption = (key, value, fallback) => (
+	getOptions(key).some(option => option.value === value) ? value : fallback
+);
 
 export const BUTTON_WIDTHS = [
 	{ value: 'full', label: __('Full', 'survey-form-block') },
@@ -337,68 +326,15 @@ export const ALIGNMENTS = [
 	{ value: 'right', label: __('Right', 'survey-form-block') }
 ];
 
-export const ANIMATIONS = [
-	{ value: 'none', label: __('None', 'survey-form-block'), pro: false },
-	{ value: 'fade', label: __('Fade In', 'survey-form-block'), pro: false },
-	{ value: 'slide-up', label: __('Slide Up', 'survey-form-block'), pro: true },
-	{ value: 'slide-left', label: __('Slide Left', 'survey-form-block'), pro: true },
-	{ value: 'scale', label: __('Scale In', 'survey-form-block'), pro: true },
-	{ value: 'reveal', label: __('Reveal', 'survey-form-block'), pro: true }
-];
-
-export const CARD_HOVERS = [
-	{ value: 'none', label: __('None', 'survey-form-block') },
-	{ value: 'lift', label: __('Lift', 'survey-form-block') },
-	{ value: 'glow', label: __('Accent Glow', 'survey-form-block') },
-	{ value: 'border', label: __('Accent Border', 'survey-form-block') }
-];
-
-export const PROGRESS_STYLES = [
-	{ value: 'linear', label: __('Linear', 'survey-form-block'), pro: false },
-	{ value: 'gradient', label: __('Gradient', 'survey-form-block'), pro: true },
-	{ value: 'segmented', label: __('Segmented', 'survey-form-block'), pro: true },
-	{ value: 'circular', label: __('Circular', 'survey-form-block'), pro: true },
-	{ value: 'steps', label: __('Step Dots', 'survey-form-block'), pro: true }
-];
-
 export const PROGRESS_POSITIONS = [
 	{ value: 'top', label: __('Top', 'survey-form-block') },
 	{ value: 'bottom', label: __('Bottom', 'survey-form-block') }
-];
-
-export const SUCCESS_STYLES = [
-	{ value: 'inline', label: __('Inline', 'survey-form-block'), pro: false },
-	{ value: 'card', label: __('Card', 'survey-form-block'), pro: false },
-	{ value: 'banner', label: __('Banner', 'survey-form-block'), pro: true },
-	{ value: 'replace', label: __('Replace Form', 'survey-form-block'), pro: true }
-];
-
-export const SUCCESS_ANIMATIONS = [
-	{ value: 'none', label: __('None', 'survey-form-block'), pro: false },
-	{ value: 'fade', label: __('Fade', 'survey-form-block'), pro: false },
-	{ value: 'pop', label: __('Pop', 'survey-form-block'), pro: true },
-	{ value: 'scale', label: __('Scale', 'survey-form-block'), pro: true },
-	{ value: 'slide', label: __('Slide Up', 'survey-form-block'), pro: true }
 ];
 
 export const REQUIRED_MARKS = [
 	{ value: 'asterisk', label: __('Asterisk', 'survey-form-block') },
 	{ value: 'badge', label: __('“Required” badge', 'survey-form-block') },
 	{ value: 'none', label: __('Hidden', 'survey-form-block') }
-];
-
-export const DIVIDER_STYLES = [
-	{ value: 'solid', label: __('Solid', 'survey-form-block'), pro: false },
-	{ value: 'dashed', label: __('Dashed', 'survey-form-block') },
-	{ value: 'dotted', label: __('Dotted', 'survey-form-block') },
-	{ value: 'gradient', label: __('Gradient', 'survey-form-block'), pro: true },
-	{ value: 'none', label: __('None', 'survey-form-block'), pro: false }
-];
-
-export const BG_TYPES = [
-	{ value: 'solid', label: __('Solid', 'survey-form-block'), pro: false },
-	{ value: 'gradient', label: __('Gradient', 'survey-form-block'), pro: true },
-	{ value: 'image', label: __('Image', 'survey-form-block'), pro: true }
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -525,7 +461,7 @@ export const getDesign = (design = {}) => {
 export const applyTheme = (themeName, attributes) => {
 	const theme = getThemes().find(t => t.name === themeName);
 
-	// A premium stub has no payload; nothing to apply without the premium build.
+	// A theme without a payload has nothing to apply.
 	if (!theme?.apply) {
 		return {};
 	}
@@ -551,25 +487,3 @@ export const applyTheme = (themeName, attributes) => {
 		design: nextDesign
 	};
 };
-
-/**
- * @param {Array} list One of the option lists above.
- * @param {string} value Option value.
- * @return {boolean} Whether the option requires Pro.
- */
-export const isProOption = (list, value) => Boolean(list.find(o => o.value === value)?.pro);
-
-/**
- * Falls a Pro-only value back to its free equivalent. Used on the frontend and
- * in the editor preview so that a survey designed with Survey Form Block Pro still renders a
- * valid design without Pro, instead of an unstyled one.
- *
- * @param {Array} list One of the option lists above.
- * @param {string} value Stored value.
- * @param {boolean} hasPro Whether Pro is active.
- * @param {string} fallback Free value to use instead.
- * @return {string} A safe value.
- */
-export const safeOption = (list, value, hasPro, fallback) => (
-	!hasPro && isProOption(list, value) ? fallback : value
-);
