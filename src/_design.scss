@@ -1,0 +1,190 @@
+/**
+ * Survey Form Block - design layer.
+ *
+ * Static half of the design system: keyframes, the progress indicator, the
+ * success panel and the structural bits of the layout presets. Everything that
+ * varies per block instance is generated in `utils/designCSS.js`.
+ *
+ * Loaded through `style.scss`, so it applies in the editor and on the frontend.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Keyframes                                                                   */
+/* -------------------------------------------------------------------------- */
+
+@keyframes svbAnim-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes svbSuccess-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes svbShake {
+	0%, 100% { transform: translateX(0); }
+	25% { transform: translateX(-4px); }
+	75% { transform: translateX(4px); }
+}
+
+@keyframes svbSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Shared design surface                                                       */
+/* -------------------------------------------------------------------------- */
+
+.wp-block-svb-survey-block {
+
+	/**
+	 * The survey widgets carry both `.fieldArea` and their own modifier class on
+	 * one element. `.fieldArea { display: grid }` is more specific than the
+	 * widget rules, so it used to win - stacking the toggle above its state text
+	 * and the star badge below the stars. Re-assert the intended box here at a
+	 * specificity that beats it.
+	 */
+	.svbMainArea form .mainFieldArea .fieldItem .fieldMainArea .fieldArea {
+		&.svbStarRatingArea,
+		&.svbToggleArea {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+		}
+
+		&.svbOpinionScaleArea,
+		&.svbNpsArea,
+		&.svbRangeSliderArea {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+
+	.svbMainArea {
+
+		/* ------------------------------- Progress ------------------------------ */
+
+		.svbProgressArea {
+			width: 100%;
+			margin: 0 0 18px;
+
+			&.svbProgress-bottom {
+				margin: 20px 0 0;
+			}
+
+			.svbProgressLabel {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				font-size: 12px;
+				font-weight: 600;
+				letter-spacing: .01em;
+				margin-top: 7px;
+				opacity: .85;
+			}
+
+			.svbProgressTrack {
+				position: relative;
+				width: 100%;
+				height: var(--svb-progress-height, 6px);
+				background: var(--svb-progress-track, rgba(15, 23, 42, .1));
+				border-radius: 999px;
+				overflow: hidden;
+
+				.svbProgressFill {
+					display: block;
+					height: 100%;
+					border-radius: inherit;
+					background: var(--svb-progress-fill, #4527a4);
+					transition: width .45s cubic-bezier(.22, .61, .36, 1);
+				}
+			}
+		}
+
+		/* ------------------------------- Success ------------------------------- */
+
+		.successArea {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			justify-content: center;
+			text-align: center;
+
+			.svbSuccessIcon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 22px;
+				flex: 0 0 auto;
+
+				svg {
+					display: block;
+				}
+			}
+
+			.svbSuccessBody {
+				text-align: center;
+			}
+
+			.svbSuccessTitle {
+				margin: 0 0 2px;
+				font-size: 17px;
+				font-weight: 700;
+				color: var(--svb-heading, inherit);
+			}
+
+			&.svbSuccess-card {
+				flex-direction: column;
+				gap: 10px;
+				padding: 26px 22px;
+				margin-top: 14px;
+				border-radius: var(--svb-card-radius, 12px);
+				background: var(--svb-success-bg, var(--svb-accent-soft, rgba(22, 163, 74, .08)));
+				border: 1px solid var(--svb-card-border-color, rgba(22, 163, 74, .18));
+
+				.svbSuccessIcon {
+					font-size: 34px;
+				}
+			}
+		}
+
+		/* ------------------------------ Layouts -------------------------------- */
+
+		form.svbLayout-minimal {
+			.mainFieldArea {
+				row-gap: 4px;
+			}
+		}
+
+		/* Cards should not double up on a section divider. */
+		form.svbHasCards .mainFieldArea .fieldItem .fieldMainArea .svbSectionDivider {
+			margin-top: 0;
+		}
+
+		/* --------------------------- Button variants --------------------------- */
+
+		form .subBtnArea .subBtn {
+			span {
+				position: relative;
+				z-index: 1;
+			}
+		}
+
+		form.svbBtn-outline .subBtnArea .subBtn {
+			background-color: transparent;
+		}
+	}
+}
+
+/* Reduced motion: honour the OS-level preference everywhere. */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-svb-survey-block {
+		.svbMainArea * {
+			animation-duration: .001ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: .001ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}

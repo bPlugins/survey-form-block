@@ -1,0 +1,20 @@
+# Ignore everything
+bundled
+dist/*
+!dist/*.php
+node_modules
+# Anchored. A bare "build" also matched vendor/freemius-lite/build, so the
+# Lite SDK's compiled opt-in form was never committed and the opt-in screen
+# rendered as an empty mount div on every free install.
+/build
+docs
+
+# Packaging artefact from `npm run plugin-zip`
+*.zip
+mess.txt
+features.txt
+
+# Licence key material. Never commit these; bundle.mjs also keeps them out of
+# the distributed zip.
+license.txt
+.env

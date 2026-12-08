@@ -1,0 +1,1021 @@
+@use 'design';
+
+$primaryColor: #4527a4;
+
+// Common CSS
+html {
+	scroll-behavior: smooth;
+}
+
+// Dashicon
+.dashicons {
+	font-family: dashicons !important;
+}
+
+// Survey Block
+.wp-block-svb-survey-block {
+	* {
+		box-sizing: border-box;
+	}
+
+	.svbMainArea {
+		form {
+
+			.titleArea {
+				.title {
+					margin: 20px 0px;
+				}
+			}
+
+			.mainFieldArea {
+				display: flex;
+				flex-wrap: wrap;
+				// `space-between` used to fling half-filled rows to the two edges and
+				// `center` vertically floated short fields next to tall ones. Packing
+				// from the start with a real gap is what the column widths assume.
+				justify-content: flex-start;
+				align-items: stretch;
+				column-gap: 15px;
+
+				.fieldItem {
+					flex-basis: 100%;
+					margin-bottom: 16px;
+
+					// Widths account for the 15px column gap so a full row lands on
+					// exactly 100% instead of overflowing.
+					&.w66 {
+						flex-basis: calc(66.666% - 5px);
+					}
+
+					&.w50 {
+						flex-basis: calc(50% - 7.5px);
+					}
+
+					&.w33 {
+						flex-basis: calc(33.333% - 10px);
+					}
+
+					&.w25 {
+						flex-basis: calc(25% - 11.25px);
+					}
+
+					@media (max-width: 768px) {
+						&.w66, &.w50, &.w33, &.w25 {
+							flex-basis: 100%;
+						}
+					}
+
+					.fieldMainArea {
+						display: flex;
+						gap: 5px;
+						flex-direction: column;
+						height: 100%;
+						// Anchor for the help tooltip (and for the floating label style).
+						position: relative;
+
+						.labelArea {
+							display: flex;
+							justify-content: space-between;
+							column-gap: 20px;
+
+							.labelHelp {
+								display: flex;
+								gap: 2px;
+								width: 100%;
+								align-items: center;
+
+								label {
+									cursor: pointer;
+								}
+
+								.svbRequiredBadge {
+									font-size: 10px;
+									font-weight: 600;
+									letter-spacing: .04em;
+									text-transform: uppercase;
+									padding: 2px 7px;
+									border-radius: 999px;
+									margin-left: 6px;
+									color: #b42318;
+									background: rgba(180, 35, 24, .1);
+									white-space: nowrap;
+									align-self: center;
+								}
+
+								.help {
+									// Static on purpose: the tooltip is anchored to the
+									// field, not to the 16px icon. Anchoring it to the icon
+									// pushed a fixed 256px bubble past the viewport on
+									// narrow screens and gave the whole page a horizontal
+									// scrollbar.
+									position: static;
+									cursor: pointer;
+									display: inline-flex;
+									align-items: center;
+
+									&:hover span, &:focus-within span {
+										z-index: 999;
+										opacity: 1;
+										transition: opacity 0.3s ease-in-out;
+									}
+
+									span {
+										position: absolute;
+										left: 0;
+										top: 0;
+										transform: translateY(calc(-100% - 8px));
+										width: max-content;
+										max-width: min(256px, 100%);
+										font-size: 14px;
+										font-weight: 400;
+										line-height: 1.45;
+										color: #fff;
+										background-color: #000;
+										padding: 10px 15px;
+										border-radius: 5px;
+										text-align: center;
+										opacity: 0;
+										z-index: -1;
+										pointer-events: none;
+										transition: opacity 0.3s ease-in-out;
+									}
+								}
+
+								p {
+									margin: 0px;
+									font-size: 20px;
+									color: red;
+									font-weight: 400;
+								}
+							}
+						}
+
+						.fieldArea {
+							width: 100%;
+							display: grid;
+							row-gap: 10px;
+
+							.field {
+								display: flex;
+								align-items: center;
+								column-gap: 10px;
+							}
+
+							// Every text-like control shares one baseline. Number, phone,
+							// url and date used to fall through to raw browser chrome.
+							input[type=text],
+							input[type=email],
+							input[type=number],
+							input[type=tel],
+							input[type=url],
+							input[type=date],
+							input[type=password],
+							input[type=search],
+							textarea {
+								width: 100%;
+								padding: 8px 12px;
+								font-size: 15px;
+								font-weight: 400;
+								font-family: inherit;
+								border-radius: 3px;
+								min-height: 0;
+								// Was `0`, which clipped descenders wherever the typography
+								// control did not override it.
+								line-height: normal;
+								border: 1px solid #000;
+								background-color: var(--svb-input-bg, transparent);
+								transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+
+								&:focus,
+								&:focus-visible {
+									// The old rule removed the outline and put nothing back,
+									// leaving keyboard users with no visible focus at all.
+									outline: none;
+									border-color: var(--svb-input-focus, #{$primaryColor});
+									box-shadow: 0 0 0 3px var(--svb-input-focus-ring, rgba(69, 39, 164, .15));
+								}
+							}
+
+							textarea {
+								line-height: inherit;
+								resize: vertical;
+							}
+
+							input[type=checkbox],
+							input[type=radio] {
+								width: 20px;
+								height: 20px;
+								flex: 0 0 auto;
+								accent-color: var(--svb-accent, #{$primaryColor});
+								border-radius: 0px;
+								border: 1px solid #000;
+								cursor: pointer;
+
+								&:focus-visible {
+									outline: 2px solid var(--svb-input-focus, #{$primaryColor});
+									outline-offset: 2px;
+								}
+
+								&:checked::before {
+									width: 25px;
+									height: 25px;
+								}
+							}
+
+							input[type=radio] {
+								border-radius: 50%;
+								border: 1px solid #000;
+
+								&:checked::before {
+									width: 13px;
+									height: 13px;
+								}
+							}
+
+							select {
+								padding: 8px 1px;
+								border-radius: 2px;
+								font-size: 15px;
+								font-weight: 400;
+								font-family: inherit;
+								line-height: 20px;
+								min-height: 0;
+								border: 1px solid #000;
+								padding-left: 12px;
+								background-color: var(--svb-input-bg, transparent);
+								transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+
+								&:focus,
+								&:focus-visible {
+									outline: none;
+									border-color: var(--svb-input-focus, #{$primaryColor});
+									box-shadow: 0 0 0 3px var(--svb-input-focus-ring, rgba(69, 39, 164, .15));
+								}
+							}
+
+							.selectArea {
+								display: flex;
+								width: 100%;
+								align-items: center;
+								justify-content: space-between;
+								gap: 15px;
+								flex-wrap: wrap;
+
+								select {
+									width: 100%;
+									flex: 1 1 120px;
+								}
+							}
+						}
+					}
+
+					// Unanswered required field after a failed submit.
+					&.svbFieldError {
+						.fieldArea {
+							input[type=text],
+							input[type=email],
+							input[type=number],
+							input[type=tel],
+							input[type=url],
+							input[type=date],
+							textarea,
+							select {
+								border-color: #dc2626;
+								box-shadow: 0 0 0 3px rgba(220, 38, 38, .12);
+							}
+						}
+
+						.fieldMainArea {
+							animation: svbShake .4s ease;
+						}
+					}
+				}
+
+				.disable {
+					display: none;
+					position: relative;
+
+					.fieldArea {
+						pointer-events: none;
+					}
+
+					&::after {
+						content: "";
+						position: absolute;
+						top: 0;
+						left: 0;
+						background: #120e0e73;
+						width: 100%;
+						height: 100%;
+					}
+				}
+
+				.addField {
+					font-size: 16px;
+					font-weight: 400;
+					background-color: #4527a4;
+					color: #fff;
+					width: 100%;
+					padding: 11px 0px;
+					border: none;
+					cursor: pointer;
+					margin-bottom: 10px;
+				}
+
+				.subBtnArea {
+					position: relative;
+					width: 100%;
+
+					.subBtn {
+						font-size: 16px;
+						font-weight: 400;
+						background-color: #4527a4;
+						color: #fff;
+						width: 100%;
+						padding: 11px 0px;
+						border: none;
+						cursor: pointer;
+					}
+
+					.loading {
+						position: absolute;
+						top: 0;
+						left: 0;
+						width: 100%;
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						background: #000000ad;
+						height: 100%;
+						border-radius: inherit;
+					}
+				}
+
+				.successArea {
+					margin: auto;
+					width: 100%;
+					padding: 24px;
+					background: #f0fdf4;
+					border: 1px solid #dcfce7;
+					font-family: "Roboto", sans-serif;
+
+					.svbSuccessContainer {
+						display: flex;
+						align-items: flex-start;
+						gap: 16px;
+						max-width: 100%;
+					}
+
+					.svbSuccessIconWrapper {
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						flex-shrink: 0;
+						width: 48px;
+						height: 48px;
+						background: #dcfce7;
+						border-radius: 6px;
+
+						.svbSuccessIcon {
+							font-size: 24px;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+							color: #15803d;
+						}
+					}
+
+					.svbSuccessBody {
+						display: flex;
+						flex-direction: column;
+						gap: 6px;
+						flex: 1;
+						min-width: 0;
+
+						.svbSuccessTitle {
+							font-size: 16px;
+							font-weight: 600;
+							color: #15803d;
+							margin: 0;
+							line-height: 1.4;
+						}
+
+						.message {
+							font-size: 14px;
+							font-weight: 400;
+							margin: 0;
+							color: #166534;
+							line-height: 1.5;
+						}
+					}
+
+					/* Variants */
+					&.svbSuccess-card {
+						border-radius: 8px;
+						box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+					}
+
+					&.svbSuccess-minimal {
+						background: transparent;
+						border: none;
+						padding: 16px 0;
+
+						.svbSuccessIconWrapper {
+							background: transparent;
+						}
+					}
+
+					/* Responsive */
+					@media (max-width: 600px) {
+						padding: 16px;
+
+						.svbSuccessContainer {
+							flex-direction: column;
+							align-items: center;
+							text-align: center;
+							gap: 12px;
+						}
+
+						.svbSuccessBody {
+							width: 100%;
+
+							.svbSuccessTitle,
+							.message {
+								text-align: center;
+							}
+						}
+
+						.svbSuccessIconWrapper {
+							width: 44px;
+							height: 44px;
+
+							.svbSuccessIcon {
+								font-size: 20px;
+							}
+						}
+					}
+				}
+			}
+
+			.svb_required_notice {
+				.svb_notice {
+					font-size: 15px;
+					color: #f50000b0;
+					font-weight: 400;
+					margin: 0;
+					margin-top: 10px;
+				}
+			}
+
+			// Shown when the server rejects a submission (most often an expired
+			// nonce on a cached page). Louder than the required-field notice
+			// because the visitor has to act on it.
+			.svb_submit_error {
+				margin-top: 12px;
+				padding: 11px 14px;
+				border-radius: var(--svb-card-radius, 8px);
+				border-left: 3px solid #dc2626;
+				background: rgba(220, 38, 38, .07);
+
+				.svb_notice {
+					margin: 0;
+					font-size: 14px;
+					line-height: 1.5;
+					font-weight: 500;
+					color: #b42318;
+				}
+			}
+
+			// New Survey Fields Styling
+			.svbStarRatingArea {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+
+				.svbStarsWrapper {
+					display: flex;
+					gap: 6px;
+
+					.svbStarBtn {
+						background: transparent;
+						border: none;
+						font-size: 26px;
+						line-height: 1;
+						color: var(--svb-star-empty, #d1d5db);
+						cursor: pointer;
+						transition: transform 0.15s ease, color 0.15s ease;
+						padding: 0;
+						display: inline-flex;
+
+						svg {
+							fill: currentColor;
+							stroke: none;
+							display: block;
+						}
+
+						&:hover, &.active {
+							color: var(--svb-star-active, #f59e0b);
+							transform: scale(1.12);
+						}
+
+						&:focus-visible {
+							outline: 2px solid var(--svb-input-focus, $primaryColor);
+							outline-offset: 3px;
+							border-radius: 4px;
+						}
+					}
+				}
+
+				.svbStarValueBadge {
+					font-size: 13px;
+					font-weight: 600;
+					background: var(--svb-accent-soft, #f3f4f6);
+					color: var(--svb-heading, #374151);
+					padding: 2px 8px;
+					border-radius: 12px;
+				}
+			}
+
+			.svbOpinionScaleArea {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+
+				.svbScaleWrapper {
+					display: flex;
+					gap: 6px;
+					flex-wrap: wrap;
+
+					.svbScaleBtn {
+						flex: 1;
+						min-width: 32px;
+						height: 38px;
+						border: 1px solid var(--svb-divider, #d1d5db);
+						background: var(--svb-scale-btn-bg, #ffffff);
+						border-radius: 6px;
+						font-weight: 600;
+						font-size: 14px;
+						font-family: inherit;
+						color: var(--svb-scale-btn-color, #374151);
+						cursor: pointer;
+						transition: all 0.2s ease;
+
+						&:hover {
+							border-color: var(--svb-accent, #{$primaryColor});
+							color: var(--svb-accent, #{$primaryColor});
+						}
+
+						&:focus-visible {
+							outline: 2px solid var(--svb-input-focus, $primaryColor);
+							outline-offset: 2px;
+						}
+
+						&.selected {
+							background: var(--svb-accent, #{$primaryColor});
+							border-color: var(--svb-accent, #{$primaryColor});
+							color: var(--svb-accent-contrast, #ffffff);
+							box-shadow: 0 2px 6px rgba(69, 39, 164, 0.3);
+						}
+					}
+				}
+
+				.svbScaleLabels {
+					display: flex;
+					justify-content: space-between;
+					font-size: 12px;
+					color: var(--svb-muted, #6b7280);
+				}
+			}
+
+			.svbNpsArea {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+
+				.svbNpsGrid {
+					display: grid;
+					grid-template-columns: repeat(11, 1fr);
+					gap: 4px;
+
+					@media (max-width: 600px) {
+						grid-template-columns: repeat(6, 1fr);
+					}
+
+					.svbNpsBtn {
+						height: 38px;
+						border: 1px solid var(--svb-divider, #e5e7eb);
+						background: var(--svb-scale-btn-bg, #ffffff);
+						border-radius: 6px;
+						font-weight: 700;
+						font-size: 13px;
+						font-family: inherit;
+						cursor: pointer;
+						transition: all 0.2s ease;
+
+						&:focus-visible {
+							outline: 2px solid var(--svb-input-focus, $primaryColor);
+							outline-offset: 2px;
+						}
+
+						&.detractor {
+							color: #dc2626;
+							&:hover, &.active {
+								background: #ef4444;
+								border-color: #ef4444;
+								color: #ffffff;
+							}
+						}
+
+						&.passive {
+							color: #d97706;
+							&:hover, &.active {
+								background: #f59e0b;
+								border-color: #f59e0b;
+								color: #ffffff;
+							}
+						}
+
+						&.promoter {
+							color: #16a34a;
+							&:hover, &.active {
+								background: #22c55e;
+								border-color: #22c55e;
+								color: #ffffff;
+							}
+						}
+					}
+				}
+
+				.svbNpsLegend {
+					display: flex;
+					justify-content: space-between;
+					font-size: 11px;
+					font-weight: 600;
+					gap: 8px;
+
+					.detractorLabel { color: #dc2626; }
+					.passiveLabel { color: #d97706; }
+					.promoterLabel { color: #16a34a; }
+				}
+			}
+
+			.svbRsvpArea {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+
+				.svbRsvpChoices {
+					display: grid;
+					grid-template-columns: repeat(3, 1fr);
+					gap: 8px;
+
+					&.svbRsvpOf2 {
+						grid-template-columns: repeat(2, 1fr);
+					}
+
+					// Words, not digits: "Not going" wraps inside a third of a
+					// phone screen and a wrapped button reads as a broken one.
+					// The NPS row reflows to 6 columns here for the same reason.
+					@media (max-width: 600px) {
+						grid-template-columns: 1fr;
+					}
+				}
+
+				// Hover used to be styled exactly like the chosen answer, so
+				// resting the pointer anywhere on the row produced two solid
+				// buttons and no way to tell which one had actually been picked
+				// - on the one control whose entire job is to say which. Hover
+				// is now a tint, the choice is a solid fill with a tick, and the
+				// tick carries the state for anyone who cannot use the colour.
+				// The fills are the 700 shades, which is also what the unchosen
+				// buttons use for their text. The 500s this started from read
+				// around 3.2:1 under white at 14px, below the 4.5:1 that size
+				// needs; the 700s clear 5:1.
+				.svbRsvpBtn {
+					// 44px is the smallest comfortable touch target.
+					min-height: 44px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					gap: 7px;
+					padding: 10px 14px;
+					border: 1px solid var(--svb-divider, #e5e7eb);
+					background: var(--svb-scale-btn-bg, #fff);
+					border-radius: 8px;
+					font-weight: 600;
+					font-size: 14px;
+					font-family: inherit;
+					line-height: 1.3;
+					cursor: pointer;
+					transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+
+					&:focus-visible {
+						outline: 2px solid var(--svb-input-focus, $primaryColor);
+						outline-offset: 2px;
+					}
+
+					.svbRsvpTick {
+						flex: none;
+						width: 15px;
+						height: 15px;
+						// Held at full width so picking an answer does not shuffle
+						// the label sideways; only the mark itself appears.
+						opacity: 0;
+						transition: opacity 0.18s ease;
+					}
+
+					// The white text lives in each colour's own `.active` rule
+					// below, not here: `.svbRsvpBtn.is-going` and
+					// `.svbRsvpBtn.active` weigh the same, so the later of the
+					// two won and the chosen answer came out dark green on
+					// green.
+					&.active {
+						box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+
+						.svbRsvpTick {
+							opacity: 1;
+						}
+					}
+
+					&.is-going {
+						color: #15803d;
+
+						// `@media (hover: hover)` keeps the tint off touch
+						// screens, where a tapped button keeps :hover afterwards
+						// and would sit there looking half-chosen.
+						@media (hover: hover) {
+
+							&:hover:not(.active) {
+								border-color: #22c55e;
+								background: rgba(34, 197, 94, 0.1);
+							}
+						}
+
+						&.active {
+							background: #15803d;
+							border-color: #15803d;
+							color: #fff;
+						}
+					}
+
+					&.is-not_going {
+						color: #b91c1c;
+
+						@media (hover: hover) {
+
+							&:hover:not(.active) {
+								border-color: #ef4444;
+								background: rgba(239, 68, 68, 0.1);
+							}
+						}
+
+						&.active {
+							background: #b91c1c;
+							border-color: #b91c1c;
+							color: #fff;
+						}
+					}
+
+					&.is-maybe {
+						color: #b45309;
+
+						@media (hover: hover) {
+
+							&:hover:not(.active) {
+								border-color: #f59e0b;
+								background: rgba(245, 158, 11, 0.12);
+							}
+						}
+
+						&.active {
+							background: #b45309;
+							border-color: #b45309;
+							color: #fff;
+						}
+					}
+				}
+
+				.svbRsvpGuests {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					flex-wrap: wrap;
+					gap: 10px;
+					padding: 10px 12px;
+					border: 1px solid var(--svb-divider, #e5e7eb);
+					border-radius: 8px;
+
+					.svbRsvpGuestLabel {
+						font-size: 13px;
+						font-weight: 600;
+					}
+
+					.svbRsvpStepper {
+						display: flex;
+						align-items: center;
+						gap: 6px;
+					}
+
+					.svbRsvpStep {
+						width: 34px;
+						height: 34px;
+						border: 1px solid var(--svb-divider, #e5e7eb);
+						background: var(--svb-scale-btn-bg, #fff);
+						border-radius: 6px;
+						font-size: 16px;
+						font-weight: 700;
+						font-family: inherit;
+						line-height: 1;
+						cursor: pointer;
+						transition: all 0.2s ease;
+
+						&:focus-visible {
+							outline: 2px solid var(--svb-input-focus, $primaryColor);
+							outline-offset: 2px;
+						}
+
+						// Listed before :hover so the narrower selector does not
+						// follow the wider one (no-descending-specificity).
+						&:disabled {
+							opacity: 0.45;
+							cursor: not-allowed;
+						}
+
+						&:hover:not(:disabled) {
+							background: var(--svb-accent, #{$primaryColor});
+							border-color: var(--svb-accent, #{$primaryColor});
+							color: var(--svb-accent-contrast, #fff);
+						}
+					}
+
+					.svbRsvpGuestInput {
+						width: 64px;
+						text-align: center;
+						font-family: inherit;
+						font-weight: 600;
+
+						// The native spinners are a second, much smaller pair of
+						// up/down controls sitting inside a stepper that already
+						// has a big one. Two sets of arrows on one number is a
+						// question about which to press.
+						appearance: textfield;
+						-moz-appearance: textfield;
+
+						&::-webkit-inner-spin-button,
+						&::-webkit-outer-spin-button {
+							margin: 0;
+							appearance: none;
+							-webkit-appearance: none;
+						}
+					}
+				}
+			}
+
+			.svbRangeSliderArea {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+
+				.svbSliderWrapper {
+					display: flex;
+					align-items: center;
+					gap: 14px;
+
+					.svbRangeInput {
+						flex: 1;
+						accent-color: var(--svb-accent, #{$primaryColor});
+						height: 6px;
+						cursor: pointer;
+
+						&:focus-visible {
+							outline: 2px solid var(--svb-input-focus, $primaryColor);
+							outline-offset: 4px;
+						}
+					}
+
+					.svbSliderValuePill {
+						min-width: 44px;
+						text-align: center;
+						padding: 4px 8px;
+						background: var(--svb-accent, #{$primaryColor});
+						color: var(--svb-accent-contrast, #ffffff);
+						font-weight: 700;
+						font-size: 13px;
+						border-radius: 6px;
+
+						// Nothing recorded yet: the thumb shows the starting
+						// position, but no answer has been given.
+						&.isEmpty {
+							background: transparent;
+							color: var(--svb-muted, #6b7280);
+							box-shadow: inset 0 0 0 1px currentColor;
+						}
+					}
+
+					.svbRangeInput.isUntouched {
+						opacity: .7;
+					}
+				}
+
+				.svbRangeBounds {
+					display: flex;
+					justify-content: space-between;
+					font-size: 12px;
+					color: var(--svb-muted, #9ca3af);
+				}
+			}
+
+			.svbToggleArea {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+
+				.svbSwitch {
+					position: relative;
+					display: inline-block;
+					width: 46px;
+					height: 24px;
+					flex: 0 0 auto;
+
+					input {
+						opacity: 0;
+						width: 0;
+						height: 0;
+
+						&:checked + .svbSlider {
+							background-color: var(--svb-accent, #{$primaryColor});
+						}
+
+						&:checked + .svbSlider:before {
+							transform: translateX(22px);
+						}
+
+						&:focus-visible + .svbSlider {
+							box-shadow: 0 0 0 3px var(--svb-input-focus-ring, rgba(69, 39, 164, .25));
+						}
+					}
+
+					.svbSlider {
+						position: absolute;
+						cursor: pointer;
+						top: 0; left: 0; right: 0; bottom: 0;
+						background-color: #ccc;
+						transition: .3s;
+
+						&.round {
+							border-radius: 34px;
+
+							&:before {
+								border-radius: 50%;
+							}
+						}
+
+						&:before {
+							position: absolute;
+							content: "";
+							height: 18px;
+							width: 18px;
+							left: 3px;
+							bottom: 3px;
+							background-color: white;
+							transition: .3s;
+						}
+					}
+				}
+
+				.svbToggleStateText {
+					font-weight: 600;
+					font-size: 14px;
+					color: var(--svb-heading, #374151);
+				}
+			}
+
+			.svbSectionDivider {
+				margin: 20px 0 10px 0;
+				width: 100%;
+
+				.svbSectionHeader {
+					font-size: 18px;
+					font-weight: 700;
+					color: var(--svb-heading, #111827);
+					margin-bottom: 4px;
+					display: flex;
+					align-items: center;
+					gap: 8px;
+				}
+
+				.svbSectionDescription {
+					font-size: 14px;
+					color: var(--svb-muted, #6b7280);
+					margin: 0 0 10px 0;
+				}
+
+				.svbSectionLine {
+					border: none;
+					border-top: 2px solid var(--svb-divider, #e5e7eb);
+					margin: 0;
+				}
+			}
+		}
+	}
+}
