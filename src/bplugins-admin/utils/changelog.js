@@ -15,7 +15,7 @@ export const changelogs = [
 			"<strong>Changed:</strong> The block settings show no locked controls. Where Survey Form Block Pro adds something to a panel - progress colours and thickness, button transition speed, animation timing, dashed and dotted dividers, question icons and the rest - the panel says so in one line.",
 			"<strong>Changed:</strong> Nothing in this plugin checks for a licence. Pro features ship only in Survey Form Block Pro, a separate download.",
 			"<strong>Changed:</strong> The Demo &amp; Help screen loads nothing from another site until you ask. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.",
-			"<strong>Changed:</strong> Messages about the Pro version describe what it adds, instead of talking about \"unlocking\" features.",
+			"<strong>Changed:</strong> Messages about the Pro version now describe what it adds.",
 			"<strong>Changed:</strong> Developer hooks and AJAX actions now start with bpsvb_. The svb_after_submission, svb_submission_rate_limit, svb_submission_rate_window and svb_client_ip names still work but are deprecated.",
 			"<strong>Changed:</strong> The opt-in screen's code never switches off another plugin and loads its scripts only on the two screens that use them. The admin menu badge and the notices use WordPress's script and style loader instead of printing their own.",
 			"<strong>Changed:</strong> The source code of the compiled scripts is public at github.com/bPlugins/survey-form-block, with build instructions under Source code.",

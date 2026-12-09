@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T03:30:36+00:00\n"
+"POT-Creation-Date: 2026-12-09T04:27:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: survey-form-block\n"
@@ -508,6 +508,20 @@ msgid "Go Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:1
+#, js-format
+msgid "Get more with %s Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View Pricing Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "%s Pro features"
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "Every saved survey (Survey Forms → Surveys)"
 msgstr ""
 
@@ -556,6 +570,14 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "The list of what is in each plan is fetched from bPlugins."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "See what the Pro version adds to Survey Form Block."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -2017,6 +2039,34 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Frame the survey with a colour, gradient or photo backdrop, a readability overlay and a frosted-glass blur in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Recommended"
+msgstr ""
+
+#: build/index.js:1
+msgid "Survey Form Block Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "More designs and settings are available in the Pro version."
+msgstr ""
+
+#: build/index.js:1
+msgid "See Pro plans"
+msgstr ""
+
+#: build/index.js:1
+msgid "Need help?"
+msgstr ""
+
+#: build/index.js:1
+msgid "If something is not working, contact us and we will help."
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Support"
 msgstr ""
 
 #: build/index.js:1

@@ -1,7 +1,7 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+import Welcome from './Welcome';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 import Pricing from '../../../../bpl-tools/Admin/Pricing';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
@@ -54,7 +54,12 @@ const App = (props) => {
 								purpose={__('The list of what is in each plan is fetched from bPlugins.', 'survey-form-block')}
 								privacy={BPLUGINS_PRIVACY}
 							>
-								<FeatureCompare plans={['free', 'pro']} {...props} />
+								<FeatureCompare
+									plans={['free', 'pro']}
+									{...props}
+									hero={{ description: __('See what the Pro version adds to Survey Form Block.', 'survey-form-block') }}
+									ctaBanner={{ title: __('Want the Pro features?', 'survey-form-block') }}
+								/>
 							</RemoteConsent>
 						} />
 					)}

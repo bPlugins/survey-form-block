@@ -8,12 +8,11 @@ import { produce } from 'immer';
 // Settings Components
 import { ColorControl, ColorsControl, Label, SortableControl, Typography } from '../../bpl-tools/Components';
 import { BorderControl } from '../../bpl-tools/Components/Deprecated';
-import { AdvertiseCard } from '../../bpl-tools/ProControls';
+import { ProCard } from './utils/premiumUI';
 
 import { tabController } from '../../bpl-tools/utils/functions';
 import { fieldTypeOpt, generalStyleTabs, titleAlignOpt } from './utils/options';
 import { getDesign } from './utils/design';
-import { getPricingUrl } from './utils/premium';
 
 import Text from './Components/Settings/Fields/Text';
 import TextArea from './Components/Settings/Fields/TextArea';
@@ -343,7 +342,19 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 					<DetailsPanel {...designProps} />
 
 					<PanelBody className='bPlPanelBody'>
-						<AdvertiseCard isPremium={hasPro} planLink={getPricingUrl()} />
+						<ProCard
+							pro={{
+								badge: __('Recommended', 'survey-form-block'),
+								title: __('Survey Form Block Pro', 'survey-form-block'),
+								description: __('More designs and settings are available in the Pro version.', 'survey-form-block'),
+								button: __('See Pro plans', 'survey-form-block'),
+							}}
+							support={{
+								title: __('Need help?', 'survey-form-block'),
+								description: __('If something is not working, contact us and we will help.', 'survey-form-block'),
+								button: __('Get Support', 'survey-form-block'),
+							}}
+						/>
 					</PanelBody>
 				</>}
 
