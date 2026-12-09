@@ -181,7 +181,7 @@ if(!class_exists('BPSVB_Survey_Data_Model')) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL -- custom table, prepared below.
             $deleted = (int) $wpdb->query(
                 $wpdb->prepare(
-                    "DELETE FROM %i WHERE id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
+                    "DELETE FROM %i WHERE id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $placeholders is only "%d", once per id.
                     array_merge([$this->table_name], $ids)
                 )
             );

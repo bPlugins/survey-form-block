@@ -81,7 +81,7 @@ export const dashboardInfo = (info) => {
  * out for the same reason.
  *
  * Shape, matching the sibling offcanvas-block plugin:
- *   { icon, title, description, category, type: 'iframe', url }
+ *   { icon, title, description, category, url }  (each opens in a new tab)
  */
 export const demoInfo = {
 	demos: [
@@ -90,7 +90,6 @@ export const demoInfo = {
 			title: 'Customer Satisfaction & NPS',
 			description: 'Measure CSAT and NPS scores with interactive 5-star ratings, NPS 0-10 scale, and multi-select tags.',
 			category: 'Feedback & Evaluation',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/bpsvb-customer-satisfaction-nps/',
 		},
 		{
@@ -98,7 +97,6 @@ export const demoInfo = {
 			title: 'Product Feedback & Roadmap',
 			description: 'Collect feature requests and roadmap feedback with 1-10 opinion scale, range slider, and beta tester opt-in.',
 			category: 'Product Management',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/bpsvb-product-feedback-feature-request/',
 		},
 		{
@@ -106,7 +104,6 @@ export const demoInfo = {
 			title: 'Event & Conference Registration',
 			description: 'Multi-section registration with attendee details, attendance format, session tracks, and arrival date.',
 			category: 'Events & Community',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/bpsvb-tech-conference-event-registration/',
 		},
 		{
@@ -114,7 +111,6 @@ export const demoInfo = {
 			title: 'Job Application & Candidate Screening',
 			description: 'Engineering job application with portfolio URLs, years experience, technical proficiency scale, and work authorization.',
 			category: 'Hiring & Recruiting',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/bpsvb-job-application-candidate-screening/',
 		},
 		{
@@ -122,7 +118,6 @@ export const demoInfo = {
 			title: 'Website Usability & Bug Tracker',
 			description: 'Bug reporting tool with page URL capture, issue category, urgency selector, and reproduction steps.',
 			category: 'QA & Support',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/bpsvb-website-usability-bug-report-form/',
 		},
 		{
@@ -130,7 +125,6 @@ export const demoInfo = {
 			title: 'Employee Onboarding & Pulse Check',
 			description: '30-day new hire pulse check evaluating tooling access, team mentorship, and role clarity.',
 			category: 'Internal Culture',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/bpsvb-employee-onboarding-30-day-check-in/',
 		},
 	],
@@ -142,7 +136,7 @@ export const demoInfo = {
  * passed through as uninstallNonce.
  */
 export const settingsInfo = {
-	ajaxAction: 'svb_save_uninstall_option',
+	ajaxAction: 'bpsvb_save_uninstall_option',
 	cleanupItems: [
 		__('Every saved survey (Survey Forms → Surveys)', 'survey-form-block'),
 		__('Every response collected by those surveys', 'survey-form-block'),

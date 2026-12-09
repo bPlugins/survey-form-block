@@ -31,7 +31,7 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
 
         public function __construct()
         {
-            add_action('svb_after_submission', [$this, 'onSubmission'], 20, 4);
+            add_action('bpsvb_after_submission', [$this, 'onSubmission'], 20, 4);
             add_action(self::CRON_HOOK, [__CLASS__, 'sweep']);
             add_action('shutdown', [__CLASS__, 'flushPending'], 99);
         }
@@ -89,7 +89,7 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
              *
              * @param int $cap
              */
-            $cap = (int) apply_filters('svb_notify_chat_hourly_cap', 60);
+            $cap = (int) apply_filters('bpsvb_notify_chat_hourly_cap', 60);
 
             $queued = 0;
 
@@ -111,7 +111,7 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
                  * @param array  $answers
                  * @param string $form_id
                  */
-                if (!apply_filters('svb_notify_destination_wants', true, $destination, $answers, $form_id)) {
+                if (!apply_filters('bpsvb_notify_destination_wants', true, $destination, $answers, $form_id)) {
                     continue;
                 }
 

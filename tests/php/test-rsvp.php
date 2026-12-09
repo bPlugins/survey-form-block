@@ -4,7 +4,7 @@
  *
  * The counting is covered against the results summary in test-reports.php.
  * The free plugin has no seat limits: capacity() is "no limit" unless Survey
- * Form Block Pro supplies a number through the svb_rsvp_capacity filter, which
+ * Form Block Pro supplies a number through the bpsvb_rsvp_capacity filter, which
  * the tests below stand in for.
  */
 
@@ -30,19 +30,19 @@ $question = [
 svb_assert_same('capacity: this plugin sets no limit, however many seats were saved', BPSVB_Rsvp::capacity($question), PHP_INT_MAX);
 
 // What Survey Form Block Pro does.
-add_filter('svb_rsvp_capacity', function ($capacity, $q) {
+add_filter('bpsvb_rsvp_capacity', function ($capacity, $q) {
     return !empty($q['capacity']) ? (int) $q['capacity'] : $capacity;
 }, 10, 2);
 svb_assert_same('capacity: a number supplied through the filter is honoured', BPSVB_Rsvp::capacity($question), 50);
 svb_assert_same('capacity: zero seats means no limit, not an event nobody can join', BPSVB_Rsvp::capacity(['id' => 'r', 'capacity' => 0]), PHP_INT_MAX);
 svb_assert_same('capacity: a question that never set one is unlimited', BPSVB_Rsvp::capacity(['id' => 'r']), PHP_INT_MAX);
-svb_test_drop_filters('svb_rsvp_capacity');
+svb_test_drop_filters('bpsvb_rsvp_capacity');
 
-add_filter('svb_rsvp_capacity', function ($capacity, $q) {
+add_filter('bpsvb_rsvp_capacity', function ($capacity, $q) {
     return 7;
 }, 10, 2);
 svb_assert_same('capacity: the filter has the last word', BPSVB_Rsvp::capacity($question), 7);
-svb_test_drop_filters('svb_rsvp_capacity');
+svb_test_drop_filters('bpsvb_rsvp_capacity');
 
 svb_assert_same('when full: the default is a waiting list', BPSVB_Rsvp::whenFull(['id' => 'r']), 'waitlist');
 svb_assert_same('when full: closing bookings is honoured', BPSVB_Rsvp::whenFull(['id' => 'r', 'capacityFull' => 'close']), 'close');
@@ -60,11 +60,11 @@ svb_assert_same('read: an array where a status should be is ignored', BPSVB_Rsvp
 
 svb_assert_same('max guests: the default is ten', BPSVB_Rsvp::maxGuests(['id' => 'r']), 10);
 
-add_filter('svb_rsvp_max_guests', function ($ceiling, $q) {
+add_filter('bpsvb_rsvp_max_guests', function ($ceiling, $q) {
     return 2;
 });
 svb_assert_same('max guests: the filter is applied before the clamp', BPSVB_Rsvp::read(['r' => 'going', 'r_g' => 9], $question)['guests'], 2);
-svb_test_drop_filters('svb_rsvp_max_guests');
+svb_test_drop_filters('bpsvb_rsvp_max_guests');
 
 /* ---------- finding the questions ---------- */
 

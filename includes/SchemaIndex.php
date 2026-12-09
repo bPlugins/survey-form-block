@@ -179,7 +179,7 @@ if (!class_exists('BPSVB_Schema_Index')) {
 
                     // Capacity settings, recorded as the block saved them. This
                     // plugin does not act on them; Survey Form Block Pro reads
-                    // them through the svb_rsvp_capacity filter.
+                    // them through the bpsvb_rsvp_capacity filter.
                     $item['capacity'] = max(0, (int) ($field['capacity'] ?? 0));
                     $item['capacityFull'] = 'close' === ($field['capacityFull'] ?? 'waitlist') ? 'close' : 'waitlist';
                     $item['waitlistLabel'] = self::plain($field['waitlistLabel'] ?? '');

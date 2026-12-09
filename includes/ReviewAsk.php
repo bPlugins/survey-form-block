@@ -20,9 +20,9 @@ if (!class_exists('BPSVB_Review_Ask')) {
         /** User meta set once the request has been dismissed or followed. */
         const DISMISSED = 'bpsvb_review_ask_dismissed';
 
-        const ACTION = 'svb_dismiss_review_ask';
+        const ACTION = 'bpsvb_dismiss_review_ask';
 
-        /** Stored responses before asking. Filter: svb_review_ask_threshold. */
+        /** Stored responses before asking. Filter: bpsvb_review_ask_threshold. */
         const THRESHOLD = 10;
 
         const REVIEW_URL = 'https://wordpress.org/support/plugin/survey-form-block/reviews/#new-post';
@@ -68,14 +68,14 @@ if (!class_exists('BPSVB_Review_Ask')) {
                 && !get_user_meta($user, BPSVB_ADMIN_MENU::NOTICE_DISMISSED, true)
                 && false === strpos((string) $screen->id, BPSVB_DASHBOARD_SLUG);
 
-            $threshold = (int) apply_filters('svb_review_ask_threshold', self::THRESHOLD);
+            $threshold = (int) apply_filters('bpsvb_review_ask_threshold', self::THRESHOLD);
             $responses = (new BPSVB_Survey_Data_Model())->countAll();
 
             if (!self::shouldAsk($responses, $threshold, $dismissed, $demoNoticeOpen)) {
                 return;
             }
             ?>
-            <div class="notice notice-info is-dismissible svbReviewAsk" data-nonce="<?php echo esc_attr(wp_create_nonce(self::ACTION)); ?>">
+            <div class="notice notice-info is-dismissible svbReviewAsk" data-bpsvb-dismiss="<?php echo esc_attr(self::ACTION); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce(self::ACTION)); ?>">
                 <p>
                     <?php
                     echo esc_html(sprintf(
@@ -91,28 +91,10 @@ if (!class_exists('BPSVB_Review_Ask')) {
                     ?>
                 </p>
                 <p>
-                    <a href="<?php echo esc_url(self::REVIEW_URL); ?>" class="button button-primary svbReviewAskGo" target="_blank" rel="noopener noreferrer"><?php echo esc_html__('Write a review', 'survey-form-block'); ?></a>
+                    <?php // Following the link answers the request too; the dismissal script is BPSVB_ADMIN_MENU::noticeScript(). ?>
+                    <a href="<?php echo esc_url(self::REVIEW_URL); ?>" class="button button-primary svbReviewAskGo" data-bpsvb-dismiss-link target="_blank" rel="noopener noreferrer"><?php echo esc_html__('Write a review', 'survey-form-block'); ?></a>
                 </p>
             </div>
-            <script>
-                document.addEventListener( 'click', function ( e ) {
-                    var notice = e.target.closest && e.target.closest( '.svbReviewAsk' );
-
-                    if ( ! notice || ! ( e.target.closest( '.notice-dismiss' ) || e.target.closest( '.svbReviewAskGo' ) ) ) {
-                        return;
-                    }
-
-                    var body = new FormData();
-                    body.append( 'action', <?php echo wp_json_encode(self::ACTION); ?> );
-                    body.append( 'nonce', notice.getAttribute( 'data-nonce' ) );
-                    fetch( <?php echo wp_json_encode(admin_url('admin-ajax.php')); ?>, { method: 'POST', credentials: 'same-origin', body: body } );
-
-                    // Following the link answers the request too.
-                    if ( e.target.closest( '.svbReviewAskGo' ) ) {
-                        notice.remove();
-                    }
-                } );
-            </script>
             <?php
         }
 

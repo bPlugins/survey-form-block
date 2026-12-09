@@ -8,7 +8,6 @@
  * Plugin URI: https://wordpress.org/plugins/survey-form-block/
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * Tested up to: 7.1
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: survey-form-block
@@ -40,7 +39,6 @@ if ( function_exists( 'bpsvb_fs' ) ) {
      * and may be referenced by site-level code.
      */
     define( 'BPSVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
-    define( 'BPSVB_HAS_PRO', file_exists( plugin_dir_path( __FILE__ ) . 'vendor/freemius/start.php' ) );
 
     // Admin menu slugs, shared with the Freemius menu configuration.
     //
@@ -69,17 +67,6 @@ if ( function_exists( 'bpsvb_fs' ) ) {
             global $bpsvb_fs;
 
             if ( ! isset( $bpsvb_fs ) ) {
-                $fsPath     = BPSVB_PATH . 'vendor/freemius/start.php';
-                $fsLitePath = BPSVB_PATH . 'vendor/freemius-lite/start.php';
-
-                if ( BPSVB_HAS_PRO ) {
-                    require_once $fsPath;
-                } elseif ( file_exists( $fsLitePath ) ) {
-                    require_once $fsLitePath;
-                } else {
-                    return null;
-                }
-
                 $config = [
                     'id'                  => '35195',
                     'slug'                => 'survey-form-block',
@@ -106,9 +93,16 @@ if ( function_exists( 'bpsvb_fs' ) ) {
                     ],
                 ];
 
-                $bpsvb_fs = ( BPSVB_HAS_PRO && function_exists( 'fs_dynamic_init' ) )
-                    ? fs_dynamic_init( $config )
-                    : fs_lite_dynamic_init( $config );
+
+                // The opt-in screen only: Freemius Lite checks no licence.
+                $fsLitePath = BPSVB_PATH . 'vendor/freemius-lite/start.php';
+
+                if ( ! file_exists( $fsLitePath ) ) {
+                    return null;
+                }
+
+                require_once $fsLitePath;
+                $bpsvb_fs = fs_lite_dynamic_init( $config );
             }
 
             return $bpsvb_fs;

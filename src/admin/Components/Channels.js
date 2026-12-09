@@ -169,7 +169,7 @@ const Channels = () => {
 			config: editing.config
 		}, editing);
 
-		post('svb_notify_save', payload, nonce).then(res => {
+		post('bpsvb_notify_save', payload, nonce).then(res => {
 			if (!res?.success) {
 				setNotice({ type: 'error', text: res?.data || __('That could not be saved.', 'survey-form-block') });
 				return;
@@ -187,7 +187,7 @@ const Channels = () => {
 		setBusy(true);
 		setNotice(null);
 
-		post('svb_notify_test', { id }, nonce).then(res => {
+		post('bpsvb_notify_test', { id }, nonce).then(res => {
 			const payload = res?.data || {};
 			if (payload.destinations) { absorb(payload); }
 			setNotice({
@@ -204,7 +204,7 @@ const Channels = () => {
 		setBusy(true);
 		setConfirming(null);
 
-		post('svb_notify_remove', { id }, nonce).then(res => {
+		post('bpsvb_notify_remove', { id }, nonce).then(res => {
 			if (res?.success) { absorb(res.data); }
 			setNotice(res?.success
 				? { type: 'ok', text: __('Destination removed.', 'survey-form-block') }
@@ -216,7 +216,7 @@ const Channels = () => {
 		setBusy(true);
 		setNotice(null);
 
-		post('svb_notify_detect_chat', { id: editing.id, token: editing.config.token || '' }, nonce).then(res => {
+		post('bpsvb_notify_detect_chat', { id: editing.id, token: editing.config.token || '' }, nonce).then(res => {
 			if (!res?.success) {
 				setNotice({ type: 'error', text: res?.data || __('No chats found.', 'survey-form-block') });
 				return;

@@ -149,7 +149,7 @@ const Table = () => {
 			setNotice(null);
 		}
 
-		return fetch(`${window.svbData?.ajaxUrl}?action=svb_get_all_data&nonce=${window.svbData?.nonce}`, {
+		return fetch(`${window.svbData?.ajaxUrl}?action=bpsvb_get_all_data&nonce=${window.svbData?.nonce}`, {
 			credentials: 'same-origin'
 		})
 			.then(res => res.json())
@@ -295,7 +295,7 @@ const Table = () => {
 		setBusy(true);
 		setNotice(null);
 
-		post('svb_delete_responses', { ids })
+		post('bpsvb_delete_responses', { ids })
 			.then(res => {
 				if (!res?.success) {
 					setNotice({ type: 'error', text: res?.data || __('The responses could not be deleted.', 'survey-form-block') });
@@ -331,7 +331,7 @@ const Table = () => {
 
 		setBusy(true);
 
-		post('svb_update_response', { id: editingId, answers: JSON.stringify(draft) })
+		post('bpsvb_update_response', { id: editingId, answers: JSON.stringify(draft) })
 			.then(res => {
 				if (!res?.success) {
 					setNotice({ type: 'error', text: res?.data || __('The response could not be saved.', 'survey-form-block') });
@@ -458,7 +458,7 @@ const Table = () => {
 				{window.svbData?.exportUrl && currentForm && (
 					<a
 						className="svbRefresh svbExport"
-						href={`${window.svbData.exportUrl}?${new URLSearchParams({ action: 'svb_export_csv', form_id: currentForm, _wpnonce: window.svbData.exportNonce || '' })}`}
+						href={`${window.svbData.exportUrl}?${new URLSearchParams({ action: 'bpsvb_export_csv', form_id: currentForm, _wpnonce: window.svbData.exportNonce || '' })}`}
 					>
 						<Icon d={PATHS.download} />
 						{__('Export CSV', 'survey-form-block')}

@@ -44,6 +44,29 @@ function apply_filters($hook, $value)
     return $value;
 }
 
+/** Runs a deprecated filter like WordPress does: callbacks see the arguments unpacked. */
+function apply_filters_deprecated($hook, $args, $version, $replacement = '', $message = '')
+{
+    return apply_filters($hook, ...array_values((array) $args));
+}
+
+if (!function_exists('do_action')) {
+    function do_action($hook)
+    {
+        $args = array_slice(func_get_args(), 1);
+
+        foreach (isset($GLOBALS['svb_test_hooks'][$hook]) ? $GLOBALS['svb_test_hooks'][$hook] : [] as $callback) {
+            call_user_func_array($callback, $args);
+        }
+    }
+}
+
+/** Runs a deprecated action like WordPress does. */
+function do_action_deprecated($hook, $args, $version, $replacement = '', $message = '')
+{
+    do_action($hook, ...array_values((array) $args));
+}
+
 /**
  * Drops every filter on one hook, so one test cannot leak into the next.
  *

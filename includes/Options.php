@@ -16,9 +16,9 @@ if (!class_exists('BPSVB_Options')) {
     {
         const KEY = 'bpsvb_options';
 
-        const AJAX_ACTION = 'svb_save_uninstall_option';
+        const AJAX_ACTION = 'bpsvb_save_uninstall_option';
 
-        const NOTIFY_ACTION = 'svb_save_notify_settings';
+        const NOTIFY_ACTION = 'bpsvb_save_notify_settings';
 
         /** When to email: a survey's first response, every response, or never. */
         const NOTIFY_MODES = ['first', 'each', 'off'];

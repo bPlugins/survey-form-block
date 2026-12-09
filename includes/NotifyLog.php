@@ -173,15 +173,21 @@ if (!class_exists('BPSVB_Notify_Log')) {
         {
             global $wpdb;
 
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+            $table = self::table();
+
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table; it changes on every send, so it is not cached.
             $rows = $wpdb->get_results(
-                'SELECT l.destination_id, l.status, l.http_code, l.error, l.attempts, l.created_at
-                 FROM ' . self::table() . ' l
-                 INNER JOIN (
-                     SELECT destination_id, MAX(id) AS newest
-                     FROM ' . self::table() . '
-                     GROUP BY destination_id
-                 ) newest ON newest.newest = l.id',
+                $wpdb->prepare(
+                    'SELECT l.destination_id, l.status, l.http_code, l.error, l.attempts, l.created_at
+                     FROM %i l
+                     INNER JOIN (
+                         SELECT destination_id, MAX(id) AS newest
+                         FROM %i
+                         GROUP BY destination_id
+                     ) newest ON newest.newest = l.id',
+                    $table,
+                    $table
+                ),
                 ARRAY_A
             );
 

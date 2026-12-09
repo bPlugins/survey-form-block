@@ -270,12 +270,12 @@ svb_assert_same('rsvp: a question that does not ask for guests says so', $retire
 $noRsvps = svb_test_question(BPSVB_Reports::summarize([$rsvpQuestion], []), 'rsvp');
 svb_assert_same('rsvp: no responses is zeroes, not a division by zero', [$noRsvps['people'], $noRsvps['attendees'], $noRsvps['options'][0]['count']], [0, 0, 0]);
 
-// Capacity comes from Survey Form Block Pro, through svb_rsvp_capacity; the
+// Capacity comes from Survey Form Block Pro, through bpsvb_rsvp_capacity; the
 // filter below stands in for it. The card reports seats only while a limit is
 // actually supplied, and the waiting list earns a bar only once it is
 // reachable - otherwise every RSVP card would carry an empty row for a state
 // the survey has no way of producing.
-add_filter('svb_rsvp_capacity', function ($capacity, $q) {
+add_filter('bpsvb_rsvp_capacity', function ($capacity, $q) {
     return !empty($q['capacity']) ? (int) $q['capacity'] : $capacity;
 }, 10, 2);
 
@@ -304,7 +304,7 @@ $renamed = svb_test_question(BPSVB_Reports::summarize([$cappedQuestion + ['waitl
 svb_assert_same('rsvp: the waiting list can be renamed', array_column($renamed['options'], 'label')[1], 'Standby');
 svb_assert_same('rsvp: renaming it does not change the value the card colours by', array_column($renamed['options'], 'value')[1], 'waitlist');
 
-svb_test_drop_filters('svb_rsvp_capacity');
+svb_test_drop_filters('bpsvb_rsvp_capacity');
 
 $uncapped = svb_test_question(BPSVB_Reports::summarize([$cappedQuestion], svb_test_rows([['r' => 'going', 'r_g' => 2]])), 'r');
 svb_assert_same('rsvp: without Pro there is no capacity to report', [$uncapped['capacity'], $uncapped['seatsLeft']], [null, null]);

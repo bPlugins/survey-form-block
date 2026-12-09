@@ -304,7 +304,7 @@ const Summary = ({ formId, token, onShowResponses }) => {
 		}
 
 		const controller = new AbortController();
-		const params = new URLSearchParams({ action: 'svb_get_summary', nonce: window.svbData?.nonce || '', form_id: formId });
+		const params = new URLSearchParams({ action: 'bpsvb_get_summary', nonce: window.svbData?.nonce || '', form_id: formId });
 
 		// The server holds a computed summary for a few minutes. Opening the tab
 		// is happy with that; pressing Refresh is not, so say so. `token` starts

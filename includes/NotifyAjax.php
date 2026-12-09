@@ -17,7 +17,7 @@ require_once __DIR__ . '/NotifyLog.php';
 if (!class_exists('BPSVB_Notify_Ajax')) {
     class BPSVB_Notify_Ajax
     {
-        const ACTION = 'svb_notify_manage';
+        const ACTION = 'bpsvb_notify_manage';
 
         /** Outbound calls one user may trigger in OUTBOUND_WINDOW seconds. */
         const OUTBOUND_LIMIT = 20;
@@ -26,10 +26,10 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
 
         public function __construct()
         {
-            add_action('wp_ajax_svb_notify_save', [$this, 'save']);
-            add_action('wp_ajax_svb_notify_remove', [$this, 'remove']);
-            add_action('wp_ajax_svb_notify_test', [$this, 'test']);
-            add_action('wp_ajax_svb_notify_detect_chat', [$this, 'detectChat']);
+            add_action('wp_ajax_bpsvb_notify_save', [$this, 'save']);
+            add_action('wp_ajax_bpsvb_notify_remove', [$this, 'remove']);
+            add_action('wp_ajax_bpsvb_notify_test', [$this, 'test']);
+            add_action('wp_ajax_bpsvb_notify_detect_chat', [$this, 'detectChat']);
         }
 
         /**
@@ -76,6 +76,8 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
             ];
         }
 
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- every handler below calls gate() first, which runs check_ajax_referer() and a manage_options check.
+
         /**
          * Creates or updates one destination.
          *
@@ -112,7 +114,7 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
              *
              * @param array $input
              */
-            $input = apply_filters('svb_notify_save_input', $input);
+            $input = apply_filters('bpsvb_notify_save_input', $input);
 
             $saved = BPSVB_Notify_Destinations::save($input);
 
@@ -262,6 +264,8 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
 
             wp_send_json_success(['chats' => array_values($chats)]);
         }
+
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
     }
 
     new BPSVB_Notify_Ajax();

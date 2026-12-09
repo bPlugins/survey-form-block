@@ -99,6 +99,7 @@ if (!class_exists('BPSVB_Shortcode')) {
 
             self::$rendering[$post->ID] = true;
 
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter, applied so the survey block renders.
             $content = apply_filters('the_content', $post->post_content);
 
             unset(self::$rendering[$post->ID]);

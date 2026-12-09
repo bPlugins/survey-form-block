@@ -5,7 +5,7 @@ import { __, sprintf } from '@wordpress/i18n';
  * Response-email settings, shown above the responses table.
  *
  * Collapsed to one line saying what happens today; "Change" opens the choices.
- * Saved through the `svb_save_notify_settings` AJAX action (includes/Options.php).
+ * Saved through the `bpsvb_save_notify_settings` AJAX action (includes/Options.php).
  */
 const MODES = [
 	{ value: 'first', label: __('When a survey gets its first response', 'survey-form-block') },
@@ -53,7 +53,7 @@ const Notifications = () => {
 		setNotice(null);
 
 		const body = new FormData();
-		body.append('action', 'svb_save_notify_settings');
+		body.append('action', 'bpsvb_save_notify_settings');
 		body.append('nonce', initial.nonce);
 		body.append('mode', mode);
 		body.append('email', email);

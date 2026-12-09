@@ -15,7 +15,7 @@ require_once __DIR__ . '/SurveyDataModel.php';
 if (!class_exists('BPSVB_Export')) {
     class BPSVB_Export
     {
-        const ACTION = 'svb_export_csv';
+        const ACTION = 'bpsvb_export_csv';
 
         /** Rows read per query while streaming. */
         const BATCH = 500;

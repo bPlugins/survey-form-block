@@ -107,7 +107,7 @@ if (!class_exists('BPSVB_Notify_Destinations')) {
                  * @param array $row         Admin view.
                  * @param array $destination Stored destination.
                  */
-                return apply_filters('svb_notify_destination_admin', $row, $destination);
+                return apply_filters('bpsvb_notify_destination_admin', $row, $destination);
             }, self::all());
         }
 
@@ -218,7 +218,7 @@ if (!class_exists('BPSVB_Notify_Destinations')) {
              * @param array      $input       What was submitted.
              * @param array|null $existing    The stored destination, if any.
              */
-            $destination = apply_filters('svb_notify_destination_save', $destination, $input, $existing);
+            $destination = apply_filters('bpsvb_notify_destination_save', $destination, $input, $existing);
 
             if ('' === $destination['label']) {
                 $destination['label'] = $channel->label();

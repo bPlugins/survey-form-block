@@ -20,7 +20,7 @@
  *   email, phone,
  *   url, date      how many answered
  *
- * Served to the Survey List screen through the `svb_get_summary` AJAX action.
+ * Served to the Survey List screen through the `bpsvb_get_summary` AJAX action.
  */
 
 if (!defined('ABSPATH')) {exit;}
@@ -32,7 +32,7 @@ require_once __DIR__ . '/Rsvp.php';
 if (!class_exists('BPSVB_Reports')) {
     class BPSVB_Reports
     {
-        const ACTION = 'svb_get_summary';
+        const ACTION = 'bpsvb_get_summary';
 
         /** Text answers kept per question. */
         const LATEST = 5;

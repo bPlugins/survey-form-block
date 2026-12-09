@@ -43,8 +43,8 @@ svb_assert_same('a list is trimmed and de-duplicated', BPSVB_Options::cleanEmail
 svb_assert_same('any invalid address rejects the list', BPSVB_Options::cleanEmailList('a@example.com, not-an-email'), false);
 
 // Wiring.
-svb_assert_same('listens to svb_after_submission', isset($GLOBALS['svb_test_hooks']['svb_after_submission']), true);
-svb_assert_same('settings save action is registered', isset($GLOBALS['svb_test_hooks']['wp_ajax_svb_save_notify_settings']), true);
+svb_assert_same('listens to bpsvb_after_submission', isset($GLOBALS['svb_test_hooks']['bpsvb_after_submission']), true);
+svb_assert_same('settings save action is registered', isset($GLOBALS['svb_test_hooks']['wp_ajax_bpsvb_save_notify_settings']), true);
 
 // End to end through onSubmission(), with mail, options, transients and the
 // two database reads stubbed.

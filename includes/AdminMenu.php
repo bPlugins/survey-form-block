@@ -7,7 +7,7 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
         /** User meta set once the demos notice has been dismissed. */
         const NOTICE_DISMISSED = 'bpsvb_demo_notice_dismissed';
 
-        const NOTICE_ACTION = 'svb_dismiss_demo_notice';
+        const NOTICE_ACTION = 'bpsvb_dismiss_demo_notice';
 
         public function __construct()
         {
@@ -17,7 +17,8 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
             // wp-admin/menu.php before this action fires, so they are already
             // in $submenu by the time this runs.
             add_action('admin_menu', [$this, 'badgeNewMenuItems'], 100);
-            add_action('admin_head', [$this, 'menuBadgeStyle']);
+            add_action('admin_enqueue_scripts', [$this, 'menuBadgeStyle']);
+            add_action('admin_enqueue_scripts', [$this, 'noticeScript']);
             add_action('admin_notices', [$this, 'adminNotice']);
             add_action('wp_ajax_' . self::NOTICE_ACTION, [$this, 'dismissNotice']);
         }
@@ -45,7 +46,7 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                 'nonce' => wp_create_nonce('wp_ajax'),
                 // CSV download; see includes/Export.php.
                 'exportUrl' => admin_url('admin-post.php'),
-                'exportNonce' => wp_create_nonce('svb_export_csv'),
+                'exportNonce' => wp_create_nonce('bpsvb_export_csv'),
                 'pricingUrl' => class_exists('BPSVB_Pro') ? BPSVB_Pro::pricingUrl() : '',
                 // Response emails; see includes/Notifications.php.
                 'notify' => [
@@ -173,39 +174,51 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
 
         /**
          * The chip is in the admin menu, which is on every screen, so this is a
-         * few inline rules rather than a stylesheet request on every page load.
+         * few inline rules on a handle of their own rather than a stylesheet
+         * request on every page load. Every rule is scoped to the chip.
          */
         public function menuBadgeStyle()
         {
-            ?>
-            <style id="svb-menu-badge">
-                /* Floated like core's own count bubbles. The submenu gives 136px of
-                   content width and "Add New Survey" needs most of it, so an
-                   inline chip pushed the label onto a second line. */
-                #adminmenu .svbMenuBadge {
-                    float: right;
-                    margin: 1px 0 0 4px;
-                    padding: 0 5px;
-                    border-radius: 8px;
-                    background: #6155F5;
-                    color: #fff;
-                    font-size: 8px;
-                    font-weight: 700;
-                    line-height: 16px;
-                    letter-spacing: .4px;
-                    text-transform: uppercase;
-                }
+            // Floated like core's own count bubbles: the submenu gives 136px of
+            // content width and "Add New Survey" needs most of it. On the current
+            // and hovered rows the chip inverts, to stay legible on the accent.
+            $css = '#adminmenu .svbMenuBadge{float:right;margin:1px 0 0 4px;padding:0 5px;border-radius:8px;background:#6155F5;color:#fff;font-size:8px;font-weight:700;line-height:16px;letter-spacing:.4px;text-transform:uppercase}'
+                . '#adminmenu .current .svbMenuBadge,#adminmenu a:hover .svbMenuBadge,#adminmenu a:focus .svbMenuBadge{background:#fff;color:#3c2fd4}';
 
-                /* Current and hovered rows already carry the colour scheme's
-                   accent behind them, so the chip inverts to stay legible. */
-                #adminmenu .current .svbMenuBadge,
-                #adminmenu a:hover .svbMenuBadge,
-                #adminmenu a:focus .svbMenuBadge {
-                    background: #fff;
-                    color: #3c2fd4;
-                }
-            </style>
-            <?php
+            wp_register_style('bpsvb-menu-badge', false, [], BPSVB_PLUGIN_VERSION);
+            wp_enqueue_style('bpsvb-menu-badge');
+            wp_add_inline_style('bpsvb-menu-badge', $css);
+        }
+
+        /**
+         * Remembers the dismissal of this plugin's notices (the demos notice and
+         * the review request). Loaded on the plugin's own screens only, which
+         * are the only places those notices appear. Each notice names its AJAX
+         * action and nonce in data attributes.
+         */
+        public function noticeScript()
+        {
+            $screen = get_current_screen();
+
+            if (!$screen || false === strpos((string) $screen->id, BPSVB_CPT_SLUG)) {
+                return;
+            }
+
+            $js = 'document.addEventListener("click",function(e){'
+                . 'var notice=e.target.closest&&e.target.closest("[data-bpsvb-dismiss]");'
+                . 'if(!notice){return;}'
+                . 'var link=e.target.closest("[data-bpsvb-dismiss-link]");'
+                . 'if(!e.target.closest(".notice-dismiss")&&!link){return;}'
+                . 'var body=new FormData();'
+                . 'body.append("action",notice.getAttribute("data-bpsvb-dismiss"));'
+                . 'body.append("nonce",notice.getAttribute("data-nonce"));'
+                . 'fetch(%s,{method:"POST",credentials:"same-origin",body:body});'
+                . 'if(link){notice.remove();}'
+                . '});';
+
+            wp_register_script('bpsvb-notices', false, [], BPSVB_PLUGIN_VERSION, true);
+            wp_enqueue_script('bpsvb-notices');
+            wp_add_inline_script('bpsvb-notices', sprintf($js, wp_json_encode(admin_url('admin-ajax.php'))));
         }
 
         public function listPage()
@@ -275,7 +288,7 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                 return;
             }
             ?>
-            <div class="notice notice-info is-dismissible svbDemoNotice" data-nonce="<?php echo esc_attr( wp_create_nonce( self::NOTICE_ACTION ) ); ?>" style="border-left-color: #2563eb; padding: 12px 16px;">
+            <div class="notice notice-info is-dismissible svbDemoNotice" data-bpsvb-dismiss="<?php echo esc_attr( self::NOTICE_ACTION ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( self::NOTICE_ACTION ) ); ?>" style="border-left-color: #2563eb; padding: 12px 16px;">
                 <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #0f172a;">
                     <?php echo esc_html__( 'Six ready-made survey demos are live: see each one in action before you build your own.', 'survey-form-block' ); ?>
                 </p>
@@ -284,20 +297,6 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                     <a href="<?php echo esc_url( admin_url( BPSVB_MENU_PARENT . '&page=' . BPSVB_MENU_SLUG ) ); ?>" class="button button-secondary"><?php echo esc_html__( 'View Stored Responses', 'survey-form-block' ); ?></a>
                 </p>
             </div>
-            <script>
-                document.addEventListener( 'click', function ( e ) {
-                    var notice = e.target.closest && e.target.closest( '.svbDemoNotice' );
-
-                    if ( ! notice || ! e.target.closest( '.notice-dismiss' ) ) {
-                        return;
-                    }
-
-                    var body = new FormData();
-                    body.append( 'action', <?php echo wp_json_encode( self::NOTICE_ACTION ); ?> );
-                    body.append( 'nonce', notice.getAttribute( 'data-nonce' ) );
-                    fetch( <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>, { method: 'POST', credentials: 'same-origin', body: body } );
-                } );
-            </script>
             <?php
         }
 

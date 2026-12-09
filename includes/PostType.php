@@ -134,7 +134,7 @@ if (!class_exists('BPSVB_Post_Type')) {
                 esc_html__('Copy To Clipboard', 'survey-form-block'),
                 // Without this the field keeps its 20-character default and
                 // cuts the id off halfway.
-                strlen($shortcode) + 1
+                (int) (strlen($shortcode) + 1)
             );
         }
 

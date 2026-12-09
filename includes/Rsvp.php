@@ -118,7 +118,7 @@ if (!class_exists('BPSVB_Rsvp')) {
              * @param int   $ceiling
              * @param array $question Schema entry.
              */
-            return max(0, (int) apply_filters('svb_rsvp_max_guests', $ceiling, $question));
+            return max(0, (int) apply_filters('bpsvb_rsvp_max_guests', $ceiling, $question));
         }
 
         /**
@@ -140,7 +140,7 @@ if (!class_exists('BPSVB_Rsvp')) {
              * @param int   $capacity Seats, or PHP_INT_MAX for no limit.
              * @param array $question Schema entry.
              */
-            return (int) apply_filters('svb_rsvp_capacity', PHP_INT_MAX, $question);
+            return (int) apply_filters('bpsvb_rsvp_capacity', PHP_INT_MAX, $question);
         }
 
         /**

@@ -1,6 +1,8 @@
 <?php
     if ( ! defined( 'ABSPATH' ) ) exit;
 
+    // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WordPress includes this template inside WP_Block::render(), so these are local variables, and $attributes is WordPress's own.
+
     /**
      * Title, description and field labels are authored with RichText, so they
      * legitimately carry inline formatting, and view.js prints them with
@@ -35,8 +37,6 @@
             }
         }
     }
-
-    extract($attributes);
 
     $id = wp_unique_id( 'svbMainArea-' );
 ?>

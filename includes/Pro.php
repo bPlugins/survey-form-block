@@ -65,7 +65,7 @@ if ( ! class_exists( 'BPSVB_Pro' ) ) {
 				$url = admin_url( 'admin.php?page=' . BPSVB_DASHBOARD_SLUG . '#/pricing' );
 			}
 
-			return (string) apply_filters( 'svb_pricing_url', $url );
+			return (string) apply_filters( 'bpsvb_pricing_url', $url );
 		}
 
 		/**

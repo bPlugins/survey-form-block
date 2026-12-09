@@ -26,7 +26,7 @@ const RenderForm = ({ attributes }) => {
 };
 
 /**
- * Sends one response to the public `svb_data_add` endpoint.
+ * Sends one response to the public `bpsvb_data_add` endpoint.
  *
  * @param {string} url  admin-ajax.php URL.
  * @param {Object} data Answers keyed by field id, plus id / creator_id / title.
@@ -34,7 +34,7 @@ const RenderForm = ({ attributes }) => {
  */
 export async function postData(url = '', data = {}) {
 	const formData = new FormData();
-	formData.append('action', 'svb_data_add');
+	formData.append('action', 'bpsvb_data_add');
 	formData.append('nonce', window.svbData?.nonce);
 	formData.append('data', JSON.stringify(data));
 	formData.append('form_id', data.id);

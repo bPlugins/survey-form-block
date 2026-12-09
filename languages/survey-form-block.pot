@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T11:02:58+00:00\n"
+"POT-Creation-Date: 2026-12-09T03:30:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: survey-form-block\n"
@@ -39,45 +39,45 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
-#: includes/AdminMenu.php:118
 #: includes/AdminMenu.php:119
+#: includes/AdminMenu.php:120
 msgid "Survey List"
 msgstr ""
 
-#: includes/AdminMenu.php:127
+#: includes/AdminMenu.php:128
 msgid "Demo and Help"
 msgstr ""
 
-#: includes/AdminMenu.php:128
+#: includes/AdminMenu.php:129
 msgid "Demo & Help"
 msgstr ""
 
-#: includes/AdminMenu.php:157
+#: includes/AdminMenu.php:158
 msgid "New"
 msgstr ""
 
-#: includes/AdminMenu.php:219
+#: includes/AdminMenu.php:232
 #: build/admin-script.js:1
 msgid "Responses"
 msgstr ""
 
-#: includes/AdminMenu.php:220
+#: includes/AdminMenu.php:233
 msgid "Survey Responses"
 msgstr ""
 
-#: includes/AdminMenu.php:221
+#: includes/AdminMenu.php:234
 msgid "Everything submitted through your survey blocks, newest first."
 msgstr ""
 
-#: includes/AdminMenu.php:280
+#: includes/AdminMenu.php:293
 msgid "Six ready-made survey demos are live: see each one in action before you build your own."
 msgstr ""
 
-#: includes/AdminMenu.php:283
+#: includes/AdminMenu.php:296
 msgid "View Live Demos"
 msgstr ""
 
-#: includes/AdminMenu.php:284
+#: includes/AdminMenu.php:297
 msgid "View Stored Responses"
 msgstr ""
 
@@ -168,32 +168,32 @@ msgstr ""
 msgid "Too many test messages. Wait a few minutes and try again."
 msgstr ""
 
-#: includes/NotifyAjax.php:138
+#: includes/NotifyAjax.php:140
 #: includes/NotifyDestinations.php:158
 msgid "That destination no longer exists."
 msgstr ""
 
-#: includes/NotifyAjax.php:160
+#: includes/NotifyAjax.php:162
 msgid "Save the destination first, then send a test."
 msgstr ""
 
-#: includes/NotifyAjax.php:169
+#: includes/NotifyAjax.php:171
 msgid "The service refused the message."
 msgstr ""
 
-#: includes/NotifyAjax.php:174
+#: includes/NotifyAjax.php:176
 msgid "Test message sent. Check the channel."
 msgstr ""
 
-#: includes/NotifyAjax.php:207
+#: includes/NotifyAjax.php:209
 msgid "Paste the bot token from BotFather first."
 msgstr ""
 
-#: includes/NotifyAjax.php:229
+#: includes/NotifyAjax.php:231
 msgid "Telegram did not accept that token."
 msgstr ""
 
-#: includes/NotifyAjax.php:260
+#: includes/NotifyAjax.php:262
 msgid "No chats found yet. Add the bot to your group, send it a message, then try again."
 msgstr ""
 
@@ -443,7 +443,7 @@ msgid_plural "Survey Form Block has collected %s responses on this site. If it h
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/ReviewAsk.php:94
+#: includes/ReviewAsk.php:95
 msgid "Write a review"
 msgstr ""
 
@@ -465,45 +465,45 @@ msgstr ""
 msgid "Maybe"
 msgstr ""
 
-#: includes/SVBAjax.php:70
+#: includes/SVBAjax.php:75
 msgid "Your session has expired. Please reload the page."
 msgstr ""
 
-#: includes/SVBAjax.php:74
+#: includes/SVBAjax.php:79
 msgid "You do not have permission to manage responses."
 msgstr ""
 
-#: includes/SVBAjax.php:94
+#: includes/SVBAjax.php:101
 msgid "Nothing was deleted."
 msgstr ""
 
-#: includes/SVBAjax.php:112
+#: includes/SVBAjax.php:119
 msgid "Response not found."
 msgstr ""
 
-#: includes/SVBAjax.php:120
+#: includes/SVBAjax.php:127
 msgid "Nothing to save."
 msgstr ""
 
-#: includes/SVBAjax.php:126
+#: includes/SVBAjax.php:133
 #: build/admin-script.js:1
 msgid "The response could not be saved."
 msgstr ""
 
-#: includes/SVBAjax.php:164
+#: includes/SVBAjax.php:173
 msgid "Too many submissions from this address. Please wait a moment and try again."
 msgstr ""
 
-#: includes/SVBAjax.php:173
-#: includes/SVBAjax.php:207
+#: includes/SVBAjax.php:182
+#: includes/SVBAjax.php:216
 msgid "That response is too long to save. Please shorten your longest answers and try again."
 msgstr ""
 
-#: survey-form-block.php:165
+#: survey-form-block.php:159
 msgid "Help & Demos"
 msgstr ""
 
-#: survey-form-block.php:172
+#: survey-form-block.php:166
 msgid "Go Pro"
 msgstr ""
 
@@ -540,14 +540,6 @@ msgstr ""
 #: build/admin-dashboard.js:1
 #, js-format
 msgid "Load from %s"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Live demos"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "The demos are real surveys on a demo site run by bPlugins, shown here in a frame."
 msgstr ""
 
 #: build/admin-dashboard.js:1

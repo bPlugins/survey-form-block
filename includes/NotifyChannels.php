@@ -7,7 +7,7 @@
  * Deciding *whether* to send, retrying, and recording the outcome all belong to
  * the dispatcher, so adding a service never touches delivery logic.
  *
- * Register another one with the `svb_notification_channels` filter; the premium
+ * Register another one with the `bpsvb_notification_channels` filter; the premium
  * build uses it to add a generic webhook.
  */
 
@@ -468,7 +468,7 @@ if (!class_exists('BPSVB_Notify_Channels')) {
              *
              * @param BPSVB_Notify_Channel[] $channels Keyed by channel id.
              */
-            $channels = apply_filters('svb_notification_channels', $channels);
+            $channels = apply_filters('bpsvb_notification_channels', $channels);
 
             self::$channels = array_filter($channels, function ($channel) {
                 return $channel instanceof BPSVB_Notify_Channel;

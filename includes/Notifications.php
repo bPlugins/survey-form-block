@@ -2,7 +2,7 @@
 /**
  * Response emails.
  *
- * Listens to `svb_after_submission` and emails the site owner. By default only
+ * Listens to `bpsvb_after_submission` and emails the site owner. By default only
  * a survey's first response triggers an email - the moment a survey starts
  * working - and "every response" is opt-in, capped per hour so a busy survey or
  * a flood cannot fill an inbox. Settings live on the Survey List screen.
@@ -30,7 +30,7 @@ if (!class_exists('BPSVB_Notifications')) {
 
         public function __construct()
         {
-            add_action('svb_after_submission', [$this, 'onSubmission'], 10, 4);
+            add_action('bpsvb_after_submission', [$this, 'onSubmission'], 10, 4);
         }
 
         /**
@@ -57,7 +57,7 @@ if (!class_exists('BPSVB_Notifications')) {
              *
              * @param int $cap
              */
-            $cap = (int) apply_filters('svb_notify_hourly_cap', 30);
+            $cap = (int) apply_filters('bpsvb_notify_hourly_cap', 30);
 
             if (!self::shouldSend($mode, $isFirst, $sentThisHour, $cap)) {
                 return;

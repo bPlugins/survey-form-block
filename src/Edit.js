@@ -111,7 +111,7 @@ const Edit = props => {
 					columns[`${item.id}_g`] = item.guestLabel || __('Extra guests', 'survey-form-block');
 				}
 			});
-			postData(url, { columns: JSON.stringify(columns), form_id: id, action: 'svb_add_update_columns', nonce: window.svbData?.nonce, form_name: title });
+			postData(url, { columns: JSON.stringify(columns), form_id: id, action: 'bpsvb_add_update_columns', nonce: window.svbData?.nonce, form_name: title });
 		}
 	}, [isSavingPost]);
 

@@ -5,11 +5,11 @@
  * The first three keep their names and response shapes because the bundled
  * scripts on already-published pages call them:
  *
- *   svb_data_add            public   stores one survey submission
- *   svb_get_all_data        admin    reads submissions for the list screen
- *   svb_add_update_columns  editor   records the field-id -> label map for a form
- *   svb_delete_responses    admin    removes stored responses
- *   svb_update_response     admin    rewrites the answers of one response
+ *   bpsvb_data_add            public   stores one survey submission
+ *   bpsvb_get_all_data        admin    reads submissions for the list screen
+ *   bpsvb_add_update_columns  editor   records the field-id -> label map for a form
+ *   bpsvb_delete_responses    admin    removes stored responses
+ *   bpsvb_update_response     admin    rewrites the answers of one response
  */
 
 if (!defined('ABSPATH')) {exit;}
@@ -23,7 +23,7 @@ if(!class_exists('BPSVB_Ajax')) {
         /**
          * Capability required to write a form's column map.
          *
-         * `svb_add_update_columns` is fired from the block editor while saving a
+         * `bpsvb_add_update_columns` is fired from the block editor while saving a
          * post, so it lines up with the capability that lets someone edit posts
          * in the first place.
          */
@@ -43,15 +43,20 @@ if(!class_exists('BPSVB_Ajax')) {
 
         public function __construct()
         {
-            add_action('wp_ajax_svb_data_add', [$this, 'svb_data_add']);
-            add_action('wp_ajax_nopriv_svb_data_add', [$this, 'svb_data_add']);
+            add_action('wp_ajax_bpsvb_data_add', [$this, 'bpsvb_data_add']);
+            add_action('wp_ajax_nopriv_bpsvb_data_add', [$this, 'bpsvb_data_add']);
 
-            add_action('wp_ajax_svb_get_all_data', [$this, 'get_all_data']);
+            // The endpoint's name before 1.4.1. A page cached with the older
+            // script still posts to it, and its visitors' answers must not be lost.
+            add_action('wp_ajax_svb_data_add', [$this, 'bpsvb_data_add']);
+            add_action('wp_ajax_nopriv_svb_data_add', [$this, 'bpsvb_data_add']);
 
-            add_action('wp_ajax_svb_add_update_columns', [$this, 'svb_add_update_columns']);
+            add_action('wp_ajax_bpsvb_get_all_data', [$this, 'get_all_data']);
 
-            add_action('wp_ajax_svb_delete_responses', [$this, 'svb_delete_responses']);
-            add_action('wp_ajax_svb_update_response', [$this, 'svb_update_response']);
+            add_action('wp_ajax_bpsvb_add_update_columns', [$this, 'bpsvb_add_update_columns']);
+
+            add_action('wp_ajax_bpsvb_delete_responses', [$this, 'bpsvb_delete_responses']);
+            add_action('wp_ajax_bpsvb_update_response', [$this, 'bpsvb_update_response']);
         }
 
         /**
@@ -75,12 +80,14 @@ if(!class_exists('BPSVB_Ajax')) {
             }
         }
 
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- both handlers below call requireManager() first, which verifies the nonce and a manage_options check.
+
         /**
          * Permanently deletes one or more responses.
          *
          * @return void
          */
-        public function svb_delete_responses()
+        public function bpsvb_delete_responses()
         {
             self::requireManager();
 
@@ -102,7 +109,7 @@ if(!class_exists('BPSVB_Ajax')) {
          *
          * @return void
          */
-        public function svb_update_response()
+        public function bpsvb_update_response()
         {
             self::requireManager();
 
@@ -129,12 +136,14 @@ if(!class_exists('BPSVB_Ajax')) {
             wp_send_json_success(['id' => $id, 'answers' => $model->getById($id)['data']]);
         }
 
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+
         /**
          * Stores one submission. Public by design - this is the form endpoint.
          *
          * @return void
          */
-        public function svb_data_add()
+        public function bpsvb_data_add()
         {
             // Deliberately not gated on the nonce.
             //
@@ -191,7 +200,7 @@ if(!class_exists('BPSVB_Ajax')) {
              * @param array  $answers Sanitised answers keyed by field id.
              * @param string $form_id Survey id.
              */
-            $filtered = apply_filters('svb_pre_submission', $answers, $form_id);
+            $filtered = apply_filters('bpsvb_pre_submission', $answers, $form_id);
 
             if (is_wp_error($filtered)) {
                 wp_send_json_error($filtered->get_error_message(), 409);
@@ -237,7 +246,10 @@ if(!class_exists('BPSVB_Ajax')) {
              * @param array  $answers   Sanitised answers keyed by field id.
              * @param string $form_name Survey title.
              */
-            do_action('svb_after_submission', $insert_id, $form_id, is_array($answers) ? $answers : [], $data['form_name']);
+            do_action('bpsvb_after_submission', $insert_id, $form_id, is_array($answers) ? $answers : [], $data['form_name']);
+
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the name announced in 1.3.0, kept (deprecated) so code written for it keeps working.
+            do_action_deprecated('svb_after_submission', [$insert_id, $form_id, is_array($answers) ? $answers : [], $data['form_name']], '1.4.1', 'bpsvb_after_submission');
 
             /**
              * Replaces the survey's own thank-you wording for this response.
@@ -251,7 +263,7 @@ if(!class_exists('BPSVB_Ajax')) {
              * @param array  $answers Answers as stored.
              * @param string $form_id Survey id.
              */
-            $notice = (string) apply_filters('svb_submission_notice', '', is_array($answers) ? $answers : [], $form_id);
+            $notice = (string) apply_filters('bpsvb_submission_notice', '', is_array($answers) ? $answers : [], $form_id);
 
             wp_send_json_success(['id' => $insert_id, 'notice' => $notice]);
         }
@@ -293,7 +305,7 @@ if(!class_exists('BPSVB_Ajax')) {
          *
          * @return void
          */
-        public function svb_add_update_columns()
+        public function bpsvb_add_update_columns()
         {
             $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
 
@@ -382,14 +394,18 @@ if(!class_exists('BPSVB_Ajax')) {
              * @param int  $max
              * @param bool $isFresh
              */
-            $max = (int) apply_filters('svb_submission_rate_limit', $isFresh ? 20 : 10, $isFresh);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the name announced in 1.3.0, kept (deprecated) so code written for it keeps working.
+            $max = apply_filters_deprecated('svb_submission_rate_limit', [$isFresh ? 20 : 10, $isFresh], '1.4.1', 'bpsvb_submission_rate_limit');
+            $max = (int) apply_filters('bpsvb_submission_rate_limit', $max, $isFresh);
 
             /**
              * Length of the throttling window in seconds.
              *
              * @param int $window
              */
-            $window = (int) apply_filters('svb_submission_rate_window', MINUTE_IN_SECONDS);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the name announced in 1.3.0, kept (deprecated) so code written for it keeps working.
+            $window = apply_filters_deprecated('svb_submission_rate_window', [MINUTE_IN_SECONDS], '1.4.1', 'bpsvb_submission_rate_window');
+            $window = (int) apply_filters('bpsvb_submission_rate_window', $window);
 
             if ($max <= 0 || $window <= 0) {
                 return true;
@@ -420,7 +436,7 @@ if(!class_exists('BPSVB_Ajax')) {
          * Forwarded headers are ignored on purpose - they are trivially spoofed,
          * which would let a single client sidestep the rate limit by varying one
          * header. Sites behind a reverse proxy can supply the real address via
-         * the `svb_client_ip` filter, where they know which header to trust.
+         * the `bpsvb_client_ip` filter, where they know which header to trust.
          *
          * @return string Validated IP, or an empty string.
          */
@@ -433,7 +449,9 @@ if(!class_exists('BPSVB_Ajax')) {
              *
              * @param string $ip
              */
-            $ip = (string) apply_filters('svb_client_ip', $ip);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the name announced in 1.3.0, kept (deprecated) so code written for it keeps working.
+            $ip = apply_filters_deprecated('svb_client_ip', [$ip], '1.4.1', 'bpsvb_client_ip');
+            $ip = (string) apply_filters('bpsvb_client_ip', $ip);
 
             return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
         }

@@ -42,7 +42,7 @@ svb_assert_same('file name from the survey name', BPSVB_Export::filename('Custom
 svb_assert_same('file name for a nameless survey', BPSVB_Export::filename('', '2026-10-28'), 'survey-responses-2026-10-28.csv');
 
 // The handler is wired to admin-post.php.
-svb_assert_same('download is hooked to admin_post', isset($GLOBALS['svb_test_hooks']['admin_post_svb_export_csv']), true);
+svb_assert_same('download is hooked to admin_post', isset($GLOBALS['svb_test_hooks']['admin_post_bpsvb_export_csv']), true);
 
 // An RSVP question writes two flat keys, so the CSV gets two ordinary columns
 // that a spreadsheet can sort and total. Had the two travelled as one object,

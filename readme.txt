@@ -210,7 +210,7 @@ Choose whether to hear about a survey's first response or every one, and whether
 
 = How do you stop spam? =
 
-Submissions are limited per IP address: by default 20 a minute from a freshly loaded page and 10 a minute from a cached one. Developers can change this with the `svb_submission_rate_limit` and `svb_submission_rate_window` filters. There is no CAPTCHA built in.
+Submissions are limited per IP address: by default 20 a minute from a freshly loaded page and 10 a minute from a cached one. Developers can change this with the `bpsvb_submission_rate_limit` and `bpsvb_submission_rate_window` filters (the older `svb_` names still work for now). There is no CAPTCHA built in.
 
 = Will my existing surveys change after updating? =
 
@@ -261,15 +261,18 @@ Slack: [privacy policy](https://slack.com/trust/privacy/privacy-policy), [terms]
 
 = bPlugins and Freemius: opt-in usage data (free version) =
 
-After activation the plugin asks whether you want to share some information with bPlugins. Nothing is sent unless you choose **Allow & Continue**. If you do, your name and email address, the site's name and URLs, and the WordPress, PHP and plugin versions are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), and afterwards the plugin reports when it is activated, deactivated or uninstalled.
+After activation the plugin asks whether you want to share some information with bPlugins. Nothing is sent unless you choose **Allow & Continue**. If you do, your name and email address, the site's name and URLs, and the WordPress, PHP and plugin versions are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), and afterwards the plugin reports when it is activated or deactivated.
 
 bPlugins: [privacy policy](https://bplugins.com/privacy-policy/), [terms of service](https://bplugins.com/terms-of-service/). Freemius: [privacy policy](https://freemius.com/privacy/), [terms](https://freemius.com/terms/).
 
 = Demo & Help screen (administrators only, only when you ask) =
 
-Opening this screen contacts no other site: its images ship with the plugin. Four of its tabs show content from elsewhere, and each one stays empty, with a button, until you choose to load it:
+Opening this screen contacts no other site: its images ship with the plugin.
 
-- **Demos** shows live example surveys from bblockswp.com (run by bPlugins) in a frame.
+- **Demos** lists example surveys. Each one opens on bblockswp.com (run by bPlugins) in a new browser tab when you click it; the screen itself loads nothing from there.
+
+Three of its tabs show content from elsewhere, and each one stays empty, with a button, until you choose to load it:
+
 - **Pricing** and **Feature Comparison** fetch the current Pro plans and prices from bPlugins (api.bplugins.com). Choosing to buy opens Freemius Checkout (checkout.freemius.com).
 - **Our Plugins** fetches the list of bPlugins plugins from the WordPress.org plugin directory (api.wordpress.org).
 
@@ -326,7 +329,10 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Changed: Chat notifications have no limit on destinations. Every destination you switch on is sent to;
 * Changed: The block settings show no locked controls. Where Survey Form Block Pro adds something to a panel - progress colours and thickness, button transition speed, animation timing, dashed and dotted dividers, question icons and the rest - the panel says so in one line;
 * Changed: Nothing in this plugin checks for a licence. Pro features ship only in Survey Form Block Pro, a separate download;
-* Changed: The Demo & Help screen loads nothing from another site until you ask. Its images now ship with the plugin, and the Demos, Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them;
+* Changed: The Demo & Help screen loads nothing from another site until you ask. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them;
+* Changed: Messages about the Pro version describe what it adds, instead of talking about "unlocking" features;
+* Changed: Developer hooks and AJAX actions now start with bpsvb_. The svb_after_submission, svb_submission_rate_limit, svb_submission_rate_window and svb_client_ip names still work but are deprecated;
+* Changed: The opt-in screen's code never switches off another plugin and loads its scripts only on the two screens that use them. The admin menu badge and the notices use WordPress's script and style loader instead of printing their own;
 * Changed: The source code of the compiled scripts is public at github.com/bPlugins/survey-form-block, with build instructions under Source code;
 * Removed: The Black Friday banner and the plugin-row link that came with it;
 * Fixed: Deleting the plugin with "Delete data on uninstall" switched on now removes everything it stored. Previously the cleanup did not run at all, and a later reinstall could believe its database tables still existed. Missing tables are now created again even when the stored schema version says they are current;
@@ -464,7 +470,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 == Upgrade Notice ==
 
 = 1.4.1 =
-* Unlimited chat destinations, more free design controls, and the Demo & Help screen no longer loads anything from other sites until you ask. Fixes data removal on uninstall;
+* Unlimited chat destinations, and the Demo & Help screen no longer loads anything from other sites until you ask. Developer hooks are renamed to bpsvb_ (the old names still work). Fixes data removal on uninstall;
 
 = 1.4.0 =
 * Adds an RSVP question. Visitors answer Going, Not going or Maybe with an optional guest count, and the Summary counts it once per person rather than once per reply. Pro adds seat limits with a waiting list and an attendee list. Existing surveys are unaffected;
