@@ -1,6 +1,7 @@
 
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const BundleSourcesPlugin = require('./scripts/webpack/bundle-sources.cjs');
 
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
@@ -55,6 +56,15 @@ module.exports = {
 	module: { ...defaultConfig.module, rules },
 	plugins: [
 		...plugins,
+		// Translations: babel.config.js gives bpl-tools' strings this plugin's
+		// text domain and extracts every string into
+		// languages/survey-form-block-js.pot; this records which source files each
+		// built script holds, so scripts/i18n.mjs can file those strings under the
+		// right scripts.
+		new BundleSourcesPlugin({
+			root: __dirname,
+			file: require('path').resolve(__dirname, 'languages/survey-form-block-js-bundles.json')
+		}),
 		new ESLintPlugin()
 	],
 	optimization: {}

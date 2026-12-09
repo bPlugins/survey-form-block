@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, asaduzzamansuzan
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: survey, nps, feedback, rsvp, event registration
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -247,65 +247,69 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == External services ==
 
-The plugin sends your visitors' answers to an outside service only if you set up a chat notification and switch on "Include the answers in the message" yourself; see "Chat notifications" below. Nothing is sent to a chat service until you add one. Response emails go out through your site's own email setup. The plugin also connects to the services below. Your visitors' browsers contact none of them unless you choose a Google font for a survey.
+Surveys, responses and settings stay on your own server, and response emails go out through your site's own email setup. The plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
-= Chat notifications (only if you set one up) =
+= Chat notifications: Slack (hooks.slack.com), Discord (discord.com) and Telegram (api.telegram.org) =
+Posts a message to Slack, Discord or Telegram when a survey receives a response. No destination exists until you create one under **Survey Forms → Survey List → Notifications** and give the plugin a webhook URL or bot token yourself, and you can remove it at any time. The plugin sends to no other address.
 
-You can have the plugin post a message to Slack, Discord or Telegram when a survey receives a response. Nothing is sent to any of them unless you add a destination and give the plugin a webhook URL or bot token yourself; no destination exists until you create one, and you can remove it at any time.
+* **When:** Only while a destination you set up is switched on, each time a survey receives a response. Your server sends the message; your visitors' browsers never contact these services.
+* **Data sent:** Your site's name, the survey's name, the date and time, and a link to your admin responses screen. The visitor's answers are included only if you switch on "Include the answers in the message" for that destination; it is off by default.
+* **Terms of service:** Slack https://slack.com/terms-of-service, Discord https://discord.com/terms, Telegram https://telegram.org/tos
+* **Privacy policy:** Slack https://slack.com/trust/privacy/privacy-policy, Discord https://discord.com/privacy, Telegram https://telegram.org/privacy
 
-When a destination is set up, the plugin sends your site's name, the survey's name, the date and time, and a link to your admin responses screen to that service, from your server. The visitor's answers are **not** included unless you switch on "Include the answers in the message" for that destination; it is off by default. Your visitors' browsers never contact these services.
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Survey Forms → Demo & Help → Settings**, and only for a survey that has a font chosen in its Typography settings. While it is off, nothing is requested from Google, and a chosen font shows only if the theme or the visitor's device has it. Survey Form Block Pro, a separate download, loads chosen fonts without this setting.
 
-The endpoints used are hooks.slack.com (Slack), discord.com (Discord) and api.telegram.org (Telegram). The plugin will not send to any other address.
+* **When:** Only while Load Google Fonts is on, when a page that shows such a survey is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
 
-Slack: [privacy policy](https://slack.com/trust/privacy/privacy-policy), [terms](https://slack.com/terms-of-service). Discord: [privacy policy](https://discord.com/privacy), [terms](https://discord.com/terms). Telegram: [privacy policy](https://telegram.org/privacy), [terms](https://telegram.org/tos).
+= Demo site (bblockswp.com) =
+Shows example surveys. **Survey Forms → Demo & Help → Demos** lists them, and each one opens on bblockswp.com, run by bPlugins, in a new browser tab. The screen itself loads nothing from there.
 
-= bPlugins and Freemius: opt-in usage data (free version) =
+* **When:** Only when you click a demo.
+* **Data sent:** Your browser opens the page, so the site receives your IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
-After activation the plugin asks whether you want to share some information with bPlugins. Nothing is sent unless you choose **Allow & Continue**. If you do, your name and email address, the site's name and URLs, and the WordPress, PHP and plugin versions are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), and afterwards the plugin reports when it is activated or deactivated.
+= bPlugins product API (api.bplugins.com) =
+Loads the current plans and prices of Survey Form Block Pro for the **Pricing** and **Feature Comparison** tabs of **Survey Forms → Demo & Help**.
 
-bPlugins: [privacy policy](https://bplugins.com/privacy-policy/), [terms of service](https://bplugins.com/terms-of-service/). Freemius: [privacy policy](https://freemius.com/privacy/), [terms](https://freemius.com/terms/).
+* **When:** Only when an administrator opens one of those tabs and chooses to load it. Each tab stays empty, with a button, until then. The choice is remembered in that browser only, and each tab has a link to stop loading it again.
+* **Data sent:** The product ID. Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
-= Demo & Help screen (administrators only, only when you ask) =
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy Survey Form Block Pro. The buy buttons on the **Pricing** and **Feature Comparison** tabs open the checkout in a new browser tab. The plugin loads no Freemius script for this.
 
-Opening this screen contacts no other site: its images ship with the plugin.
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
-- **Demos** lists example surveys. Each one opens on bblockswp.com (run by bPlugins) in a new browser tab when you click it; the screen itself loads nothing from there.
+= WordPress.org plugin directory (api.wordpress.org) =
+Lists other bPlugins plugins on the **Our Plugins** tab of **Survey Forms → Demo & Help**.
 
-Three of its tabs show content from elsewhere, and each one stays empty, with a button, until you choose to load it:
-
-- **Pricing** and **Feature Comparison** fetch the current Pro plans and prices from bPlugins (api.bplugins.com). Choosing to buy opens Freemius Checkout (checkout.freemius.com).
-- **Our Plugins** fetches the list of bPlugins plugins from the WordPress.org plugin directory (api.wordpress.org).
-
-Your choice is remembered in your own browser only, and each tab has a link to stop loading it again. These requests come from your browser and carry its IP address and details, like any web request; no data from your site is sent.
-
-WordPress.org: [privacy policy](https://wordpress.org/about/privacy/). bPlugins: [privacy policy](https://bplugins.com/privacy-policy/), [terms of service](https://bplugins.com/terms-of-service/). Freemius: [privacy policy](https://freemius.com/privacy/), [terms](https://freemius.com/terms/).
-
-= Google Fonts =
-
-The plugin's own admin screens no longer load anything from Google Fonts; as of 1.3.0 they use the typefaces already on your computer. On your site's pages, a survey loads a font from Google Fonts (fonts.googleapis.com) only if you pick one in its Typography settings; that request is made by your visitors' browsers, and choosing no font means no request.
-
-Google Fonts: [privacy FAQ](https://developers.google.com/fonts/faq/privacy), [Google privacy policy](https://policies.google.com/privacy).
-
-
-
-
+* **When:** Only when an administrator opens that tab and chooses to load it, as above.
+* **Data sent:** A search for plugins by the author bplugins. Your browser makes the request, so WordPress.org also receives your IP address and browser details.
+* **Terms of service:** https://wordpress.org/about/domains/
+* **Privacy policy:** https://wordpress.org/about/privacy/
 
 == Source code ==
 
 The JavaScript and CSS in `build/` are compiled. Their human-readable source is public, along with everything needed to build it:
 
-- **This plugin:** [github.com/bPlugins/survey-form-block](https://github.com/bPlugins/survey-form-block) - `src/` holds the source of the block (`src/index.js`, `src/view.js`), the responses screen (`src/admin/`) and the Demo & Help screen (`src/bplugins-admin/`).
-- **Shared bPlugins components** compiled into those files: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools).
-- **The opt-in screen** in `vendor/freemius-lite/build/`: [github.com/bPlugins/freemius-lite](https://github.com/bPlugins/freemius-lite).
+* **This plugin, this version:** [github.com/bPlugins/survey-form-block, tag 1.4.1](https://github.com/bPlugins/survey-form-block/tree/1.4.1) - `src/` holds the source of the block (`src/index.js`, `src/view.js`), the responses screen (`src/admin/`) and the Demo & Help screen (`src/bplugins-admin/`).
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.1.0](https://github.com/bPlugins/bpl-tools/tree/v2.1.0)
 
 To build it yourself, with Node.js 18 or later:
 
-1. Clone [survey-form-block](https://github.com/bPlugins/survey-form-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`).
+1. Clone [survey-form-block](https://github.com/bPlugins/survey-form-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C survey-form-block checkout 1.4.1` and `git -C bpl-tools checkout v<version>`.
 2. In the `survey-form-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
 
 The compiled files land in `build/`, the same files this plugin ships.
-
-
 
 == Screenshots ==
 
@@ -332,7 +336,10 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Changed: The Demo & Help screen loads nothing from another site until you ask. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them;
 * Changed: Messages about the Pro version now describe what it adds;
 * Changed: Developer hooks and AJAX actions now start with bpsvb_. The svb_after_submission, svb_submission_rate_limit, svb_submission_rate_window and svb_client_ip names still work but are deprecated;
-* Changed: The opt-in screen's code never switches off another plugin and loads its scripts only on the two screens that use them. The admin menu badge and the notices use WordPress's script and style loader instead of printing their own;
+* Removed: The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none. Deleting the plugin removes what earlier versions stored for it;
+* Changed: A font chosen in a survey's Typography settings loads from Google Fonts only after an administrator turns on the new **Load Google Fonts** switch under Survey Forms → Demo & Help → Settings. It is off by default, and while it is off nothing is requested from Google;
+* Fixed: The survey block's editor and front-end scripts now load their translations, and the text of the shared bPlugins components on the block and the Demo & Help screen can be translated too;
+* Changed: The admin menu badge and the notices use WordPress's script and style loader instead of printing their own;
 * Changed: The source code of the compiled scripts is public at github.com/bPlugins/survey-form-block, with build instructions under Source code;
 * Removed: The Black Friday banner and the plugin-row link that came with it;
 * Fixed: Deleting the plugin with "Delete data on uninstall" switched on now removes everything it stored. Previously the cleanup did not run at all, and a later reinstall could believe its database tables still existed. Missing tables are now created again even when the stored schema version says they are current;

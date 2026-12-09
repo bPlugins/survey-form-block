@@ -17,13 +17,9 @@
 // ABS PATH
 if (!defined('ABSPATH')) {exit;}
 
-if ( function_exists( 'bpsvb_fs' ) ) {
-    // A second copy of the plugin (free + premium) is present; hand this file to
-    // the already-booted SDK instead of initialising twice.
-    if ( bpsvb_fs() ) {
-        bpsvb_fs()->set_basename( true, __FILE__ );
-    }
-} else {
+// Survey Form Block Pro includes everything this plugin does. When both are
+// active, whichever one WordPress loads second leaves the work to the first.
+if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
     // Constant
     define( 'BPSVB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.4.1' );
     define( 'BPSVB_PLUGIN_FILE', __FILE__ );
@@ -39,80 +35,13 @@ if ( function_exists( 'bpsvb_fs' ) ) {
      * and may be referenced by site-level code.
      */
     define( 'BPSVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
-
-    // Admin menu slugs, shared with the Freemius menu configuration.
-    //
-    // The Surveys post type is the plugin's top-level menu, and everything else
-    // hangs off it. Freemius is told the same, so its opt-in screen and its
-    // Account page land in the same place - see the Freemius config below.
+    // Admin menu slugs. The Surveys post type is the plugin's top-level menu,
+    // and everything else hangs off it.
     define( 'BPSVB_CPT_SLUG', 'survey-form-block' );
     define( 'BPSVB_MENU_SLUG', 'survey-form-block' );
     define( 'BPSVB_DASHBOARD_SLUG', 'survey-form-block-dashboard' );
     define( 'BPSVB_MENU_PARENT', 'edit.php?post_type=' . BPSVB_CPT_SLUG );
 
-    if ( ! function_exists( 'bpsvb_fs' ) ) {
-        /**
-         * Freemius SDK accessor.
-         *
-         * Defined here rather than in an included file on purpose: the SDK
-         * identifies its plugin from the backtrace of the fs_dynamic_init()
-         * call, so calling it from includes/ makes it believe the plugin lives
-         * in that subdirectory, and every admin URL it builds afterwards is
-         * wrong. Keep this in the main plugin file.
-         *
-         * @return Freemius|null Null when neither SDK is present (e.g. a source
-         *                       checkout without vendor/), so the plugin still boots.
-         */
-        function bpsvb_fs() {
-            global $bpsvb_fs;
-
-            if ( ! isset( $bpsvb_fs ) ) {
-                $config = [
-                    'id'                  => '35195',
-                    'slug'                => 'survey-form-block',
-                    'premium_slug'        => 'survey-form-block-pro',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_660660b3d70119a9c86194b0854c1',
-                    'premium_suffix'      => 'Pro',
-                    // If your plugin is a serviceware, set this option to false.
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'is_org_compliant'    => true,
-                    // A CPT menu, because that is what the plugin registers. Given
-                    // a plain page slug the SDK builds its post-opt-in URLs against
-                    // a top-level page that does not exist.
-                    //
-                    // first-path is where Allow & Continue and Skip both end up, on
-                    // the free plan and the paid one alike: the Demo & Help screen.
-                    'menu'                => [
-                        'slug'       => BPSVB_MENU_PARENT,
-                        'first-path' => BPSVB_MENU_PARENT . '&page=' . BPSVB_DASHBOARD_SLUG . '#/welcome',
-                        'contact'    => false,
-                        'support'    => false,
-                    ],
-                ];
-
-
-                // The opt-in screen only: Freemius Lite checks no licence.
-                $fsLitePath = BPSVB_PATH . 'vendor/freemius-lite/start.php';
-
-                if ( ! file_exists( $fsLitePath ) ) {
-                    return null;
-                }
-
-                require_once $fsLitePath;
-                $bpsvb_fs = fs_lite_dynamic_init( $config );
-            }
-
-            return $bpsvb_fs;
-        }
-
-        // Init Freemius.
-        bpsvb_fs();
-        // Signal that SDK was initiated.
-        do_action( 'bpsvb_fs_loaded' );
-    }
 
     require_once BPSVB_PATH . 'includes/PostType.php';
     require_once BPSVB_PATH . 'includes/Pro.php';
@@ -144,6 +73,29 @@ if ( function_exists( 'bpsvb_fs' ) ) {
 
         public function onInit() {
             register_block_type( __DIR__ . '/build' );
+
+            // Core registers the block.json scripts' translations without a
+            // path, which only resolves against WP_LANG_DIR; point them at the
+            // JSON files the plugin ships.
+            wp_set_script_translations( 'svb-survey-block-editor-script', 'survey-form-block', BPSVB_PATH . 'languages' );
+            wp_set_script_translations( 'svb-survey-block-view-script', 'survey-form-block', BPSVB_PATH . 'languages' );
+
+            // A font chosen in a survey's Typography settings loads from Google
+            // Fonts only once an administrator has turned that on (Demo & Help
+            // > Settings). Until then the scripts never add the Google Fonts
+            // link and nothing is requested from Google.
+            if ( BPSVB_Options::googleFonts() ) {
+                wp_add_inline_script( 'svb-survey-block-editor-script', 'window.bpsvbGoogleFonts = true;', 'before' );
+                wp_add_inline_script( 'svb-survey-block-view-script', 'window.bpsvbGoogleFonts = true;', 'before' );
+            } elseif ( current_user_can( 'manage_options' ) ) {
+                // The editor's "Google Fonts are off" note links to the setting,
+                // for the people who can change it.
+                wp_add_inline_script(
+                    'svb-survey-block-editor-script',
+                    sprintf( 'window.bpsvbGoogleFontsUrl = %s;', wp_json_encode( admin_url( 'admin.php?page=' . BPSVB_DASHBOARD_SLUG . '#/settings' ) ) ),
+                    'before'
+                );
+            }
         }
 
         /**
@@ -190,11 +142,14 @@ if ( function_exists( 'bpsvb_fs' ) ) {
     // premium capacity check, so they cannot drift apart.
     require_once BPSVB_PATH . 'includes/Rsvp.php';
 
+    // Every request: the "Load Google Fonts" setting decides, on the front end
+    // too, whether a survey's chosen font may load from Google.
+    require_once BPSVB_PATH . 'includes/Options.php';
+
 
     // Everything below is admin- or AJAX-only. admin-ajax.php sets WP_ADMIN, so
     // is_admin() covers the public form endpoint too.
     if ( is_admin() || wp_doing_ajax() ) {
-        require_once BPSVB_PATH . 'includes/Options.php';
         require_once BPSVB_PATH . 'includes/AdminMenu.php';
         require_once BPSVB_PATH . 'includes/SVBAjax.php';
         require_once BPSVB_PATH . 'includes/Export.php';

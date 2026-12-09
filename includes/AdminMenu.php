@@ -257,6 +257,10 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                 'imagesUrl'             => BPSVB_DIR . 'admin/images/',
                 'deleteDataOnUninstall' => BPSVB_Options::shouldDeleteData(),
                 'uninstallNonce'        => wp_create_nonce( BPSVB_Options::AJAX_ACTION ),
+                // The "Load Google Fonts" card on Settings.
+                'googleFonts'           => BPSVB_Options::googleFonts(),
+                'googleFontsNonce'      => wp_create_nonce( BPSVB_Options::FONTS_ACTION ),
+                'googleFontsAlwaysOn'   => BPSVB_Options::googleFontsAlwaysOn(),
             ] );
             ?>
             <div

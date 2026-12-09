@@ -20,6 +20,8 @@ if (!class_exists('BPSVB_Options')) {
 
         const NOTIFY_ACTION = 'bpsvb_save_notify_settings';
 
+        const FONTS_ACTION = 'bpsvb_save_google_fonts';
+
         /** When to email: a survey's first response, every response, or never. */
         const NOTIFY_MODES = ['first', 'each', 'off'];
 
@@ -27,6 +29,7 @@ if (!class_exists('BPSVB_Options')) {
         {
             add_action('wp_ajax_' . self::AJAX_ACTION, [$this, 'saveUninstallOption']);
             add_action('wp_ajax_' . self::NOTIFY_ACTION, [$this, 'saveNotifySettings']);
+            add_action('wp_ajax_' . self::FONTS_ACTION, [$this, 'saveGoogleFonts']);
         }
 
         /**
@@ -45,6 +48,9 @@ if (!class_exists('BPSVB_Options')) {
                 'notify_mode' => 'first',
                 // Empty means the site's admin email.
                 'notify_email' => '',
+                // Off until an administrator turns it on: a font chosen in a
+                // survey's Typography settings is then loaded from Google.
+                'google_fonts' => false,
             ];
 
             $options = get_option(self::KEY, []);
@@ -67,6 +73,57 @@ if (!class_exists('BPSVB_Options')) {
         public static function shouldDeleteData()
         {
             return (bool) self::getOptions()['delete_data_on_uninstall'];
+        }
+
+        /**
+         * Whether fonts chosen in a survey's Typography settings load from
+         * Google Fonts: the administrator's "Load Google Fonts" setting, which
+         * Survey Form Block Pro turns on outright (the bpsvb_google_fonts filter).
+         *
+         * @return bool
+         */
+        public static function googleFonts()
+        {
+            /**
+             * @param bool $on The "Load Google Fonts" setting.
+             */
+            return (bool) apply_filters('bpsvb_google_fonts', (bool) self::getOptions()['google_fonts']);
+        }
+
+        /**
+         * Whether fonts load whatever the setting says (Survey Form Block Pro),
+         * so the Settings screen does not offer the switch.
+         *
+         * @return bool
+         */
+        public static function googleFontsAlwaysOn()
+        {
+            return (bool) apply_filters('bpsvb_google_fonts', false);
+        }
+
+        /**
+         * Saves the "Load Google Fonts" toggle from the Demo & Help screen.
+         *
+         * @return void
+         */
+        public function saveGoogleFonts()
+        {
+            check_ajax_referer(self::FONTS_ACTION, 'nonce');
+
+            if (!current_user_can('manage_options')) {
+                wp_send_json_error(__('Permission denied.', 'survey-form-block'));
+            }
+
+            $enabled = isset($_POST['enabled']) && 'true' === sanitize_text_field(wp_unslash($_POST['enabled']));
+
+            self::updateOptions(['google_fonts' => $enabled]);
+
+            wp_send_json_success([
+                'enabled' => $enabled,
+                'message' => $enabled
+                    ? __('Google Fonts are on. Fonts chosen in surveys now load from Google.', 'survey-form-block')
+                    : __('Google Fonts are off. Nothing is loaded from Google.', 'survey-form-block'),
+            ]);
         }
 
         /**

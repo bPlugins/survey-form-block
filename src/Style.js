@@ -2,6 +2,10 @@ import { getBoxValue } from '../../bpl-tools/utils/functions';
 import { getBorderCSS, getColorsCSS, getTypoCSS } from '../../bpl-tools/utils/getCSS';
 import { getDesignCSS, TEXT_INPUTS } from './utils/designCSS';
 import { withAttributeDefaults } from './utils/attributes';
+import { applyGoogleFonts } from './utils/googleFonts';
+
+// Before any survey CSS is built, in the editor and on the front end.
+applyGoogleFonts();
 
 const Style = ({ attributes: rawAttributes, id }) => {
 	// A block saved before a style sub-key existed would otherwise hand undefined

@@ -22,17 +22,21 @@
     "test:unit": "wp-scripts test-unit-js",
     "test:php": "php tests/php/run.php",
     "test": "wp-scripts test-unit-js src && php tests/php/run.php",
+    "clean:cache": "rm -rf node_modules/.cache/babel-loader languages/survey-form-block-js.pot languages/survey-form-block-js-bundles.json",
+    "bpl:check": "bash ../bpl-tools/bin/source-ref.sh check",
+    "bpl:stamp": "bash ../bpl-tools/bin/source-ref.sh stamp",
     "i18n": "node scripts/i18n.mjs",
     "zip": "node scripts/bundle.mjs",
-    "bundle": "npm run build && npm run i18n && npm run zip"
+    "bundle": "npm run bpl:check && npm run clean:cache && npm run build && npm run i18n && npm run bpl:stamp && npm run zip"
   },
   "dependencies": {
     "immer": "^9.0.17",
     "install": "^0.13.0",
-    "uuidv4": "^6.2.13",
-    "react-router-dom": "^7.9.3"
+    "react-router-dom": "^7.9.3",
+    "uuidv4": "^6.2.13"
   },
   "devDependencies": {
+    "@wordpress/babel-plugin-makepot": "6.57.0",
     "@wordpress/scripts": "^27.9.0",
     "eslint-webpack-plugin": "^4.2.0"
   }

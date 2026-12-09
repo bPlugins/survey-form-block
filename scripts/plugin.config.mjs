@@ -33,9 +33,6 @@ export default {
       "build/index.js",
       "build/view.js",
       "includes/PostType.php",
-      "vendor/freemius-lite/start.php",
-      // The Lite SDK draws its opt-in screen from this.
-      "vendor/freemius-lite/build/opt-in-form.js",
       // The dashboard's images, shipped so the screen loads nothing remotely.
       "admin/images/icon-128x128.png",
     ],
@@ -45,6 +42,9 @@ export default {
     ],
     // Must never be in the WordPress.org zip.
     forbiddenFree: [
+    ],
+    // Must never be in the text of any file in the WordPress.org zip.
+    forbiddenFreeContent: [
     ],
   },
 };

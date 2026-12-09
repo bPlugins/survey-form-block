@@ -7,6 +7,7 @@ import Pricing from '../../../../bpl-tools/Admin/Pricing';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
+import GoogleFontsSetting from './GoogleFontsSetting';
 
 import Layout from './Layout';
 import RemoteConsent from './RemoteConsent';
@@ -78,7 +79,9 @@ const App = (props) => {
 						</RemoteConsent>
 					} />
 
-					<Route path="settings" element={<Settings {...props} {...settingsInfo} />} />
+					<Route path="settings" element={<Settings {...props} {...settingsInfo}>
+						{!props.googleFontsAlwaysOn && <GoogleFontsSetting {...props} />}
+					</Settings>} />
 
 					<Route path="*" element={<Navigate to="/welcome" replace />} />
 				</Route>

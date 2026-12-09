@@ -15,12 +15,11 @@ const slug = 'survey-form-block';
  */
 const FREEMIUS = {
 	product_id: 35195,
-	plan_id: 57870,
-	public_key: 'pk_660660b3d70119a9c86194b0854c1'
+	plan_id: 57870
 };
 
 export const dashboardInfo = (info) => {
-	const { version, proActive = false, adminUrl, imagesUrl = '', deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+	const { version, proActive = false, adminUrl, imagesUrl = '', deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '', googleFontsAlwaysOn = false } = info;
 
 	// The shared bPlugins components call this isPremium. Here it only means
 	// "Survey Form Block Pro is installed", which hides the upgrade tabs.
@@ -60,6 +59,9 @@ export const dashboardInfo = (info) => {
 		},
 		freemius: FREEMIUS,
 		deleteDataOnUninstall,
+		googleFonts,
+		googleFontsNonce,
+		googleFontsAlwaysOn,
 		uninstallNonce,
 
 		startButton: {
@@ -157,8 +159,7 @@ export const proRoutes = (props) => {
 	return Array.isArray(routes) ? routes.filter(route => route?.path && route?.element) : [];
 };
 
-export const pricingInfo = ({ media } = {}) => ({
-	logo: media?.logo,
+export const pricingInfo = () => ({
 	pluginId: FREEMIUS.product_id,
 	planId: FREEMIUS.plan_id,
 	licenses: [1, 3, null],
