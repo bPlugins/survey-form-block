@@ -62,6 +62,10 @@ const LayoutPanel = ({ design, setDesign, setSection, device, setDevice }) => {
 			<PremiumNote>
 				{__('Floating, Split and Full Width layouts are available in the Premium version.', 'survey-form-block')}
 			</PremiumNote>
+
+			<PremiumNote>
+				{__('A question card design - background or gradient, border, padding, shadow and a hover effect - and a survey backdrop with an overlay and frosted-glass blur are available in the Premium version.', 'survey-form-block')}
+			</PremiumNote>
 		</PanelBody>
 	);
 };

@@ -61,14 +61,14 @@ if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
         public function enqueueBlockAssets()
         {
 
-            wp_localize_script('svb-survey-block-view-script', 'svbData', [
+            wp_localize_script('svb-survey-block-view-script', 'bpsvbData', [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce' => wp_create_nonce('wp_ajax'),
+                'nonce' => wp_create_nonce('bpsvb_ajax'),
             ]);
 
-            wp_localize_script('svb-survey-block-editor-script', 'svbData', [
+            wp_localize_script('svb-survey-block-editor-script', 'bpsvbData', [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce' => wp_create_nonce('wp_ajax'),
+                'nonce' => wp_create_nonce('bpsvb_ajax'),
             ]);
         }
 

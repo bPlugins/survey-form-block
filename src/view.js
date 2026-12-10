@@ -7,6 +7,12 @@ import './style.scss';
 import Style from './Style';
 import Form from './Form';
 
+// A page cached before 1.4.1 still carries the settings under their old name,
+// svbData; its visitors' answers must still go through.
+if (!window.bpsvbData && window.svbData) {
+	window.bpsvbData = window.svbData;
+}
+
 const RenderForm = ({ attributes }) => {
 	const { cId, fields } = attributes;
 	const [formData, setFormData] = useState({});
@@ -35,7 +41,7 @@ const RenderForm = ({ attributes }) => {
 export async function postData(url = '', data = {}) {
 	const formData = new FormData();
 	formData.append('action', 'bpsvb_data_add');
-	formData.append('nonce', window.svbData?.nonce);
+	formData.append('nonce', window.bpsvbData?.nonce);
 	formData.append('data', JSON.stringify(data));
 	formData.append('form_id', data.id);
 	formData.append('form_creator_id', data.creator_id);

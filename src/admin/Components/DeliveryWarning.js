@@ -13,7 +13,7 @@ import { __, sprintf } from '@wordpress/i18n';
  * failed and why, and says what to do about it.
  */
 const DeliveryWarning = () => {
-	const trouble = window.svbData?.channels?.trouble;
+	const trouble = window.bpsvbData?.channels?.trouble;
 
 	if (!trouble) {
 		return null;

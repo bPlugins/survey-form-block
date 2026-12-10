@@ -38,12 +38,12 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
             $assetFile = BPSVB_PATH . 'build/admin-script.asset.php';
             $assets = file_exists($assetFile) ? include $assetFile : ['dependencies' => ['react', 'react-dom', 'wp-i18n'], 'version' => BPSVB_PLUGIN_VERSION];
 
-            wp_register_script('svb-admin-script', BPSVB_DIR . 'build/admin-script.js', $assets['dependencies'], BPSVB_PLUGIN_VERSION, true);
-            wp_register_style('svb-admin-script', BPSVB_DIR . 'build/admin-script.css', [], BPSVB_PLUGIN_VERSION);
+            wp_register_script('bpsvb-admin-script', BPSVB_DIR . 'build/admin-script.js', $assets['dependencies'], BPSVB_PLUGIN_VERSION, true);
+            wp_register_style('bpsvb-admin-script', BPSVB_DIR . 'build/admin-script.css', [], BPSVB_PLUGIN_VERSION);
 
-            wp_localize_script('svb-admin-script', 'svbData', [
+            wp_localize_script('bpsvb-admin-script', 'bpsvbData', [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce' => wp_create_nonce('wp_ajax'),
+                'nonce' => wp_create_nonce('bpsvb_ajax'),
                 // CSV download; see includes/Export.php.
                 'exportUrl' => admin_url('admin-post.php'),
                 'exportNonce' => wp_create_nonce('bpsvb_export_csv'),
@@ -68,15 +68,15 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                     $assets = include $assetFile;
 
                     wp_enqueue_script(
-                        'bpl-admin-dashboard-js',
+                        'bpsvb-admin-dashboard',
                         BPSVB_DIR . 'build/admin-dashboard.js',
                         array_merge($assets['dependencies'], ['wp-util']),
                         BPSVB_PLUGIN_VERSION,
                         true
                     );
-                    wp_set_script_translations('bpl-admin-dashboard-js', 'survey-form-block', BPSVB_PATH . 'languages');
+                    wp_set_script_translations('bpsvb-admin-dashboard', 'survey-form-block', BPSVB_PATH . 'languages');
 
-                    wp_enqueue_style('bpl-admin-dashboard-css', BPSVB_DIR . 'build/admin-dashboard.css', [], BPSVB_PLUGIN_VERSION);
+                    wp_enqueue_style('bpsvb-admin-dashboard', BPSVB_DIR . 'build/admin-dashboard.css', [], BPSVB_PLUGIN_VERSION);
                 }
             }
         }
@@ -222,9 +222,9 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
 
         public function listPage()
         {
-            wp_enqueue_script('svb-admin-script');
-            wp_enqueue_style('svb-admin-script');
-            wp_set_script_translations('svb-admin-script', 'survey-form-block', BPSVB_PATH . 'languages');
+            wp_enqueue_script('bpsvb-admin-script');
+            wp_enqueue_style('bpsvb-admin-script');
+            wp_set_script_translations('bpsvb-admin-script', 'survey-form-block', BPSVB_PATH . 'languages');
 
             ?>
             <div class="wrap svbWrap">

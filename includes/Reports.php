@@ -52,7 +52,7 @@ if (!class_exists('BPSVB_Reports')) {
         {
             $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
 
-            if (!wp_verify_nonce($nonce, 'wp_ajax') || !current_user_can('manage_options')) {
+            if (!wp_verify_nonce($nonce, 'bpsvb_ajax') || !current_user_can('manage_options')) {
                 wp_send_json_error(__('You do not have permission to view results.', 'survey-form-block'), 403);
             }
 

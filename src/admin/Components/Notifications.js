@@ -14,7 +14,7 @@ const MODES = [
 ];
 
 const Notifications = () => {
-	const initial = window.svbData?.notify;
+	const initial = window.bpsvbData?.notify;
 
 	const [saved, setSaved] = useState({ mode: initial?.mode || 'first', email: initial?.email || '' });
 	const [mode, setMode] = useState(saved.mode);
@@ -58,7 +58,7 @@ const Notifications = () => {
 		body.append('mode', mode);
 		body.append('email', email);
 
-		fetch(window.svbData.ajaxUrl, { method: 'POST', credentials: 'same-origin', body })
+		fetch(window.bpsvbData.ajaxUrl, { method: 'POST', credentials: 'same-origin', body })
 			.then(r => r.json())
 			.then(res => {
 				if (!res?.success) {

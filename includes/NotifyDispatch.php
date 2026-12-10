@@ -21,10 +21,13 @@ require_once __DIR__ . '/Export.php';
 if (!class_exists('BPSVB_Notify_Dispatch')) {
     class BPSVB_Notify_Dispatch
     {
-        const CRON_HOOK = 'svb_notify_flush';
+        const CRON_HOOK = 'bpsvb_notify_flush';
+
+        /** The retry sweep's hook before 1.4.1, cleared when the new one is scheduled. */
+        const LEGACY_CRON_HOOK = 'svb_notify_flush';
 
         /** Counts chat notifications sent in the current hour. */
-        const HOUR_KEY = 'svb_notify_chat_hour';
+        const HOUR_KEY = 'bpsvb_notify_chat_hour';
 
         /** Whether this request queued anything worth flushing on shutdown. */
         private static $pending = false;
@@ -44,6 +47,7 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
         public static function schedule()
         {
             if (!wp_next_scheduled(self::CRON_HOOK)) {
+                wp_clear_scheduled_hook(self::LEGACY_CRON_HOOK);
                 wp_schedule_event(time() + 300, 'hourly', self::CRON_HOOK);
             }
         }
@@ -53,6 +57,8 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
          */
         public static function unschedule()
         {
+            wp_clear_scheduled_hook(self::LEGACY_CRON_HOOK);
+
             $timestamp = wp_next_scheduled(self::CRON_HOOK);
 
             if ($timestamp) {

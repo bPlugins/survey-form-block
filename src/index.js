@@ -54,4 +54,4 @@ const withShortcodeClip = createHigherOrderComponent((BlockEdit) => (props) => {
 	</>;
 }, 'withSvbShortcodeClip');
 
-addFilter('editor.BlockEdit', 'svb/shortcode-clip', withShortcodeClip);
+addFilter('editor.BlockEdit', 'bpsvb/shortcode-clip', withShortcodeClip);

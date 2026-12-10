@@ -221,11 +221,11 @@ export const THEMES = [
 
 /**
  * Every theme this install can draw: the four above, plus any that Survey Form
- * Block Pro (a separate download) adds through the `svb.design.themes` filter.
+ * Block Pro (a separate download) adds through the `bpsvb.design.themes` filter.
  *
  * @return {Array} Theme definitions.
  */
-export const getThemes = () => applyFilters('svb.design.themes', THEMES);
+export const getThemes = () => applyFilters('bpsvb.design.themes', THEMES);
 
 /* -------------------------------------------------------------------------- */
 /* Option lists                                                                */
@@ -236,7 +236,7 @@ export const getThemes = () => applyFilters('svb.design.themes', THEMES);
  *
  * Read them through getOptions(): Survey Form Block Pro, a separate download,
  * adds its own choices - and the CSS that draws them - through the
- * `svb.design.options` filter.
+ * `bpsvb.design.options` filter.
  */
 const OPTIONS = {
 	layouts: [
@@ -294,7 +294,7 @@ const OPTIONS = {
  */
 export const getOptions = key => {
 	const base = OPTIONS[key] || [];
-	const list = applyFilters('svb.design.options', base, key);
+	const list = applyFilters('bpsvb.design.options', base, key);
 
 	return Array.isArray(list) ? list : base;
 };

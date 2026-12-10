@@ -217,9 +217,9 @@ export const RsvpBody = ({ q, formId }) => {
 
 		{/* Survey Form Block Pro adds the attendee list here; this plugin has
 			none, and says so in one line. */}
-		{applyFilters('svb.admin.rsvpRoster', null, { formId }) || <p className="svbCardNote">
+		{applyFilters('bpsvb.admin.rsvpRoster', null, { formId }) || <p className="svbCardNote">
 			{__('A capacity limit, a waiting list and the attendee list - one line per person, with their guests - are available in the Premium version.', 'survey-form-block')}
-			{window.svbData?.pricingUrl ? <> <a className="svbLinkButton" href={window.svbData.pricingUrl}>{__('See what is in it', 'survey-form-block')}</a></> : null}
+			{window.bpsvbData?.pricingUrl ? <> <a className="svbLinkButton" href={window.bpsvbData.pricingUrl}>{__('See what is in it', 'survey-form-block')}</a></> : null}
 		</p>}
 	</>;
 };
@@ -304,7 +304,7 @@ const Summary = ({ formId, token, onShowResponses }) => {
 		}
 
 		const controller = new AbortController();
-		const params = new URLSearchParams({ action: 'bpsvb_get_summary', nonce: window.svbData?.nonce || '', form_id: formId });
+		const params = new URLSearchParams({ action: 'bpsvb_get_summary', nonce: window.bpsvbData?.nonce || '', form_id: formId });
 
 		// The server holds a computed summary for a few minutes. Opening the tab
 		// is happy with that; pressing Refresh is not, so say so. `token` starts
@@ -316,7 +316,7 @@ const Summary = ({ formId, token, onShowResponses }) => {
 		// Keep the last summary on screen during a refresh of the same survey.
 		setState(prev => ({ status: 'loading', data: prev.data?.formId === formId ? prev.data : null }));
 
-		fetch(`${window.svbData?.ajaxUrl}?${params}`, { credentials: 'same-origin', signal: controller.signal })
+		fetch(`${window.bpsvbData?.ajaxUrl}?${params}`, { credentials: 'same-origin', signal: controller.signal })
 			.then(res => res.json())
 			.then(res => {
 				if (!res?.success) {

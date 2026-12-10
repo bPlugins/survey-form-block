@@ -28,7 +28,7 @@ const Screen = () => {
 
 	// A delivery failure is worth seeing whichever tab is open, so the warning
 	// sits above them rather than inside the one that explains it.
-	const hasTrouble = !!window.svbData?.channels?.trouble;
+	const hasTrouble = !!window.bpsvbData?.channels?.trouble;
 
 	return <>
 		<DeliveryWarning />

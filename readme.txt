@@ -7,7 +7,7 @@ Tested up to: 7.2
 Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Surveys, feedback and event RSVPs in the block editor. NPS, CSAT, head counts and CSV export. Responses stay in your WordPress database.
 
@@ -261,7 +261,7 @@ Posts a message to Slack, Discord or Telegram when a survey receives a response.
 Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Survey Forms → Demo & Help → Settings**, and only for a survey that has a font chosen in its Typography settings. While it is off, nothing is requested from Google, and a chosen font shows only if the theme or the visitor's device has it. Survey Form Block Pro, a separate download, loads chosen fonts without this setting.
 
 * **When:** Only while Load Google Fonts is on, when a page that shows such a survey is opened, in the editor and on your site.
-* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address and their browser details.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, their browser details and the site's address as the referrer.
 * **Terms of service:** https://developers.google.com/fonts/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
@@ -269,15 +269,7 @@ Off by default. Fonts load from Google only after an administrator turns on **Lo
 Shows example surveys. **Survey Forms → Demo & Help → Demos** lists them, and each one opens on bblockswp.com, run by bPlugins, in a new browser tab. The screen itself loads nothing from there.
 
 * **When:** Only when you click a demo.
-* **Data sent:** Your browser opens the page, so the site receives your IP address and browser details. Nothing from your site is sent.
-* **Terms of service:** https://bplugins.com/terms-of-service/
-* **Privacy policy:** https://bplugins.com/privacy-policy/
-
-= bPlugins product API (api.bplugins.com) =
-Loads the current plans and prices of Survey Form Block Pro for the **Pricing** and **Feature Comparison** tabs of **Survey Forms → Demo & Help**.
-
-* **When:** Only when an administrator opens one of those tabs and chooses to load it. Each tab stays empty, with a button, until then. The choice is remembered in that browser only, and each tab has a link to stop loading it again.
-* **Data sent:** The product ID. Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
+* **Data sent:** Your browser opens the page, so the site receives your IP address, your browser details and your site's address as the referrer. Nothing else from your site is sent.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
@@ -285,29 +277,22 @@ Loads the current plans and prices of Survey Form Block Pro for the **Pricing** 
 Processes the purchase when you buy Survey Form Block Pro. The buy buttons on the **Pricing** and **Feature Comparison** tabs open the checkout in a new browser tab. The plugin loads no Freemius script for this.
 
 * **When:** Only when you click a buy button.
-* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
+* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address, your browser details and your site's address as the referrer.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
-
-= WordPress.org plugin directory (api.wordpress.org) =
-Lists other bPlugins plugins on the **Our Plugins** tab of **Survey Forms → Demo & Help**.
-
-* **When:** Only when an administrator opens that tab and chooses to load it, as above.
-* **Data sent:** A search for plugins by the author bplugins. Your browser makes the request, so WordPress.org also receives your IP address and browser details.
-* **Terms of service:** https://wordpress.org/about/domains/
-* **Privacy policy:** https://wordpress.org/about/privacy/
 
 == Source code ==
 
 The JavaScript and CSS in `build/` are compiled. Their human-readable source is public, along with everything needed to build it:
 
 * **This plugin, this version:** [github.com/bPlugins/survey-form-block, tag 1.4.1](https://github.com/bPlugins/survey-form-block/tree/1.4.1) - `src/` holds the source of the block (`src/index.js`, `src/view.js`), the responses screen (`src/admin/`) and the Demo & Help screen (`src/bplugins-admin/`).
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.1.0](https://github.com/bPlugins/bpl-tools/tree/v2.1.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0)
 
 To build it yourself, with Node.js 18 or later:
 
 1. Clone [survey-form-block](https://github.com/bPlugins/survey-form-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C survey-form-block checkout 1.4.1` and `git -C bpl-tools checkout v<version>`.
-2. In the `survey-form-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
+2. In the `bpl-tools` folder run `npm install --legacy-peer-deps`. Its files resolve their own imports from its `node_modules`, and one of its dependencies still names React 17 as a peer.
+3. In the `survey-form-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
 
 The compiled files land in `build/`, the same files this plugin ships.
 
@@ -333,7 +318,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Changed: Chat notifications have no limit on destinations. Every destination you switch on is sent to;
 * Changed: The block settings show no locked controls. Where Survey Form Block Pro adds something to a panel - progress colours and thickness, button transition speed, animation timing, dashed and dotted dividers, question icons and the rest - the panel says so in one line;
 * Changed: Nothing in this plugin checks for a licence. Pro features ship only in Survey Form Block Pro, a separate download;
-* Changed: The Demo & Help screen loads nothing from another site until you ask. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them;
+* Changed: The Demo & Help screen loads nothing from another site. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing and Feature Comparison tabs come with their plan data instead of fetching it;
 * Changed: Messages about the Pro version now describe what it adds;
 * Changed: Developer hooks and AJAX actions now start with bpsvb_. The svb_after_submission, svb_submission_rate_limit, svb_submission_rate_window and svb_client_ip names still work but are deprecated;
 * Removed: The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none. Deleting the plugin removes what earlier versions stored for it;
@@ -346,6 +331,12 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Fixed: The survey shortcode escapes what it prints;
 * Fixed: The plugin's scripts and data load only on its own admin screens instead of on every admin page;
 * Fixed: A copy of the plugin without its compiled files, such as GitHub's source download, shows a notice saying how to get the built plugin instead of a PHP notice on every page;
+* Changed: Script handles, the admin settings object and the block's JavaScript hooks start with bpsvb too. The survey block keeps its name, so saved surveys are unchanged;
+* Fixed: Style values saved with a survey - colours, sizes, alignment and layout - are checked before they reach the page's CSS;
+* Removed: The Our Plugins screen;
+* Changed: Design panels that only Survey Form Block Pro fills no longer appear in the block settings; one line in the Layout panel says what Pro adds;
+* Fixed: The Getting Started steps, the demo templates and the Pro feature list on Demo & Help can be translated;
+* Fixed: The Create a Survey button uses your site's admin address, so it works when WordPress is installed in a subfolder;
 
 = 1.4.0 - 24 November, 2026 =
 * New: RSVP questions, for surveys that are really invitations. Pick "RSVP (Going / Not going / Maybe)" as a question type and visitors answer in one tap. You can rename the three answers or drop Maybe entirely; what gets stored stays the same either way, so renaming an answer or translating your site never splits the count;
@@ -478,7 +469,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 == Upgrade Notice ==
 
 = 1.4.1 =
-* Unlimited chat destinations, and the Demo & Help screen no longer loads anything from other sites until you ask. Developer hooks are renamed to bpsvb_ (the old names still work). Fixes data removal on uninstall;
+* Unlimited chat destinations, and the Demo & Help screen no longer loads anything from other sites. Developer hooks are renamed to bpsvb_ (the old names still work). Fixes data removal on uninstall;
 
 = 1.4.0 =
 * Adds an RSVP question. Visitors answer Going, Not going or Maybe with an optional guest count, and the Summary counts it once per person rather than once per reply. Pro adds seat limits with a waiting list and an attendee list. Existing surveys are unaffected;

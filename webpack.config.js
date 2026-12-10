@@ -53,7 +53,21 @@ module.exports = {
 		"admin-dashboard": './src/bplugins-admin/dashboard.js',
 		"admin-post": './src/admin/post.js',
 	},
-	module: { ...defaultConfig.module, rules },
+	module: {
+		...defaultConfig.module,
+		rules: [
+			// Rewords two "unlock" fallbacks in bpl-tools' FeatureCompare screen
+			// (scripts/webpack/feature-compare-text.cjs).
+			{
+				test: /[\\/]bpl-tools[\\/]Admin[\\/]FeatureCompare[\\/]Base\.js$/,
+				enforce: 'pre',
+				// require('path') here: the WordPress.org build's config has no
+				// `resolve` import (scripts/build-free.mjs drops it with the Pro entries).
+				use: [require('path').resolve(__dirname, 'scripts/webpack/feature-compare-text.cjs')],
+			},
+			...rules,
+		],
+	},
 	plugins: [
 		...plugins,
 		// Translations: babel.config.js gives bpl-tools' strings this plugin's

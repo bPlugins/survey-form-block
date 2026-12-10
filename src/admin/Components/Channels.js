@@ -89,7 +89,7 @@ const post = (action, data, nonce) => {
 		body.append(key, value);
 	});
 
-	return fetch(window.svbData.ajaxUrl, { method: 'POST', credentials: 'same-origin', body }).then(r => r.json());
+	return fetch(window.bpsvbData.ajaxUrl, { method: 'POST', credentials: 'same-origin', body }).then(r => r.json());
 };
 
 /** The one-line verdict shown under a destination. */
@@ -119,7 +119,7 @@ const Status = ({ state }) => {
 };
 
 const Channels = () => {
-	const boot = window.svbData?.channels;
+	const boot = window.bpsvbData?.channels;
 
 	const [destinations, setDestinations] = useState(boot?.destinations || []);
 	const [status, setStatus] = useState(boot?.status || {});
@@ -160,7 +160,7 @@ const Channels = () => {
 		 * @param {Object} payload Form fields.
 		 * @param {Object} editing The destination being edited.
 		 */
-		const payload = applyFilters('svb.admin.destination.payload', {
+		const payload = applyFilters('bpsvb.admin.destination.payload', {
 			id: editing.id,
 			channel: editing.channel,
 			label: editing.label,
@@ -433,9 +433,9 @@ const Channels = () => {
 					{/* Survey Form Block Pro adds its destination settings here
 						(routing by RSVP answer). This plugin has none, and says
 						so in one line. */}
-					{applyFilters('svb.admin.destination.fields', null, { editing, setEditing }) || <p className="svbNotifyHint svbRsvpRoutingNote">
+					{applyFilters('bpsvb.admin.destination.fields', null, { editing, setEditing }) || <p className="svbNotifyHint svbRsvpRoutingNote">
 						{__('Sending a destination only certain RSVP answers is available in the Premium version.', 'survey-form-block')}
-						{window.svbData?.pricingUrl ? <> <a href={window.svbData.pricingUrl}>{__('See Pro', 'survey-form-block')}</a></> : null}
+						{window.bpsvbData?.pricingUrl ? <> <a href={window.bpsvbData.pricingUrl}>{__('See Pro', 'survey-form-block')}</a></> : null}
 					</p>}
 				</section>
 

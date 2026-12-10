@@ -46,7 +46,7 @@ const numberOr = (value, fallback) => (
 	undefined === value || null === value || '' === value ? fallback : toNumber(value, fallback)
 );
 
-const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addField, updateFields, formData, setFormData, hasPro = false }) => {
+const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addField, updateFields, formData, setFormData }) => {
 	const { form, fields, labelS, input, radioCheckLabelTypo, radioCheckLabelColor, button } = attributes;
 	const { bgColor, padding, border, title, description, descriptionTypo, descriptionColor, descriptionMargin, descriptionAlign, titleTypo, titleColor, titleMargin, titleAlign, successMsg, successMsgColor } = form;
 
@@ -322,22 +322,12 @@ const Settings = ({ updateObject, attributes, setAttributes, activeIndex, addFie
 				{'design' === tab.name && <>
 					<ThemePanel attributes={attributes} setAttributes={setAttributes} {...designProps} />
 					<LayoutPanel {...designProps} device={device} setDevice={setDevice} />
-					<PremiumOnlyPanel
-						slot="questionCard"
-						title={__('Question Card', 'survey-form-block')}
-						description={__('Design the container of every question - background or gradient, border, padding, shadow and a hover effect - in the Premium version.', 'survey-form-block')}
-						{...designProps}
-					/>
+					<PremiumOnlyPanel slot="questionCard" {...designProps} />
 					<InputStylePanel {...designProps} />
 					<ButtonPanel {...designProps} />
 					<ProgressPanel {...designProps} />
 					<EffectsPanel {...designProps} />
-					<PremiumOnlyPanel
-						slot="backdrop"
-						title={__('Survey Backdrop', 'survey-form-block')}
-						description={__('Frame the survey with a colour, gradient or photo backdrop, a readability overlay and a frosted-glass blur in the Premium version.', 'survey-form-block')}
-						{...designProps}
-					/>
+					<PremiumOnlyPanel slot="backdrop" {...designProps} />
 					<SuccessPanel {...designProps} form={form} updateObject={updateObject} />
 					<DetailsPanel {...designProps} />
 

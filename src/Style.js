@@ -3,6 +3,7 @@ import { getBorderCSS, getColorsCSS, getTypoCSS } from '../../bpl-tools/utils/ge
 import { getDesignCSS, TEXT_INPUTS } from './utils/designCSS';
 import { withAttributeDefaults } from './utils/attributes';
 import { applyGoogleFonts } from './utils/googleFonts';
+import { safeStyleAttributes, cssColor, cssNumber, cssOneOf } from './utils/cssSafe';
 
 // Before any survey CSS is built, in the editor and on the front end.
 applyGoogleFonts();
@@ -10,7 +11,10 @@ applyGoogleFonts();
 const Style = ({ attributes: rawAttributes, id }) => {
 	// A block saved before a style sub-key existed would otherwise hand undefined
 	// to getBoxValue()/getBorderCSS() and throw, blanking the whole survey.
-	const attributes = withAttributeDefaults(rawAttributes);
+	// Every value below reaches the page's CSS: a copy in which any value that
+	// could leave its declaration is cleared (utils/cssSafe.js), and each one
+	// written straight into a rule is checked again where it is used.
+	const attributes = safeStyleAttributes(withAttributeDefaults(rawAttributes));
 	const { fields, labelS, input, radioCheckLabelTypo, radioCheckLabelColor, button, form } = attributes;
 	const { bgColor, padding, border, titleTypo, titleColor, titleAlign, titleMargin, descriptionTypo, descriptionColor, descriptionAlign, descriptionMargin, successMsgColor } = form;
 
@@ -67,20 +71,20 @@ const Style = ({ attributes: rawAttributes, id }) => {
 
 		${mainWrapper} form {
 			padding:${getBoxValue(padding)};
-			background-color:${themed(bgColor, STOCK.bgColor, '--svb-form-bg')};
+			background-color:${themed(cssColor(bgColor), STOCK.bgColor, '--svb-form-bg')};
 			color:var(--svb-text, inherit);
 			${getBorderCSS(border)};
 		}
 
 		${mainWrapper} .svbMainArea .titleArea .title {
-			color:${themed(titleColor, STOCK.titleColor, '--svb-heading')};
-			text-align:${titleAlign};
+			color:${themed(cssColor(titleColor), STOCK.titleColor, '--svb-heading')};
+			text-align:${cssOneOf(titleAlign, ["left", "center", "right", "justify", "start", "end"], "left")};
 			margin:${getBoxValue(titleMargin)};
 		}
 
 		${mainWrapper} .svbMainArea .descriptionArea .description {
-			color:${themed(descriptionColor, STOCK.descriptionColor, '--svb-muted')};
-			text-align:${descriptionAlign};
+			color:${themed(cssColor(descriptionColor), STOCK.descriptionColor, '--svb-muted')};
+			text-align:${cssOneOf(descriptionAlign, ["left", "center", "right", "justify", "start", "end"], "left")};
 			margin:${getBoxValue(descriptionMargin)};
 		}
 
@@ -91,32 +95,32 @@ const Style = ({ attributes: rawAttributes, id }) => {
 		}
 
 		${fieldArea} .field label {
-			color:${radioCheckLabelColor};
+			color:${cssColor(radioCheckLabelColor)};
 		}
 
 		${inputSelectors} {
-			color:${input?.color};
+			color:${cssColor(input?.color)};
 			padding:${getBoxValue(input?.padding)};
 			${getBorderCSS(input?.border)};
 		}
 
 		${mainWrapper} .svbMainArea .fieldItem .labelArea .labelHelp label {
-			color:${labelS?.color};
+			color:${cssColor(labelS?.color)};
 		}
 
 		${mainWrapper} .successArea .message {
-			color:${successMsgColor};
+			color:${cssColor(successMsgColor)};
 		}
 
 		${fields.map(({ column, labelPosition }, index) => {
 			return `
 
 			${mainWrapper} .labelPosition-${index} {
-				flex-direction:${labelPosition};
+				flex-direction:${cssOneOf(labelPosition, ["row", "column", "row-reverse", "column-reverse"], "column")};
 			}
 
 			${mainWrapper} .fieldArea-${index} {
-				grid-template-columns: repeat(${column}, 1fr);
+				grid-template-columns: repeat(${Math.round(cssNumber(column, 1, 1, 12))}, 1fr);
 			}
 
 			`;

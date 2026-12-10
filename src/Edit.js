@@ -99,7 +99,7 @@ const Edit = props => {
 
 	useEffect(() => {
 		if (isSavingPost) {
-			const url = `${window.svbData?.ajaxUrl}`;
+			const url = `${window.bpsvbData?.ajaxUrl}`;
 			const columns = {};
 			fields.forEach(item => {
 				columns[item.id] = item.label;
@@ -111,7 +111,7 @@ const Edit = props => {
 					columns[`${item.id}_g`] = item.guestLabel || __('Extra guests', 'survey-form-block');
 				}
 			});
-			postData(url, { columns: JSON.stringify(columns), form_id: id, action: 'bpsvb_add_update_columns', nonce: window.svbData?.nonce, form_name: title });
+			postData(url, { columns: JSON.stringify(columns), form_id: id, action: 'bpsvb_add_update_columns', nonce: window.bpsvbData?.nonce, form_name: title });
 		}
 	}, [isSavingPost]);
 

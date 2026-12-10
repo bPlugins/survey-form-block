@@ -90,7 +90,7 @@ const SortIcon = ({ dir }) => (
 const post = (action, body) => {
 	const fd = new FormData();
 	fd.append('action', action);
-	fd.append('nonce', window.svbData?.nonce || '');
+	fd.append('nonce', window.bpsvbData?.nonce || '');
 
 	Object.keys(body).forEach(key => {
 		const value = body[key];
@@ -102,7 +102,7 @@ const post = (action, body) => {
 		}
 	});
 
-	return fetch(window.svbData?.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: fd })
+	return fetch(window.bpsvbData?.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: fd })
 		.then(r => r.json());
 };
 
@@ -149,7 +149,7 @@ const Table = () => {
 			setNotice(null);
 		}
 
-		return fetch(`${window.svbData?.ajaxUrl}?action=bpsvb_get_all_data&nonce=${window.svbData?.nonce}`, {
+		return fetch(`${window.bpsvbData?.ajaxUrl}?action=bpsvb_get_all_data&nonce=${window.bpsvbData?.nonce}`, {
 			credentials: 'same-origin'
 		})
 			.then(res => res.json())
@@ -455,10 +455,10 @@ const Table = () => {
 				</>}
 
 				{/* Every response of this survey, not only the ones loaded here. */}
-				{window.svbData?.exportUrl && currentForm && (
+				{window.bpsvbData?.exportUrl && currentForm && (
 					<a
 						className="svbRefresh svbExport"
-						href={`${window.svbData.exportUrl}?${new URLSearchParams({ action: 'bpsvb_export_csv', form_id: currentForm, _wpnonce: window.svbData.exportNonce || '' })}`}
+						href={`${window.bpsvbData.exportUrl}?${new URLSearchParams({ action: 'bpsvb_export_csv', form_id: currentForm, _wpnonce: window.bpsvbData.exportNonce || '' })}`}
 					>
 						<Icon d={PATHS.download} />
 						{__('Export CSV', 'survey-form-block')}

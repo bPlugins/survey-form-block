@@ -120,7 +120,7 @@ const Form = ({ fieldsEls, RichText, updateObject, postData, Tooltip, requireErr
 
 		setLoading(true);
 
-		postData(`${window.svbData?.ajaxUrl}`, readableAnswers()).then(
+		postData(`${window.bpsvbData?.ajaxUrl}`, readableAnswers()).then(
 			(res) => {
 				setLoading(false);
 
@@ -164,7 +164,7 @@ const Form = ({ fieldsEls, RichText, updateObject, postData, Tooltip, requireErr
 	// Success styles that swap the questions out for the thank-you panel come
 	// from Survey Form Block Pro, through this filter. Never in the editor, where
 	// the author still needs to see and edit the fields.
-	const isReplaced = success && !isBackend && Boolean(applyFilters('svb.design.success.replacesForm', false, successDesign));
+	const isReplaced = success && !isBackend && Boolean(applyFilters('bpsvb.design.success.replacesForm', false, successDesign));
 
 	const submitLabel = button.label || 'Submit';
 

@@ -113,11 +113,9 @@ if (!class_exists('BPSVB_Uninstall')) {
             if (class_exists('BPSVB_Notify_Dispatch')) {
                 BPSVB_Notify_Dispatch::unschedule();
             } else {
-                $timestamp = wp_next_scheduled('svb_notify_flush');
-
-                if ($timestamp) {
-                    wp_unschedule_event($timestamp, 'svb_notify_flush');
-                }
+                // The retry sweep, under its name since 1.4.1 and before.
+                wp_clear_scheduled_hook('bpsvb_notify_flush');
+                wp_clear_scheduled_hook('svb_notify_flush');
             }
         }
 
@@ -128,6 +126,13 @@ if (!class_exists('BPSVB_Uninstall')) {
         {
             delete_option(BPSVB_Options::KEY);
             delete_option('bpsvb_db_version'); // Schema version, so a reinstall rebuilds.
+            delete_option('svb_data_generation'); // The responses cache counter.
+
+            // This hour's email and chat counts, under their names since 1.4.1 and before.
+            foreach (['bpsvb_notify_hour', 'bpsvb_notify_chat_hour', 'svb_notify_hour', 'svb_notify_chat_hour'] as $transient) {
+                delete_transient($transient);
+            }
+
             delete_metadata('user', 0, 'bpsvb_demo_notice_dismissed', '', true);
             delete_metadata('user', 0, 'bpsvb_review_ask_dismissed', '', true);
         }

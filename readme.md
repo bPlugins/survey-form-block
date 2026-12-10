@@ -9,7 +9,7 @@
 
 > This is the source of [Survey Form Block](https://wordpress.org/plugins/survey-form-block/) as published on WordPress.org.
 >
-> **Build:** clone this repository and [bpl-tools](https://github.com/bPlugins/bpl-tools) side by side in the same folder, then run `npm install` and `npm run build` here. The compiled files land in `build/`.
+> **Build:** clone this repository and [bpl-tools](https://github.com/bPlugins/bpl-tools), at the version readme.txt names under Source code, side by side in the same folder. Run `npm install --legacy-peer-deps` in `bpl-tools`, whose files resolve their imports from its own `node_modules`, then `npm install` and `npm run build` here. The compiled files land in `build/`.
 
 # Survey Form Block & Form Builder
 

@@ -71,7 +71,7 @@ if(!class_exists('BPSVB_Ajax')) {
         {
             $nonce = isset($_REQUEST['nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['nonce'])) : '';
 
-            if (!wp_verify_nonce($nonce, 'wp_ajax')) {
+            if (!wp_verify_nonce($nonce, 'bpsvb_ajax')) {
                 wp_send_json_error(__('Your session has expired. Please reload the page.', 'survey-form-block'), 403);
             }
 
@@ -158,7 +158,7 @@ if(!class_exists('BPSVB_Ajax')) {
             // coming from a freshly rendered page); abuse is handled by the rate
             // limit below, which keeps working no matter how the page is cached.
             $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-            $isFresh = '' !== $nonce && false !== wp_verify_nonce($nonce, 'wp_ajax');
+            $isFresh = '' !== $nonce && false !== wp_verify_nonce($nonce, 'bpsvb_ajax');
 
             // Was `!isset(...) && ... == ''`, which short-circuited on a form_id
             // that was present but empty, letting unattributable rows through.
@@ -277,7 +277,7 @@ if(!class_exists('BPSVB_Ajax')) {
         {
             $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
 
-            if (!wp_verify_nonce($nonce, 'wp_ajax')) {
+            if (!wp_verify_nonce($nonce, 'bpsvb_ajax')) {
                 wp_send_json_error('validation failed');
             }
 
@@ -309,7 +309,7 @@ if(!class_exists('BPSVB_Ajax')) {
         {
             $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
 
-            if (!wp_verify_nonce($nonce, 'wp_ajax')) {
+            if (!wp_verify_nonce($nonce, 'bpsvb_ajax')) {
                 wp_send_json_error('validation failed');
             }
 

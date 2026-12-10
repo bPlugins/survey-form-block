@@ -6,7 +6,7 @@
  * the data already exists in `formData`.
  *
  * The free build draws the linear bar. The premium styles (circular, step dots,
- * segmented) are drawn by the premium build through the `svb.progress.render`
+ * segmented) are drawn by the premium build through the `bpsvb.progress.render`
  * filter; `resolveDesign()` maps them to linear when they are not available.
  */
 
@@ -48,7 +48,7 @@ const ProgressBar = ({ fields = [], formData = {}, design }) => {
 		</div>
 	);
 
-	const premium = applyFilters('svb.progress.render', null, { style, progress, answerable, formData, done, total, percent, label, isAnswered });
+	const premium = applyFilters('bpsvb.progress.render', null, { style, progress, answerable, formData, done, total, percent, label, isAnswered });
 
 	if (premium) {
 		return premium;

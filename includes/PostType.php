@@ -154,9 +154,9 @@ if (!class_exists('BPSVB_Post_Type')) {
                 ? include $assetFile
                 : ['dependencies' => ['wp-i18n'], 'version' => BPSVB_PLUGIN_VERSION];
 
-            wp_enqueue_script('svb-admin-post', BPSVB_DIR . 'build/admin-post.js', $assets['dependencies'], BPSVB_PLUGIN_VERSION, true);
-            wp_enqueue_style('svb-admin-post', BPSVB_DIR . 'build/admin-post.css', [], BPSVB_PLUGIN_VERSION);
-            wp_set_script_translations('svb-admin-post', 'survey-form-block', BPSVB_PATH . 'languages');
+            wp_enqueue_script('bpsvb-admin-post', BPSVB_DIR . 'build/admin-post.js', $assets['dependencies'], BPSVB_PLUGIN_VERSION, true);
+            wp_enqueue_style('bpsvb-admin-post', BPSVB_DIR . 'build/admin-post.css', [], BPSVB_PLUGIN_VERSION);
+            wp_set_script_translations('bpsvb-admin-post', 'survey-form-block', BPSVB_PATH . 'languages');
         }
     }
 

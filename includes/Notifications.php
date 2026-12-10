@@ -23,7 +23,7 @@ if (!class_exists('BPSVB_Notifications')) {
     class BPSVB_Notifications
     {
         /** Counts emails sent in the current hour. */
-        const HOUR_KEY = 'svb_notify_hour';
+        const HOUR_KEY = 'bpsvb_notify_hour';
 
         /** Keys the submit endpoint stores beside the answers. */
         const BOOKKEEPING = ['id', 'creator_id', 'title'];

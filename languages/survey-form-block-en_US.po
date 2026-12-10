@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T03:20:53+00:00\n"
+"POT-Creation-Date: 2026-12-10T05:05:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: survey-form-block\n"
@@ -252,31 +252,31 @@ msgstr ""
 msgid "Choose when this destination should be notified."
 msgstr ""
 
-#: includes/NotifyDispatch.php:246
+#: includes/NotifyDispatch.php:252
 msgid "The destination no longer exists."
 msgstr ""
 
-#: includes/NotifyDispatch.php:256
+#: includes/NotifyDispatch.php:262
 msgid "The queued message could not be read."
 msgstr ""
 
-#: includes/NotifyDispatch.php:319
+#: includes/NotifyDispatch.php:325
 msgid "Unknown service."
 msgstr ""
 
-#: includes/NotifyDispatch.php:323
+#: includes/NotifyDispatch.php:329
 msgid "Test message"
 msgstr ""
 
-#: includes/NotifyDispatch.php:324
+#: includes/NotifyDispatch.php:330
 msgid "This is what a submission will look like."
 msgstr ""
 
-#: includes/NotifyDispatch.php:332
+#: includes/NotifyDispatch.php:338
 msgid "Status"
 msgstr ""
 
-#: includes/NotifyDispatch.php:333
+#: includes/NotifyDispatch.php:339
 msgid "If you can read this, responses will arrive here."
 msgstr ""
 
@@ -360,6 +360,7 @@ msgid "Conference and webinar registration form featuring attendee details, sess
 msgstr ""
 
 #: includes/Patterns.php:82
+#: build/admin-dashboard.js:1
 msgid "Job Application & Candidate Screening"
 msgstr ""
 
@@ -739,10 +740,6 @@ msgid "Lifetime"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Loading the latest pricing…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
 #, js-format
 msgid "Save %d%%"
 msgstr ""
@@ -921,10 +918,6 @@ msgid "one-time"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Loading feature comparison…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
 msgid "Compare"
 msgstr ""
 
@@ -933,7 +926,7 @@ msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Ready to unlock everything?"
+msgid "Everything the Pro version adds"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -945,7 +938,7 @@ msgid "Get Pro now →"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "See exactly what unlocks when you upgrade."
+msgid "See exactly what the Pro version adds."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -996,7 +989,6 @@ msgid "Free"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-#: build/index.js:1
 msgid "Pro"
 msgstr ""
 
@@ -1014,97 +1006,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Not included"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-#, js-format
-msgid "%s out of 5"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Activated"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Activate"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Activating…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Installing…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Failed"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Install & Activate"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Active"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Fetching plugins from the WordPress directory…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Made by bPlugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Discover more plugins from our team"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Search plugins…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Sort by"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Popular"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Top Rated"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "A–Z"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-#, js-format
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:1
-#, js-format
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:1
-msgid "No plugins match"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Try a different keyword."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -1281,6 +1182,78 @@ msgid "Upgrade Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "Create a Survey"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Customer Satisfaction & NPS"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Measure CSAT and NPS scores with interactive 5-star ratings, NPS 0-10 scale, and multi-select tags."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feedback & Evaluation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Product Feedback & Roadmap"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Collect feature requests and roadmap feedback with 1-10 opinion scale, range slider, and beta tester opt-in."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Product Management"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Event & Conference Registration"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Multi-section registration with attendee details, attendance format, session tracks, and arrival date."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Events & Community"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Engineering job application with portfolio URLs, years experience, technical proficiency scale, and work authorization."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Hiring & Recruiting"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Website Usability & Bug Tracker"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Bug reporting tool with page URL capture, issue category, urgency selector, and reproduction steps."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "QA & Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Employee Onboarding & Pulse Check"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "30-day new hire pulse check evaluating tooling access, team mentorship, and role clarity."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Internal Culture"
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "Every saved survey (Survey Forms → Surveys)"
 msgstr ""
 
@@ -1293,38 +1266,278 @@ msgid "The plugin's own database tables and settings"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-#, js-format
-msgid "This tab loads content from %s."
+msgid "Themes & Presets"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Stop loading it"
+msgid "Layouts"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-#, js-format
-msgid "Nothing is loaded from %s until you choose to. Your browser will then contact that site, which sees your IP address and browser details; no data from your site is sent."
+msgid "Input Styles"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Privacy policy"
+msgid "Motion & Progress"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-#, js-format
-msgid "Load from %s"
+#: build/index.js:1
+msgid "Design"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Current Pro prices and plans are fetched from bPlugins."
+msgid "Gutenberg"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Feature comparison"
+msgid "Add the block"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "The list of what is in each plan is fetched from bPlugins."
+msgid "Open any page or post, click <strong>+</strong> and search for <strong>Survey Form Block</strong>. The inserter also offers ready-styled variations such as <strong>Modern Minimal</strong> and <strong>Soft Card</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Build your questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Use the <strong>General</strong> tab to add fields — text, email, rating, NPS, opinion scale, slider, dropdown and more — and to reorder them."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick a look"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the <strong>Design</strong> tab and choose a theme. Layout, input style, buttons, motion and the progress indicator all live there."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Publish & collect"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Publish the page. Responses appear under <strong>Survey Forms → Survey List</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View Responses"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add the shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open any page or post, click <strong>+</strong> and search for <strong>Shortcode</strong>. Paste <code>[survey_form_block]</code> into the block."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Optional: Add a survey title"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "If you want to give the survey a title, add a <strong>Heading</strong> block above the shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View More"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "7 premium themes: Glassmorphism, Bold Gradient, Midnight Dark, Elegant, Neumorphic, Sunset Warm, Ocean Cool"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating, Split and Full-Width survey layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Question card designer — background or gradient, border, radius, shadow, padding and hover states"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Filled, Underline, Rounded and Floating Label input styles"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Focus colour, field background and placeholder colour controls"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gradient, Soft and Minimal button styles with scale, glow and slide-fill hovers, hover colours and transition speed"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Slide, scale and reveal entrance animations, with their duration and stagger"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gradient, Segmented, Circular and Step-Dot progress indicators, and progress colours and thickness"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Survey backdrop: gradient, image, readability overlay and glass blur"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Banner and full-replace success states with pop, scale and slide animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "An icon on each question, from thirty"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Dashed, dotted and gradient section dividers"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Surveys built in the block editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Net Promoter Score and CSAT worked out for you"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Rating, scale, slider, choice, text, date and RSVP questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Six ready-made surveys"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A summary card for every question"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search, edit and delete responses"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "CSV export"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-script.js:1
+msgid "Response emails"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Slack, Discord and Telegram notifications"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Four themes: Classic, Modern Minimal, Soft Card and Clean Professional"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Three layouts: Classic, Card and Minimal"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Classic and Outlined input styles"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Classic, Filled and Outline buttons"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A progress bar and a fade-in for questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Your own thank-you message"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Spacing and width for each device"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A shortcode to reuse a survey anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Works on cached pages"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Answers stay in your own database"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "RSVP capacity and a waiting list"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "An attendee list with a CSV"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Chat notifications chosen by answer"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Seven more themes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating, Split and Full-Width layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A question card designer"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Filled, Underline, Rounded and Floating Label inputs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gradient, Soft and Minimal buttons with hover effects"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Slide, scale and reveal animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gradient, Segmented, Circular and Step-Dot progress indicators"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A survey backdrop with an overlay and blur"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Banner and full-replace success states"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "An icon on each question"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Best Value"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -1333,14 +1546,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Want the Pro features?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Our plugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "The list of other bPlugins plugins, with their icons, is fetched from the WordPress.org plugin directory."
 msgstr ""
 
 #: build/admin-post.js:1
@@ -1738,10 +1943,6 @@ msgstr ""
 #: build/admin-script.js:1
 #, js-format
 msgid "Every new response is emailed to %s."
-msgstr ""
-
-#: build/admin-script.js:1
-msgid "Response emails"
 msgstr ""
 
 #: build/admin-script.js:1
@@ -2158,10 +2359,6 @@ msgid "General"
 msgstr ""
 
 #: build/index.js:1
-msgid "Design"
-msgstr ""
-
-#: build/index.js:1
 msgid "Style"
 msgstr ""
 
@@ -2575,10 +2772,6 @@ msgid "Radius:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
 #: build/view.js:1
 msgid "Classic"
 msgstr ""
@@ -2841,6 +3034,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Floating, Split and Full Width layouts are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "A question card design - background or gradient, border, padding, shadow and a hover effect - and a survey backdrop with an overlay and frosted-glass blur are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -3159,22 +3356,6 @@ msgid "Sortable"
 msgstr ""
 
 #: build/index.js:1
-msgid "Question Card"
-msgstr ""
-
-#: build/index.js:1
-msgid "Design the container of every question - background or gradient, border, padding, shadow and a hover effect - in the Premium version."
-msgstr ""
-
-#: build/index.js:1
-msgid "Survey Backdrop"
-msgstr ""
-
-#: build/index.js:1
-msgid "Frame the survey with a colour, gradient or photo backdrop, a readability overlay and a frosted-glass blur in the Premium version."
-msgstr ""
-
-#: build/index.js:1
 msgid "Recommended"
 msgstr ""
 
@@ -3320,10 +3501,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Survey Form – Clean Professional"
-msgstr ""
-
-#: build/index.js:1
-msgid "Shortcode"
 msgstr ""
 
 #: build/index.js:1

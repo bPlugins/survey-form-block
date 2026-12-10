@@ -6,8 +6,8 @@
  *
  * This plugin draws the icons below for the success state. Question icons are
  * a Survey Form Block Pro feature (a separate download): Pro lists them through
- * `svb.design.questionIcons`, adds the drawings it has beyond these through
- * `svb.icon`, and supplies the picker. Here that list is empty, so a question
+ * `bpsvb.design.questionIcons`, adds the drawings it has beyond these through
+ * `bpsvb.icon`, and supplies the picker. Here that list is empty, so a question
  * saved with an icon is drawn without one.
  */
 
@@ -31,7 +31,7 @@ export const SVB_ICONS = {
 
 /** The question icons this install draws, in picker order. None without Pro. */
 export const getQuestionIconNames = () => {
-	const names = applyFilters('svb.design.questionIcons', []);
+	const names = applyFilters('bpsvb.design.questionIcons', []);
 
 	return Array.isArray(names) ? names : [];
 };
@@ -48,7 +48,7 @@ export const SUCCESS_ICON_OPTIONS = [
 	{ value: 'rocket', label: 'Rocket' }
 ];
 
-export const getIcon = name => SVB_ICONS[name] || applyFilters('svb.icon', null, name);
+export const getIcon = name => SVB_ICONS[name] || applyFilters('bpsvb.icon', null, name);
 
 /** A question's icon, when this install draws question icons. */
 export const getQuestionIcon = name => (name && getQuestionIconNames().includes(name) ? getIcon(name) : null);

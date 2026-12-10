@@ -12,7 +12,7 @@
  *
  * This file draws every design this plugin offers. An add-on that registers
  * more choices (see getOptions() in ./design) draws them through the
- * `svb.design.css.<slot>` filters, called at the exact point each rule sits so
+ * `bpsvb.design.css.<slot>` filters, called at the exact point each rule sits so
  * the cascade order holds. With nothing hooked in every slot yields an empty
  * string, and `resolveDesign()` has already swapped any value this install
  * cannot draw for its closest equivalent.
@@ -54,7 +54,7 @@ const tools = { px, getBorderCSS, getBoxCSS, getMultiShadowCSS };
  * @param {Object} context Selectors and values the slot needs.
  * @return {string} CSS.
  */
-const cssSlot = (slot, context) => applyFilters(`svb.design.css.${slot}`, '', { ...context, tools });
+const cssSlot = (slot, context) => applyFilters(`bpsvb.design.css.${slot}`, '', { ...context, tools });
 
 /**
  * Card styling for the Card layout, also handed to the layout slot.
@@ -204,7 +204,7 @@ const inputCSS = (root, design) => {
 	const hoverSel = TEXT_INPUTS.map(s => `${area} ${s}:hover:not(:focus)`).join(', ');
 	const placeholderSel = TEXT_INPUTS.map(s => `${area} ${s}::placeholder`).join(', ');
 
-	const focus = applyFilters('svb.design.inputFocus', 'var(--svb-input-focus, #4527a4)', { design });
+	const focus = applyFilters('bpsvb.design.inputFocus', 'var(--svb-input-focus, #4527a4)', { design });
 	const ring = false === input?.focusRing ? '' : `box-shadow: 0 0 0 3px var(--svb-input-focus-ring, rgba(69, 39, 164, .15));`;
 	const context = { root, design, input, area, sel, focusSel, hoverSel, placeholderSel, focus };
 
@@ -218,7 +218,7 @@ const inputCSS = (root, design) => {
 	`;
 
 	// Placeholder colour and field background come through slots.
-	css += applyFilters('svb.design.css.inputPlaceholder', `${placeholderSel} { color: var(--svb-placeholder, inherit); }`, { ...context, tools });
+	css += applyFilters('bpsvb.design.css.inputPlaceholder', `${placeholderSel} { color: var(--svb-placeholder, inherit); }`, { ...context, tools });
 	css += cssSlot('inputExtras', context);
 
 	if (input?.radius) {
@@ -247,7 +247,7 @@ const buttonCSS = (root, design) => {
 	const btn = `${root} .subBtn`;
 	const area = `${root} .subBtnArea`;
 	// The transition speed is a Survey Form Block Pro setting.
-	const speed = applyFilters('svb.design.buttonSpeed', '250ms', { design });
+	const speed = applyFilters('bpsvb.design.buttonSpeed', '250ms', { design });
 	const context = { root, design, button, btn, area, speed };
 
 	let css = `
@@ -316,7 +316,7 @@ const animationCSS = (root, design) => {
 	}
 
 	// Duration and stagger are Survey Form Block Pro settings.
-	const { duration, stagger } = { duration: 500, stagger: 0, ...applyFilters('svb.design.animationTiming', {}, { design }) };
+	const { duration, stagger } = { duration: 500, stagger: 0, ...applyFilters('bpsvb.design.animationTiming', {}, { design }) };
 	const item = `${root} .svbMainArea .mainFieldArea .fieldItem`;
 
 	return `
@@ -343,9 +343,9 @@ const progressCSS = (root, design) => {
 	const wrap = `${root} .svbProgressArea`;
 	// The theme's accent on its usual track. Colours and thickness are Survey
 	// Form Block Pro settings.
-	const fill = applyFilters('svb.design.progressFill', 'var(--svb-accent, #4527a4)', { design });
-	const track = applyFilters('svb.design.progressTrack', 'var(--svb-progress-track, rgba(15, 23, 42, .10))', { design });
-	const height = applyFilters('svb.design.progressHeight', '6px', { design });
+	const fill = applyFilters('bpsvb.design.progressFill', 'var(--svb-accent, #4527a4)', { design });
+	const track = applyFilters('bpsvb.design.progressTrack', 'var(--svb-progress-track, rgba(15, 23, 42, .10))', { design });
+	const height = applyFilters('bpsvb.design.progressHeight', '6px', { design });
 
 	return `
 		${wrap} { --svb-progress-fill: ${fill}; --svb-progress-track: ${track}; --svb-progress-height: ${height}; }

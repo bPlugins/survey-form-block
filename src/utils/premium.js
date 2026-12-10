@@ -3,8 +3,8 @@
  *
  * Survey Form Block Pro is a separate download. When it is installed and
  * active it loads its own scripts, which report themselves through the
- * `svb.pro.active` filter and add the Pro choices and controls through the
- * other `svb.*` filters. This plugin holds no licence check and draws no Pro
+ * `bpsvb.pro.active` filter and add the Pro choices and controls through the
+ * other `bpsvb.*` filters. This plugin holds no licence check and draws no Pro
  * control: the answer here only decides whether the block settings carry the
  * one-line "available in the Premium version" notes.
  *
@@ -16,8 +16,8 @@ import { applyFilters } from '@wordpress/hooks';
 
 /* global svbPricingUrl */
 
-/** Prefix of this plugin's filters: `svb.pro.active`, `svb.editor.<slot>`, ... */
-export const NS = 'svb';
+/** Prefix of this plugin's filters: `bpsvb.pro.active`, `bpsvb.editor.<slot>`, ... */
+export const NS = 'bpsvb';
 
 export const hasPro = () => Boolean(applyFilters(`${NS}.pro.active`, false));
 

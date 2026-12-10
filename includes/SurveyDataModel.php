@@ -19,6 +19,8 @@ if(!class_exists('BPSVB_Survey_Data_Model')) {
         /** Hard ceiling, so a crafted ?limit= cannot ask for the whole table. */
         const MAX_LIMIT = 10000;
 
+        // The responses table. "svb" is short, but every response collected so
+        // far is stored in it, so the name is kept.
         private $table_name = 'svb_data';
 
         /**
@@ -26,7 +28,7 @@ if(!class_exists('BPSVB_Survey_Data_Model')) {
          *
          * Autoloaded, one row, one integer: anything that reads a cached view of
          * the responses can version its key on it for the price of no query at
-         * all.
+         * all. Named after the responses table it counts, and kept with it.
          */
         const GENERATION = 'svb_data_generation';
 

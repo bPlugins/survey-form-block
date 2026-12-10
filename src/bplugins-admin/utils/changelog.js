@@ -14,7 +14,7 @@ export const changelogs = [
 			"<strong>Changed:</strong> Chat notifications have no limit on destinations. Every destination you switch on is sent to.",
 			"<strong>Changed:</strong> The block settings show no locked controls. Where Survey Form Block Pro adds something to a panel - progress colours and thickness, button transition speed, animation timing, dashed and dotted dividers, question icons and the rest - the panel says so in one line.",
 			"<strong>Changed:</strong> Nothing in this plugin checks for a licence. Pro features ship only in Survey Form Block Pro, a separate download.",
-			"<strong>Changed:</strong> The Demo &amp; Help screen loads nothing from another site until you ask. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.",
+			"<strong>Changed:</strong> The Demo &amp; Help screen loads nothing from another site. Its images now ship with the plugin, each demo opens on the demo site in a new tab, and the Pricing and Feature Comparison tabs come with their plan data instead of fetching it.",
 			"<strong>Changed:</strong> Messages about the Pro version now describe what it adds.",
 			"<strong>Changed:</strong> Developer hooks and AJAX actions now start with bpsvb_. The svb_after_submission, svb_submission_rate_limit, svb_submission_rate_window and svb_client_ip names still work but are deprecated.",
 			"<strong>Removed:</strong> The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none. Deleting the plugin removes what earlier versions stored for it.",
@@ -26,7 +26,13 @@ export const changelogs = [
 			"<strong>Fixed:</strong> Deleting the plugin with \"Delete data on uninstall\" switched on now removes everything it stored. Previously the cleanup did not run at all, and a later reinstall could believe its database tables still existed. Missing tables are now created again even when the stored schema version says they are current.",
 			"<strong>Fixed:</strong> The survey shortcode escapes what it prints.",
 			"<strong>Fixed:</strong> The plugin's scripts and data load only on its own admin screens instead of on every admin page.",
-			"<strong>Fixed:</strong> A copy of the plugin without its compiled files, such as GitHub's source download, shows a notice saying how to get the built plugin instead of a PHP notice on every page."
+			"<strong>Fixed:</strong> A copy of the plugin without its compiled files, such as GitHub's source download, shows a notice saying how to get the built plugin instead of a PHP notice on every page.",
+			"<strong>Changed:</strong> Script handles, the admin settings object and the block's JavaScript hooks start with bpsvb too. The survey block keeps its name, so saved surveys are unchanged.",
+			"<strong>Fixed:</strong> Style values saved with a survey - colours, sizes, alignment and layout - are checked before they reach the page's CSS.",
+			"<strong>Removed:</strong> The Our Plugins screen.",
+			"<strong>Changed:</strong> Design panels that only Survey Form Block Pro fills no longer appear in the block settings; one line in the Layout panel says what Pro adds.",
+			"<strong>Fixed:</strong> The Getting Started steps, the demo templates and the Pro feature list on Demo &amp; Help can be translated.",
+			"<strong>Fixed:</strong> The Create a Survey button uses your site's admin address, so it works when WordPress is installed in a subfolder."
 		]
 	},
 	{
