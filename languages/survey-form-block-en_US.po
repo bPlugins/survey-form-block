@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T10:08:23+00:00\n"
+"POT-Creation-Date: 2026-12-10T03:20:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: survey-form-block\n"
@@ -39,45 +39,45 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
+#: includes/AdminMenu.php:118
 #: includes/AdminMenu.php:119
-#: includes/AdminMenu.php:120
 msgid "Survey List"
 msgstr ""
 
-#: includes/AdminMenu.php:128
+#: includes/AdminMenu.php:127
 msgid "Demo and Help"
 msgstr ""
 
-#: includes/AdminMenu.php:129
+#: includes/AdminMenu.php:128
 msgid "Demo & Help"
 msgstr ""
 
-#: includes/AdminMenu.php:158
+#: includes/AdminMenu.php:157
 msgid "New"
 msgstr ""
 
-#: includes/AdminMenu.php:232
+#: includes/AdminMenu.php:231
 #: build/admin-script.js:1
 msgid "Responses"
 msgstr ""
 
-#: includes/AdminMenu.php:233
+#: includes/AdminMenu.php:232
 msgid "Survey Responses"
 msgstr ""
 
-#: includes/AdminMenu.php:234
+#: includes/AdminMenu.php:233
 msgid "Everything submitted through your survey blocks, newest first."
 msgstr ""
 
-#: includes/AdminMenu.php:297
+#: includes/AdminMenu.php:296
 msgid "Six ready-made survey demos are live: see each one in action before you build your own."
 msgstr ""
 
-#: includes/AdminMenu.php:300
+#: includes/AdminMenu.php:299
 msgid "View Live Demos"
 msgstr ""
 
-#: includes/AdminMenu.php:301
+#: includes/AdminMenu.php:300
 msgid "View Stored Responses"
 msgstr ""
 
@@ -423,11 +423,11 @@ msgstr ""
 msgid "No surveys found in Trash"
 msgstr ""
 
-#: includes/PostType.php:105
+#: includes/PostType.php:103
 msgid "ShortCode"
 msgstr ""
 
-#: includes/PostType.php:134
+#: includes/PostType.php:132
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""

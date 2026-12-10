@@ -1,15 +1,8 @@
 <?php
 /**
- * Uninstall cleanup.
- *
- * Deliberately NOT an uninstall.php in the plugin root. WordPress gives
- * uninstall.php precedence over any callback registered with
- * register_uninstall_hook(), and the Freemius SDK registers one of those for
- * its own teardown - so shipping uninstall.php silently stops the SDK from ever
- * learning the plugin was removed. The logic lives here instead and is hung on
- * the SDK's after_uninstall action, which is what Freemius asks for.
- *
- * @see https://freemius.com/help/documentation/release-management/deployment/#uninstallphp-file
+ * Uninstall cleanup: what is removed when the plugin is deleted, following the
+ * "Delete data on uninstall" setting. The WordPress.org plugin runs it from its
+ * uninstall.php.
  */
 
 if (!defined('ABSPATH')) {exit;}

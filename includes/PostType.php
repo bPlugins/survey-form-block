@@ -66,9 +66,7 @@ if (!class_exists('BPSVB_Post_Type')) {
                     'has_archive'        => false,
                     'rewrite'            => false,
                     // This is the plugin's top-level menu. The responses
-                    // screen, Demo & Help and the Freemius Account page are all
-                    // registered against it, and Freemius is configured with the
-                    // same slug so its opt-in screen belongs to this menu too.
+                    // screen and Demo & Help are registered against it.
                     'show_in_menu'       => true,
                     'menu_position'      => 6,
                     'menu_icon'          => 'data:image/svg+xml;base64,' . base64_encode(self::icon()),

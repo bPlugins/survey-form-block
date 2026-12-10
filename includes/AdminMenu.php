@@ -111,8 +111,7 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
         {
 
             // The Surveys post type supplies the top-level menu; everything
-            // here hangs off it, so Freemius's opt-in and Account screens sit
-            // in the same place. See BPSVB_MENU_PARENT.
+            // here hangs off it. See BPSVB_MENU_PARENT.
 
             add_submenu_page(
                 BPSVB_MENU_PARENT,
