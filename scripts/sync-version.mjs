@@ -36,7 +36,8 @@ const version = header[1];
 const changed = [];
 
 /* ---- the constant, which is also the asset cache-buster ---- */
-const CONSTANT = /(define\(\s*'BPSVB_PLUGIN_VERSION'[\s\S]*?:\s*')([0-9]+(?:\.[0-9]+)*)('\s*\)\s*;)/;
+// A plain string since 1.4.2 (before, it switched to time() on localhost).
+const CONSTANT = /(define\(\s*'BPSVB_PLUGIN_VERSION',\s*')([0-9]+(?:\.[0-9]+)*)('\s*\)\s*;)/;
 
 if (!CONSTANT.test(php)) {
 	throw new Error('survey-form-block.php: BPSVB_PLUGIN_VERSION was not where it was expected');

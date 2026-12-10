@@ -20,9 +20,9 @@ if (!class_exists('BPSVB_Shortcode')) {
         /**
          * Entries currently being printed, keyed by post id.
          *
-         * A survey entry is locked to a single survey block, so it cannot hold
-         * a shortcode pointing back at itself - but a filter on the_content
-         * could add one, and unguarded that recurses until PHP dies.
+         * Only the entry's survey block is printed, so it cannot hold a
+         * shortcode pointing back at itself - but a filter on its output could
+         * add one, and unguarded that recurses until PHP dies.
          *
          * @var array
          */
@@ -85,8 +85,9 @@ if (!class_exists('BPSVB_Shortcode')) {
         }
 
         /**
-         * Runs the entry's content through the_content, so the survey block
-         * renders and its own script and stylesheet are enqueued.
+         * Prints the entry's survey: its first Survey Form Block, rendered as a
+         * block so its own script and stylesheet are enqueued. Anything else in
+         * the entry is not printed - the shortcode shows a survey, not a post.
          *
          * @param WP_Post $post
          * @return string
@@ -97,19 +98,46 @@ if (!class_exists('BPSVB_Shortcode')) {
                 return '';
             }
 
+            $block = self::firstSurvey(parse_blocks((string) $post->post_content));
+
+            if (!$block) {
+                return '';
+            }
+
             self::$rendering[$post->ID] = true;
 
-            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter, applied so the survey block renders.
-            $content = apply_filters('the_content', $post->post_content);
+            $content = render_block($block);
 
             unset(self::$rendering[$post->ID]);
 
             // What a shortcode returns is printed by WordPress as-is, so it is
             // escaped here. The survey block renders one <div> whose data-*
             // attribute carries the survey; the post allowlist keeps that, and
-            // the form tags are added for the password form and for any block
-            // an author places beside the survey.
+            // the form tags are added for the password form.
             return wp_kses($content, self::allowedHtml());
+        }
+
+        /**
+         * The first Survey Form Block in a block tree, nested blocks included.
+         *
+         * @param array $blocks Parsed blocks.
+         * @return array|null
+         */
+        private static function firstSurvey($blocks)
+        {
+            foreach ((array) $blocks as $block) {
+                if ('svb/survey-block' === ($block['blockName'] ?? null)) {
+                    return $block;
+                }
+
+                $inner = self::firstSurvey($block['innerBlocks'] ?? []);
+
+                if ($inner) {
+                    return $inner;
+                }
+            }
+
+            return null;
         }
 
         /**

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: survey, nps, feedback, rsvp, event registration
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -57,7 +57,7 @@ The **Design** tab groups every visual control in one place, with a live preview
 - **Progress Indicator**: An optional linear bar showing how many questions have been answered.
 - **Motion**: A subtle fade-in for questions, automatically disabled for visitors who prefer reduced motion.
 - **Success State**: Icon, headline and inline or card presentation for your thank-you message.
-- **Labels & Dividers**: Required-field marker style, help-icon color, and section divider color, thickness and typography.
+- **Labels & Dividers**: Required-field marker style, wording and colour, help-icon colour, and section dividers: a solid line or none, its colour and thickness, and the section heading and description colours.
 - **Responsive**: Per-device question spacing, a max-width control, and a configurable breakpoint for stacking multi-column questions.
 - **Block Variations**: The inserter offers ready-styled starting points so a new survey looks designed from the first click.
 
@@ -249,11 +249,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 Surveys, responses and settings stay on your own server, and response emails go out through your site's own email setup. The plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
-= Chat notifications: Slack (hooks.slack.com), Discord (discord.com) and Telegram (api.telegram.org) =
+= Chat notifications: Slack (hooks.slack.com), Discord (discord.com and discordapp.com) and Telegram (api.telegram.org) =
 Posts a message to Slack, Discord or Telegram when a survey receives a response. No destination exists until you create one under **Survey Forms → Survey List → Notifications** and give the plugin a webhook URL or bot token yourself, and you can remove it at any time. The plugin sends to no other address.
 
-* **When:** Only while a destination you set up is switched on, each time a survey receives a response. Your server sends the message; your visitors' browsers never contact these services.
-* **Data sent:** Your site's name, the survey's name, the date and time, and a link to your admin responses screen. The visitor's answers are included only if you switch on "Include the answers in the message" for that destination; it is off by default.
+* **When:** Only while a destination you set up is switched on, each time a survey receives a response. Also when an administrator clicks **Send test** on a destination, which posts one sample message to it, and, for Telegram, **Detect my chat**, which asks api.telegram.org for the chats your bot has seen so the chat can be picked. Your server sends every request; your visitors' browsers never contact these services.
+* **Data sent:** Your site's name, the survey's name, the date and time, and a link to your admin responses screen. The visitor's answers are included only if you switch on "Include the answers in the message" for that destination; it is off by default. A test message carries the same fields with sample text. Detect my chat sends your bot token, which is how Telegram identifies the bot.
 * **Terms of service:** Slack https://slack.com/terms-of-service, Discord https://discord.com/terms, Telegram https://telegram.org/tos
 * **Privacy policy:** Slack https://slack.com/trust/privacy/privacy-policy, Discord https://discord.com/privacy, Telegram https://telegram.org/privacy
 
@@ -285,12 +285,12 @@ Processes the purchase when you buy Survey Form Block Pro. The buy buttons on th
 
 The JavaScript and CSS in `build/` are compiled. Their human-readable source is public, along with everything needed to build it:
 
-* **This plugin, this version:** [github.com/bPlugins/survey-form-block, tag 1.4.1](https://github.com/bPlugins/survey-form-block/tree/1.4.1) - `src/` holds the source of the block (`src/index.js`, `src/view.js`), the responses screen (`src/admin/`) and the Demo & Help screen (`src/bplugins-admin/`).
+* **This plugin, this version:** [github.com/bPlugins/survey-form-block, tag 1.4.2](https://github.com/bPlugins/survey-form-block/tree/1.4.2) - `src/` holds the source of the block (`src/index.js`, `src/view.js`), the responses screen (`src/admin/`) and the Demo & Help screen (`src/bplugins-admin/`).
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0)
 
 To build it yourself, with Node.js 18 or later:
 
-1. Clone [survey-form-block](https://github.com/bPlugins/survey-form-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C survey-form-block checkout 1.4.1` and `git -C bpl-tools checkout v<version>`.
+1. Clone [survey-form-block](https://github.com/bPlugins/survey-form-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C survey-form-block checkout 1.4.2` and `git -C bpl-tools checkout v<version>`.
 2. In the `bpl-tools` folder run `npm install --legacy-peer-deps`. Its files resolve their own imports from its `node_modules`, and one of its dependencies still names React 17 as a peer.
 3. In the `survey-form-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
 
@@ -313,6 +313,21 @@ The compiled files land in `build/`, the same files this plugin ships.
 
 
 == Changelog ==
+
+= 1.4.2 - 10 December, 2026 =
+* Fixed: Response emails and chat messages go out only for surveys that exist on the site, under the survey's own name, and the hourly email limit now applies whether every response or only the first is emailed;
+* Fixed: A response is recorded under a logged-in visitor only when it comes from a freshly loaded page, and the survey form, the editor and the admin screens each use their own security token;
+* Fixed: The survey shortcode prints the entry's survey and nothing else, and the Surveys editor no longer locks the entry to a single block;
+* Fixed: Deleting the plugin keeps surveys, responses and chat destinations while Survey Form Block Pro is installed, and deleting Pro keeps them while this plugin is installed;
+* Fixed: A required badge whose wording has an apostrophe shows that wording again;
+* Fixed: The Getting Started steps for the shortcode describe the real steps and the real shortcode, [survey-form-block id="…"];
+* Changed: Chat requests use WordPress's safe HTTP functions, and removing the plugin's tables uses a prepared query;
+* Changed: The plugin's version is a fixed number, and the "New" chips in the admin menu are gone;
+* Changed: The remaining option, transient and script names start with bpsvb. Values stored under the old names are still read, and code added to the old svb.* JavaScript hooks still runs;
+* Changed: Survey sizes and colours written as calc(), clamp(), hsl() with degrees or color-mix() are accepted;
+* Changed: Updated React Router to 7.18.7 and Immer to 11.2.14, and removed two unused packages;
+* Removed: The empty English translation files;
+* Changed: The readme lists both Discord addresses and the Send test and Detect my chat requests, and describes the Labels & Dividers panel accurately;
 
 = 1.4.1 - 8 December, 2026 =
 * Changed: Chat notifications have no limit on destinations. Every destination you switch on is sent to;
@@ -467,6 +482,9 @@ The compiled files land in `build/`, the same files this plugin ships.
 
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+* Notifications go out only for surveys that exist on the site, the shortcode prints only the survey, and deleting either the free plugin or Pro no longer removes data the other still uses;
 
 = 1.4.1 =
 * Unlimited chat destinations, and the Demo & Help screen no longer loads anything from other sites. Developer hooks are renamed to bpsvb_ (the old names still work). Fixes data removal on uninstall;

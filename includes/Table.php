@@ -25,7 +25,7 @@ if(!class_exists('BPSVB_Table')) {
             global $wpdb;
 
             $full_table_name = $wpdb->prefix . $name;
-            $current_version = get_option("{$name}_database_version", 0);
+            $current_version = self::version($name);
 
             // Loose compare: the stored option is a string, the declared version
             // may be an int or a float.
@@ -54,7 +54,7 @@ $columns
             // failed CREATE is retried on the next admin page load instead of
             // being recorded as done.
             if (self::exists($full_table_name)) {
-                update_option("{$name}_database_version", $version, false);
+                update_option(self::versionKey($name), $version, false);
             }
         }
 
@@ -87,7 +87,36 @@ $columns
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL -- custom table, prepared below.
             $wpdb->query($wpdb->prepare("DROP TABLE IF EXISTS %i", $wpdb->prefix . $name));
 
+            delete_option(self::versionKey($name));
             delete_option("{$name}_database_version");
+        }
+
+        /**
+         * The option that records a table's schema version.
+         *
+         * Before 1.4.2 it was "<table>_database_version" without the plugin's
+         * prefix; that one is still read when the new one is missing, and
+         * removed with it.
+         *
+         * @param string $name Table name without the site prefix.
+         * @return string
+         */
+        public static function versionKey($name)
+        {
+            return "bpsvb_{$name}_db_version";
+        }
+
+        /**
+         * A table's recorded schema version, from the new option or the old one.
+         *
+         * @param string $name Table name without the site prefix.
+         * @return mixed
+         */
+        public static function version($name)
+        {
+            $version = get_option(self::versionKey($name), null);
+
+            return null === $version ? get_option("{$name}_database_version", 0) : $version;
         }
     }
 }

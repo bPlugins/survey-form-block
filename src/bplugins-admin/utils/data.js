@@ -233,18 +233,19 @@ export const welcomeInfo = (adminUrl) => ({
 				steps: [
 					{
 						num: 1,
-						title: __('Add the shortcode', 'survey-form-block'),
-						body: stepHtml(__('Open any page or post, click <strong>+</strong> and search for <strong>Shortcode</strong>. Paste <code>[survey_form_block]</code> into the block.', 'survey-form-block'))
+						title: __('Create the survey', 'survey-form-block'),
+						body: stepHtml(__('Go to <strong>Survey Forms → Add New Survey</strong>. The new entry already holds a survey: add your questions on the <strong>General</strong> tab, pick a look on the <strong>Design</strong> tab, then publish it.', 'survey-form-block')),
+						link: { url: `${adminUrl}post-new.php?post_type=survey-form-block`, label: __('Add New Survey', 'survey-form-block') }
 					},
 					{
 						num: 2,
-						title: __('Build your questions', 'survey-form-block'),
-						body: stepHtml(__('Use the <strong>General</strong> tab to add fields — text, email, rating, NPS, opinion scale, slider, dropdown and more — and to reorder them.', 'survey-form-block'))
+						title: __('Copy its shortcode', 'survey-form-block'),
+						body: stepHtml(__('On <strong>Survey Forms → Surveys</strong>, click the shortcode in the <strong>ShortCode</strong> column to copy it, for example <code>[survey-form-block id="123"]</code>.', 'survey-form-block'))
 					},
 					{
 						num: 3,
-						title: __('Pick a look', 'survey-form-block'),
-						body: stepHtml(__('Open the <strong>Design</strong> tab and choose a theme. Layout, input style, buttons, motion and the progress indicator all live there.', 'survey-form-block'))
+						title: __('Paste it anywhere', 'survey-form-block'),
+						body: stepHtml(__('Open any page or post, add a <strong>Shortcode</strong> block and paste it. Every copy shows the same survey and collects into the same responses.', 'survey-form-block'))
 					},
 					{
 						num: 4,

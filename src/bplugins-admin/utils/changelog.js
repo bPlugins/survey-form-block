@@ -8,6 +8,25 @@
 
 export const changelogs = [
 	{
+		"version": "1.4.2 – 10 December 2026",
+		"type": "update",
+		"list": [
+			"<strong>Fixed:</strong> Response emails and chat messages go out only for surveys that exist on the site, under the survey's own name, and the hourly email limit now applies whether every response or only the first is emailed.",
+			"<strong>Fixed:</strong> A response is recorded under a logged-in visitor only when it comes from a freshly loaded page, and the survey form, the editor and the admin screens each use their own security token.",
+			"<strong>Fixed:</strong> The survey shortcode prints the entry's survey and nothing else, and the Surveys editor no longer locks the entry to a single block.",
+			"<strong>Fixed:</strong> Deleting the plugin keeps surveys, responses and chat destinations while Survey Form Block Pro is installed, and deleting Pro keeps them while this plugin is installed.",
+			"<strong>Fixed:</strong> A required badge whose wording has an apostrophe shows that wording again.",
+			"<strong>Fixed:</strong> The Getting Started steps for the shortcode describe the real steps and the real shortcode, [survey-form-block id=\"…\"].",
+			"<strong>Changed:</strong> Chat requests use WordPress's safe HTTP functions, and removing the plugin's tables uses a prepared query.",
+			"<strong>Changed:</strong> The plugin's version is a fixed number, and the \"New\" chips in the admin menu are gone.",
+			"<strong>Changed:</strong> The remaining option, transient and script names start with bpsvb. Values stored under the old names are still read, and code added to the old svb.* JavaScript hooks still runs.",
+			"<strong>Changed:</strong> Survey sizes and colours written as calc(), clamp(), hsl() with degrees or color-mix() are accepted.",
+			"<strong>Changed:</strong> Updated React Router to 7.18.7 and Immer to 11.2.14, and removed two unused packages.",
+			"<strong>Removed:</strong> The empty English translation files.",
+			"<strong>Changed:</strong> The readme lists both Discord addresses and the Send test and Detect my chat requests, and describes the Labels &amp; Dividers panel accurately."
+		]
+	},
+	{
 		"version": "1.4.1 – 8 December 2026",
 		"type": "update",
 		"list": [

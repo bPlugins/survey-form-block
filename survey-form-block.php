@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Survey Form Block
  * Description: Create custom survey forms easily with the Survey Form Block plugin.
- * Version: 1.4.1
+ * Version: 1.4.2
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * Plugin URI: https://wordpress.org/plugins/survey-form-block/
@@ -21,20 +21,10 @@ if (!defined('ABSPATH')) {exit;}
 // active, whichever one WordPress loads second leaves the work to the first.
 if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
     // Constant
-    define( 'BPSVB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.4.1' );
+    define( 'BPSVB_PLUGIN_VERSION', '1.4.2' );
     define( 'BPSVB_PLUGIN_FILE', __FILE__ );
     define( 'BPSVB_DIR', plugin_dir_url( __FILE__ ) );
     define( 'BPSVB_PATH', plugin_dir_path( __FILE__ ) );
-    /**
-     * assets/ holds the wordpress.org listing images (icon, banner,
-     * screenshots). Those are committed to the .org SVN assets directory and
-     * served from ps.w.org - they are NOT part of the distributed plugin, as
-     * `wp-scripts plugin-zip` only globs admin/, build/, includes/, languages/
-     * and public/. Nothing at runtime may load a file from here, or it will
-     * 404 on every real install. Kept defined because it predates that rule
-     * and may be referenced by site-level code.
-     */
-    define( 'BPSVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
     // Admin menu slugs. The Surveys post type is the plugin's top-level menu,
     // and everything else hangs off it.
     define( 'BPSVB_CPT_SLUG', 'survey-form-block' );
@@ -61,14 +51,16 @@ if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
         public function enqueueBlockAssets()
         {
 
+            // One nonce per audience: bpsvb_submit for the public form,
+            // bpsvb_columns for the editor, bpsvb_ajax for the admin screens.
             wp_localize_script('svb-survey-block-view-script', 'bpsvbData', [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce' => wp_create_nonce('bpsvb_ajax'),
+                'nonce' => wp_create_nonce('bpsvb_submit'),
             ]);
 
             wp_localize_script('svb-survey-block-editor-script', 'bpsvbData', [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce' => wp_create_nonce('bpsvb_ajax'),
+                'nonce' => wp_create_nonce('bpsvb_columns'),
             ]);
         }
 

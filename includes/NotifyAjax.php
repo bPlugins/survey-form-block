@@ -53,7 +53,7 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
          */
         private function gateOutbound()
         {
-            $key = 'svb_notify_out_' . get_current_user_id();
+            $key = 'bpsvb_notify_out_' . get_current_user_id();
             $used = (int) get_transient($key);
 
             if ($used >= self::OUTBOUND_LIMIT) {
@@ -216,7 +216,7 @@ if (!class_exists('BPSVB_Notify_Ajax')) {
                 wp_send_json_error($allowed->get_error_message());
             }
 
-            $response = wp_remote_get($url, ['timeout' => 8, 'redirection' => 0]);
+            $response = wp_safe_remote_get($url, ['timeout' => 8, 'redirection' => 0]);
 
             if (is_wp_error($response)) {
                 wp_send_json_error($response->get_error_message());

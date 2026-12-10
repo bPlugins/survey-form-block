@@ -4,11 +4,14 @@
  * (includes/Options.php).
  */
 
+require_once dirname(__DIR__, 2) . '/includes/SchemaIndex.php';
 require_once dirname(__DIR__, 2) . '/includes/Notifications.php';
 
 // When to send.
 svb_assert_same('first: sends for a first response', BPSVB_Notifications::shouldSend('first', true, 0, 30), true);
 svb_assert_same('first: silent for later responses', BPSVB_Notifications::shouldSend('first', false, 0, 30), false);
+svb_assert_same('first: stops at the hourly cap too', BPSVB_Notifications::shouldSend('first', true, 30, 30), false);
+svb_assert_same('first: a cap of 0 means no cap', BPSVB_Notifications::shouldSend('first', true, 500, 0), true);
 svb_assert_same('each: sends under the hourly cap', BPSVB_Notifications::shouldSend('each', false, 29, 30), true);
 svb_assert_same('each: stops at the hourly cap', BPSVB_Notifications::shouldSend('each', false, 30, 30), false);
 svb_assert_same('each: a cap of 0 means no cap', BPSVB_Notifications::shouldSend('each', false, 500, 0), true);
@@ -97,10 +100,25 @@ class SVB_Count_WPDB
     public $prefix = 'wp_';
     public $count = 1;
 
-    public function prepare($query, ...$args) { return $query; }
+    /** Surveys the site holds: form id => the post holding it. */
+    public $surveys = ['f-1' => 7, 'f-2' => 8];
+
+    /** @var array Arguments of the last prepare() call. */
+    private $args = [];
+
+    public function prepare($query, ...$args)
+    {
+        $this->args = $args;
+
+        return $query;
+    }
 
     public function get_var($query)
     {
+        if (false !== strpos($query, 'SELECT post_id')) {
+            return $this->surveys[$this->args[1] ?? ''] ?? null;
+        }
+
         return false !== strpos($query, 'COUNT(*)') ? $this->count : json_encode(['nps' => 'How likely?']);
     }
 }
@@ -135,3 +153,13 @@ $GLOBALS['svb_options']['bpsvb_options'] = ['notify_mode' => 'off'];
 $GLOBALS['wpdb']->count = 1;
 $notifier->onSubmission(99, 'f-2', ['nps' => 1], 'Other');
 svb_assert_same('off sends nothing', count($GLOBALS['svb_mail']), 0);
+
+// A survey id nobody created (the request is public): stored, but nothing sent.
+$GLOBALS['svb_mail'] = [];
+$GLOBALS['svb_transients'] = [];
+$GLOBALS['svb_options']['bpsvb_options'] = ['notify_mode' => 'each', 'notify_email' => 'team@example.com'];
+$GLOBALS['wpdb']->count = 1;
+$notifier->onSubmission(100, 'made-up-id', ['nps' => 1], 'Attacker name');
+svb_assert_same('an unknown survey sends no email', count($GLOBALS['svb_mail']), 0);
+$notifier->onSubmission(101, 'f-1', ['nps' => 1], 'Customer NPS');
+svb_assert_same('a known survey still does', count($GLOBALS['svb_mail']), 1);

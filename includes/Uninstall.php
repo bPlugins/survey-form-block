@@ -18,6 +18,30 @@ if (!class_exists('BPSVB_Uninstall')) {
         const TABLES = ['svb_data', 'svb_columns', 'svb_notify_log'];
 
         /**
+         * Whether another copy of the plugin is installed: the free plugin when
+         * Pro is being deleted, or Pro when the free plugin is. Both use the
+         * same surveys, responses, tables and chat destinations, so nothing is
+         * removed while the other is still there.
+         *
+         * @param string $self Plugin folder being deleted, e.g. "survey-form-block".
+         * @return bool
+         */
+        public static function otherCopyInstalled($self)
+        {
+            if (!function_exists('get_plugins')) {
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
+            }
+
+            foreach (get_plugins() as $file => $data) {
+                if ('survey-form-block' === ($data['TextDomain'] ?? '') && dirname($file) !== $self) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /**
          * Removes everything the plugin stored, if the site owner asked for it.
          *
          * Off unless explicitly switched on: responses are the site owner's
@@ -91,11 +115,12 @@ if (!class_exists('BPSVB_Uninstall')) {
             global $wpdb;
 
             foreach (self::TABLES as $table) {
-                // Built from the site's own prefix, never from user input.
-                $wpdb->query('DROP TABLE IF EXISTS `' . $wpdb->prefix . $table . '`'); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removing the plugin's own tables on request.
+                $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $wpdb->prefix . $table));
 
                 // The per-table schema version goes with its table. Left behind,
                 // it told a later reinstall the table was already current.
+                delete_option('bpsvb_' . $table . '_db_version');
                 delete_option($table . '_database_version');
             }
         }
@@ -126,7 +151,9 @@ if (!class_exists('BPSVB_Uninstall')) {
         {
             delete_option(BPSVB_Options::KEY);
             delete_option('bpsvb_db_version'); // Schema version, so a reinstall rebuilds.
-            delete_option('svb_data_generation'); // The responses cache counter.
+            // The responses cache counter, under its name since 1.4.2 and before.
+            delete_option('bpsvb_data_generation');
+            delete_option('svb_data_generation');
 
             // This hour's email and chat counts, under their names since 1.4.1 and before.
             foreach (['bpsvb_notify_hour', 'bpsvb_notify_chat_hour', 'svb_notify_hour', 'svb_notify_chat_hour'] as $transient) {

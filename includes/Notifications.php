@@ -45,7 +45,9 @@ if (!class_exists('BPSVB_Notifications')) {
             $options = BPSVB_Options::getOptions();
             $mode = $options['notify_mode'];
 
-            if ('off' === $mode) {
+            // Nothing goes out for a survey the site does not hold: the id came
+            // from a public form, and anyone can make one up.
+            if ('off' === $mode || !BPSVB_Schema_Index::isKnown($form_id)) {
                 return;
             }
 
@@ -53,7 +55,7 @@ if (!class_exists('BPSVB_Notifications')) {
             $sentThisHour = (int) get_transient(self::HOUR_KEY);
 
             /**
-             * Most response emails sent per hour when every response is emailed.
+             * Most response emails sent per hour, in either mode.
              *
              * @param int $cap
              */
@@ -105,17 +107,19 @@ if (!class_exists('BPSVB_Notifications')) {
          * @param string $mode         'first', 'each' or 'off'.
          * @param bool   $isFirst      Whether it is the survey's first response.
          * @param int    $sentThisHour Emails already sent this hour.
-         * @param int    $cap          Hourly cap for 'each' (0 = no cap).
+         * @param int    $cap          Hourly cap, in either mode (0 = no cap).
          * @return bool
          */
         public static function shouldSend($mode, $isFirst, $sentThisHour, $cap)
         {
+            $underCap = $cap <= 0 || $sentThisHour < $cap;
+
             if ('first' === $mode) {
-                return (bool) $isFirst;
+                return $isFirst && $underCap;
             }
 
             if ('each' === $mode) {
-                return $cap <= 0 || $sentThisHour < $cap;
+                return $underCap;
             }
 
             return false;

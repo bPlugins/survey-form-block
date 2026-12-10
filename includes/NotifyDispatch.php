@@ -79,7 +79,9 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
         {
             $destinations = BPSVB_Notify_Destinations::active();
 
-            if (!$destinations) {
+            // Nothing goes out for a survey the site does not hold: the id came
+            // from a public form, and anyone can make one up.
+            if (!$destinations || !BPSVB_Schema_Index::isKnown($form_id)) {
                 return;
             }
 
@@ -291,7 +293,7 @@ if (!class_exists('BPSVB_Notify_Dispatch')) {
                 return [0, '', $allowed->get_error_message()];
             }
 
-            $response = wp_remote_post($endpoint, [
+            $response = wp_safe_remote_post($endpoint, [
                 'timeout' => 8,
                 // Never follow a redirect: it is the one way a permitted host
                 // could hand the request on to somewhere that is not permitted.

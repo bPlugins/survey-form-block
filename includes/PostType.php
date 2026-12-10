@@ -70,11 +70,10 @@ if (!class_exists('BPSVB_Post_Type')) {
                     'show_in_menu'       => true,
                     'menu_position'      => 6,
                     'menu_icon'          => 'data:image/svg+xml;base64,' . base64_encode(self::icon()),
-                    // One survey per entry, and it cannot be removed or joined
-                    // by other blocks, so the shortcode always has exactly one
-                    // thing to print.
+                    // A new entry starts with a survey. Nothing is locked: any
+                    // block can be added, and the shortcode prints the entry's
+                    // first survey (BPSVB_Shortcode).
                     'template'           => [[self::BLOCK]],
-                    'template_lock'      => 'all',
                 ]
             );
         }

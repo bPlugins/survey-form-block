@@ -19,3 +19,7 @@ license.txt
 .env
 languages/*-js.pot
 languages/*-js-bundles.json
+
+# Operating-system clutter; bundle.mjs never ships it either.
+.DS_Store
+Thumbs.db

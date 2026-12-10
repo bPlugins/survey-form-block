@@ -320,6 +320,65 @@ if (!class_exists('BPSVB_Schema_Index')) {
         }
 
         /**
+         * Whether a survey with this id exists on the site: a post holding it
+         * has been saved and indexed.
+         *
+         * A response to an id nobody created is still stored, but nothing is
+         * sent on its behalf - the id, like everything else in the request,
+         * came from a public form.
+         *
+         * @param string $form_id
+         * @return bool
+         */
+        public static function isKnown($form_id)
+        {
+            return '' !== (string) $form_id && 0 !== self::postId($form_id);
+        }
+
+        /**
+         * The author of the post that holds a survey, or 0 when none does.
+         *
+         * @param string $form_id
+         * @return int
+         */
+        public static function owner($form_id)
+        {
+            $post = get_post(self::postId($form_id));
+
+            return $post instanceof WP_Post ? (int) $post->post_author : 0;
+        }
+
+        /**
+         * The id of the post that holds a survey, or 0.
+         *
+         * @param string $form_id
+         * @return int
+         */
+        private static function postId($form_id)
+        {
+            static $cache = [];
+
+            $form_id = (string) $form_id;
+
+            if ('' === $form_id) {
+                return 0;
+            }
+
+            if (!array_key_exists($form_id, $cache)) {
+                global $wpdb;
+
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table, prepared, cached for the request.
+                $cache[$form_id] = (int) $wpdb->get_var($wpdb->prepare(
+                    'SELECT post_id FROM %i WHERE form_id = %s LIMIT 1',
+                    $wpdb->prefix . 'svb_columns',
+                    $form_id
+                ));
+            }
+
+            return $cache[$form_id];
+        }
+
+        /**
          * The survey's own title and description, read from the saved block.
          *
          * Notifications need these, and they deliberately are not taken from
@@ -328,7 +387,7 @@ if (!class_exists('BPSVB_Schema_Index')) {
          * actually wrote, so it is read back from there instead.
          *
          * Falls back to an empty result for a survey whose holding post is not
-         * indexed yet; the caller keeps using the submitted name in that case.
+         * indexed yet; such a survey sends no notifications (isKnown()).
          *
          * @param string $form_id
          * @return array{title: string, description: string}

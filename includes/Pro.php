@@ -81,7 +81,7 @@ if ( ! class_exists( 'BPSVB_Pro' ) ) {
 
 			wp_add_inline_script(
 				self::EDITOR_SCRIPT,
-				sprintf( 'var svbPricingUrl = %s;', wp_json_encode( self::pricingUrl() ) ),
+				sprintf( 'var bpsvbPricingUrl = %s;', wp_json_encode( self::pricingUrl() ) ),
 				'before'
 			);
 		}

@@ -80,18 +80,20 @@
     }
 
     if ( isset( $attributes['design'] ) && is_array( $attributes['design'] ) ) {
-        $svb_text = [
-            'button'  => isset( $attributes['design']['button']['label'] ) ? $attributes['design']['button']['label'] : null,
-            'success' => isset( $attributes['design']['success']['title'] ) ? $attributes['design']['success']['title'] : null,
-        ];
+        // The design attribute's text fields, which the visitor reads: the
+        // submit button's label, the success title and the required badge.
+        $svb_text = [];
+
+        foreach ( [ [ 'button', 'label' ], [ 'success', 'title' ], [ 'label', 'requiredText' ] ] as $svb_path ) {
+            if ( isset( $attributes['design'][ $svb_path[0] ][ $svb_path[1] ] ) ) {
+                $svb_text[] = [ $svb_path, $attributes['design'][ $svb_path[0] ][ $svb_path[1] ] ];
+            }
+        }
 
         $attributes['design'] = $svb_css( $attributes['design'] );
 
-        if ( null !== $svb_text['button'] ) {
-            $attributes['design']['button']['label'] = $svb_text['button'];
-        }
-        if ( null !== $svb_text['success'] ) {
-            $attributes['design']['success']['title'] = $svb_text['success'];
+        foreach ( $svb_text as $svb_kept ) {
+            $attributes['design'][ $svb_kept[0][0] ][ $svb_kept[0][1] ] = $svb_kept[1];
         }
     }
 

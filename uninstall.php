@@ -25,7 +25,11 @@ if ( ! defined( 'BPSVB_CPT_SLUG' ) ) {
 
 require_once BPSVB_PATH . 'includes/Uninstall.php';
 
-BPSVB_Uninstall::run();
+// Survey Form Block Pro, if it is installed in any folder, uses the same
+// surveys, responses, tables and chat destinations: they stay while it is there.
+if ( ! BPSVB_Uninstall::otherCopyInstalled( dirname( plugin_basename( __FILE__ ) ) ) ) {
+	BPSVB_Uninstall::run();
+}
 
 // Left by the opt-in screen of earlier versions (Freemius Lite), whatever the
 // setting above. fs_lite_accounts is shared by every bPlugins plugin that used

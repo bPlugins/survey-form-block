@@ -157,14 +157,17 @@ if(!class_exists('BPSVB_Ajax')) {
             // It is still verified when present (a valid one marks a request as
             // coming from a freshly rendered page); abuse is handled by the rate
             // limit below, which keeps working no matter how the page is cached.
+            // The survey's own nonce. A page cached before 1.4.2 still carries
+            // the shared bpsvb_ajax one, which is accepted for one more release.
             $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-            $isFresh = '' !== $nonce && false !== wp_verify_nonce($nonce, 'bpsvb_ajax');
+            $isFresh = '' !== $nonce && (false !== wp_verify_nonce($nonce, 'bpsvb_submit') || false !== wp_verify_nonce($nonce, 'bpsvb_ajax'));
 
             // Was `!isset(...) && ... == ''`, which short-circuited on a form_id
             // that was present but empty, letting unattributable rows through.
+            // The column holds 50 characters; a block never makes a longer id.
             $form_id = isset($_POST['form_id']) ? sanitize_text_field(wp_unslash($_POST['form_id'])) : '';
 
-            if ('' === $form_id) {
+            if ('' === $form_id || strlen($form_id) > 50) {
                 wp_send_json_error('form_id not found');
             }
 
@@ -219,11 +222,26 @@ if(!class_exists('BPSVB_Ajax')) {
                 }
             }
 
+            // The survey's name and owner come from the post that holds it, not
+            // from the request. A survey the site does not know (never saved
+            // since 1.2.0, or an id nobody created) keeps the submitted name for
+            // the Survey List, but sends no notifications (see isKnown()).
+            $known = BPSVB_Schema_Index::isKnown($form_id);
+            $title = $known ? BPSVB_Schema_Index::details($form_id)['title'] : '';
+
+            if ('' === $title) {
+                $title = isset($_POST['form_name']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['form_name'])), 0, 200) : '';
+            }
+
             $data = [
                 'data' => $payload,
                 'form_id' => $form_id,
-                'form_creator_id' => isset($_POST['form_creator_id']) ? absint(wp_unslash($_POST['form_creator_id'])) : 0,
-                'form_name' => isset($_POST['form_name']) ? sanitize_text_field(wp_unslash($_POST['form_name'])) : '',
+                'form_creator_id' => $known ? BPSVB_Schema_Index::owner($form_id) : 0,
+                'form_name' => $title,
+                // Only a freshly rendered page proves the visitor meant to answer
+                // as themselves; a cross-site post must not be filed under the
+                // logged-in user it rides on.
+                'user_id' => $isFresh ? get_current_user_id() : 0,
             ];
 
             $model = new BPSVB_Survey_Data_Model();
@@ -309,7 +327,8 @@ if(!class_exists('BPSVB_Ajax')) {
         {
             $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
 
-            if (!wp_verify_nonce($nonce, 'bpsvb_ajax')) {
+            // The editor's own nonce, not the one the public form carries.
+            if (!wp_verify_nonce($nonce, 'bpsvb_columns')) {
                 wp_send_json_error('validation failed');
             }
 
@@ -418,7 +437,7 @@ if(!class_exists('BPSVB_Ajax')) {
                 return true;
             }
 
-            $key = 'svb_rl_' . md5($ip);
+            $key = 'bpsvb_rl_' . md5($ip);
             $hits = (int) get_transient($key);
 
             if ($hits >= $max) {

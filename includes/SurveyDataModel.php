@@ -30,7 +30,10 @@ if(!class_exists('BPSVB_Survey_Data_Model')) {
          * the responses can version its key on it for the price of no query at
          * all. Named after the responses table it counts, and kept with it.
          */
-        const GENERATION = 'svb_data_generation';
+        const GENERATION = 'bpsvb_data_generation';
+
+        /** The counter's name before 1.4.2, read until the new one exists. */
+        const LEGACY_GENERATION = 'svb_data_generation';
 
         public function __construct()
         {
@@ -51,7 +54,9 @@ if(!class_exists('BPSVB_Survey_Data_Model')) {
          */
         public static function generation()
         {
-            return (int) get_option(self::GENERATION, 0);
+            $generation = get_option(self::GENERATION, null);
+
+            return (int) (null === $generation ? get_option(self::LEGACY_GENERATION, 0) : $generation);
         }
 
         /**
@@ -80,7 +85,11 @@ if(!class_exists('BPSVB_Survey_Data_Model')) {
             global $wpdb;
 
             $data['created_at'] = wp_date('Y-m-d H:i:s', current_time('U'));
-            $data['user_id'] = get_current_user_id();
+
+            // The public submit endpoint passes it, 0 unless the page was fresh.
+            if (!array_key_exists('user_id', $data)) {
+                $data['user_id'] = get_current_user_id();
+            }
 
             $wpdb->insert($this->table_name, $data); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
 

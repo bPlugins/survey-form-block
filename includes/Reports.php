@@ -76,7 +76,7 @@ if (!class_exists('BPSVB_Reports')) {
             // response is deleted or edited in place - so the Summary went on
             // showing a response the Responses tab had already dropped, and the
             // two screens openly disagreed for five minutes.
-            $key = 'svb_sum_' . md5($form_id . '|' . self::watermark() . '|' . wp_json_encode($schema));
+            $key = 'bpsvb_sum_' . md5($form_id . '|' . self::watermark() . '|' . wp_json_encode($schema));
 
             // Refresh means refresh. Reading the cache here would make the
             // button a no-op for up to five minutes, which is worse than not

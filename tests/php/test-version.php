@@ -22,7 +22,8 @@ $version = $header[1] ?? '';
 
 svb_assert_same('the plugin header declares a version', '' !== $version, true);
 
-preg_match("/define\(\s*'BPSVB_PLUGIN_VERSION'[\s\S]*?:\s*'([0-9.]+)'\s*\)/", $main, $constant);
+// A plain string since 1.4.2 (it used to switch to time() on localhost).
+preg_match("/define\(\s*'BPSVB_PLUGIN_VERSION',\s*'([0-9.]+)'\s*\)/", $main, $constant);
 svb_assert_same(
     'BPSVB_PLUGIN_VERSION matches the header, so assets get a fresh ?ver on upgrade',
     $constant[1] ?? '(not found)',

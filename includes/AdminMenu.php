@@ -13,11 +13,6 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
         {
             add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
             add_action('admin_menu', [$this, 'adminMenu']);
-            // Late: the post type's own submenu items are registered by
-            // wp-admin/menu.php before this action fires, so they are already
-            // in $submenu by the time this runs.
-            add_action('admin_menu', [$this, 'badgeNewMenuItems'], 100);
-            add_action('admin_enqueue_scripts', [$this, 'menuBadgeStyle']);
             add_action('admin_enqueue_scripts', [$this, 'noticeScript']);
             add_action('admin_notices', [$this, 'adminNotice']);
             add_action('wp_ajax_' . self::NOTICE_ACTION, [$this, 'dismissNotice']);
@@ -130,63 +125,6 @@ if(!class_exists('BPSVB_ADMIN_MENU')) {
                 BPSVB_DASHBOARD_SLUG,
                 [$this, 'dashboardPage']
             );
-        }
-
-        /**
-         * Flags recently added screens with a small "New" chip in the admin menu.
-         *
-         * Patches $submenu rather than the post type's add_new label: that label
-         * also draws the "Add New" button on the survey list table, where a chip
-         * has no business appearing. Core echoes the menu title unescaped, which
-         * is the same mechanism its own update-count bubbles rely on, so the
-         * translated text is escaped here and only the span is raw.
-         */
-        public function badgeNewMenuItems()
-        {
-            global $submenu;
-
-            if ( empty( $submenu[ BPSVB_MENU_PARENT ] ) ) {
-                return;
-            }
-
-            $targets = [
-                'post-new.php?post_type=' . BPSVB_CPT_SLUG, // Add New Survey
-                BPSVB_DASHBOARD_SLUG,                   // Demo & Help
-            ];
-
-            $badge = ' <span class="svbMenuBadge">' . esc_html__( 'New', 'survey-form-block' ) . '</span>';
-
-            foreach ( $submenu[ BPSVB_MENU_PARENT ] as $i => $item ) {
-                // $item[0] is the menu title, $item[2] the slug.
-                if ( ! isset( $item[0], $item[2] ) || ! in_array( $item[2], $targets, true ) ) {
-                    continue;
-                }
-
-                // admin_menu can fire more than once on some screens.
-                if ( false !== strpos( $item[0], 'svbMenuBadge' ) ) {
-                    continue;
-                }
-
-                $submenu[ BPSVB_MENU_PARENT ][ $i ][0] = $item[0] . $badge;
-            }
-        }
-
-        /**
-         * The chip is in the admin menu, which is on every screen, so this is a
-         * few inline rules on a handle of their own rather than a stylesheet
-         * request on every page load. Every rule is scoped to the chip.
-         */
-        public function menuBadgeStyle()
-        {
-            // Floated like core's own count bubbles: the submenu gives 136px of
-            // content width and "Add New Survey" needs most of it. On the current
-            // and hovered rows the chip inverts, to stay legible on the accent.
-            $css = '#adminmenu .svbMenuBadge{float:right;margin:1px 0 0 4px;padding:0 5px;border-radius:8px;background:#6155F5;color:#fff;font-size:8px;font-weight:700;line-height:16px;letter-spacing:.4px;text-transform:uppercase}'
-                . '#adminmenu .current .svbMenuBadge,#adminmenu a:hover .svbMenuBadge,#adminmenu a:focus .svbMenuBadge{background:#fff;color:#3c2fd4}';
-
-            wp_register_style('bpsvb-menu-badge', false, [], BPSVB_PLUGIN_VERSION);
-            wp_enqueue_style('bpsvb-menu-badge');
-            wp_add_inline_style('bpsvb-menu-badge', $css);
         }
 
         /**

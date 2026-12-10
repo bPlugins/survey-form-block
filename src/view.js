@@ -1,3 +1,5 @@
+// First: hooks under the old names reach the new ones (utils/legacyHooks.js).
+import './utils/legacyHooks';
 import { useState } from 'react';
 import { createRoot } from 'react-dom';
 import domReady from '@wordpress/dom-ready';

@@ -14,8 +14,6 @@
 
 import { applyFilters } from '@wordpress/hooks';
 
-/* global svbPricingUrl */
-
 /** Prefix of this plugin's filters: `bpsvb.pro.active`, `bpsvb.editor.<slot>`, ... */
 export const NS = 'bpsvb';
 
@@ -23,14 +21,10 @@ export const hasPro = () => Boolean(applyFilters(`${NS}.pro.active`, false));
 
 export const PRICING_URL = 'https://bplugins.com/products/survey-form-block';
 
-export const getPricingUrl = () => {
-	try {
-		if ('undefined' !== typeof svbPricingUrl && svbPricingUrl) {
-			return svbPricingUrl;
-		}
-	} catch (e) {
-		// Fall through to the public product page.
-	}
-
-	return window?.svbPricingUrl || PRICING_URL;
-};
+/**
+ * Where the Pro plans are: the dashboard's Pricing tab, printed by PHP as
+ * bpsvbPricingUrl (svbPricingUrl before 1.4.2), or the public product page.
+ *
+ * @return {string} URL.
+ */
+export const getPricingUrl = () => window?.bpsvbPricingUrl || window?.svbPricingUrl || PRICING_URL;

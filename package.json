@@ -1,6 +1,6 @@
 {
   "name": "survey-form-block",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Description of survey block.",
   "license": "GPL-2.0-or-later",
   "main": "build/index.js",
@@ -30,10 +30,8 @@
     "bundle": "npm run bpl:check && npm run clean:cache && npm run build && npm run i18n && npm run bpl:stamp && npm run zip"
   },
   "dependencies": {
-    "immer": "^9.0.17",
-    "install": "^0.13.0",
-    "react-router-dom": "^7.9.3",
-    "uuidv4": "^6.2.13"
+    "immer": "^11.2.14",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@wordpress/babel-plugin-makepot": "6.57.0",
