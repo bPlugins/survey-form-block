@@ -22,9 +22,9 @@
     "test:unit": "wp-scripts test-unit-js",
     "test:php": "php tests/php/run.php",
     "test": "wp-scripts test-unit-js src && php tests/php/run.php",
-    "clean:cache": "rm -rf node_modules/.cache/babel-loader languages/survey-form-block-js.pot languages/survey-form-block-js-bundles.json",
-    "bpl:check": "bash ../bpl-tools/bin/source-ref.sh check",
-    "bpl:stamp": "bash ../bpl-tools/bin/source-ref.sh stamp",
+    "clean:cache": "node scripts/clean-cache.mjs",
+    "bpl:check": "node scripts/bpl-source-ref.mjs check",
+    "bpl:stamp": "node scripts/bpl-source-ref.mjs stamp",
     "i18n": "node scripts/i18n.mjs",
     "zip": "node scripts/bundle.mjs",
     "bundle": "npm run bpl:check && npm run clean:cache && npm run build && npm run i18n && npm run bpl:stamp && npm run zip"

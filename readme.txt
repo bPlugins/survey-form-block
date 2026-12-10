@@ -345,6 +345,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Fixed: Deleting the plugin with "Delete data on uninstall" switched on now removes everything it stored. Previously the cleanup did not run at all, and a later reinstall could believe its database tables still existed. Missing tables are now created again even when the stored schema version says they are current;
 * Fixed: The survey shortcode escapes what it prints;
 * Fixed: The plugin's scripts and data load only on its own admin screens instead of on every admin page;
+* Fixed: A copy of the plugin without its compiled files, such as GitHub's source download, shows a notice saying how to get the built plugin instead of a PHP notice on every page;
 
 = 1.4.0 - 24 November, 2026 =
 * New: RSVP questions, for surveys that are really invitations. Pick "RSVP (Going / Not going / Maybe)" as a question type and visitors answer in one tap. You can rename the three answers or drop Maybe entirely; what gets stored stays the same either way, so renaming an answer or translating your site never splits the count;

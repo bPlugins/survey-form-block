@@ -54,6 +54,7 @@ if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
         {
             add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
             add_action( 'init', [$this, 'onInit'] );
+            add_action( 'admin_notices', [$this, 'missingBuildNotice'] );
             add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [$this, 'pluginActionLinks'] );
         }
 
@@ -72,6 +73,15 @@ if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
         }
 
         public function onInit() {
+            // Without build/ - a copy of the source that was never built, such
+            // as GitHub's "Source code" download - there is no block to
+            // register: WordPress would take the missing folder's path for a
+            // block name and log a notice on every request.
+            // missingBuildNotice() says what to do instead.
+            if ( ! file_exists( BPSVB_PATH . 'build/block.json' ) ) {
+                return;
+            }
+
             register_block_type( __DIR__ . '/build' );
 
             // Core registers the block.json scripts' translations without a
@@ -96,6 +106,29 @@ if ( ! defined( 'BPSVB_PLUGIN_VERSION' ) ) {
                     'before'
                 );
             }
+        }
+
+        /**
+         * Says so when the compiled files are missing, on the Plugins screen
+         * and the plugin's own screens, to people who can install plugins.
+         *
+         * @return void
+         */
+        public function missingBuildNotice() {
+            if ( file_exists( BPSVB_PATH . 'build/block.json' ) || ! current_user_can( 'install_plugins' ) ) {
+                return;
+            }
+
+            $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+            if ( ! $screen || ( 'plugins' !== $screen->base && BPSVB_CPT_SLUG !== $screen->post_type && false === strpos( (string) $screen->id, BPSVB_DASHBOARD_SLUG ) ) ) {
+                return;
+            }
+
+            printf(
+                '<div class="notice notice-error"><p>%s</p></div>',
+                esc_html__( 'Survey Form Block is missing its compiled files (the build folder), so the survey block and its screens cannot load. Install the plugin from its release zip, or run npm install and npm run build in its folder.', 'survey-form-block' )
+            );
         }
 
         /**

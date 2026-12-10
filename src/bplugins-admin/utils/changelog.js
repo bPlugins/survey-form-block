@@ -25,7 +25,8 @@ export const changelogs = [
 			"<strong>Removed:</strong> The Black Friday banner and the plugin-row link that came with it.",
 			"<strong>Fixed:</strong> Deleting the plugin with \"Delete data on uninstall\" switched on now removes everything it stored. Previously the cleanup did not run at all, and a later reinstall could believe its database tables still existed. Missing tables are now created again even when the stored schema version says they are current.",
 			"<strong>Fixed:</strong> The survey shortcode escapes what it prints.",
-			"<strong>Fixed:</strong> The plugin's scripts and data load only on its own admin screens instead of on every admin page."
+			"<strong>Fixed:</strong> The plugin's scripts and data load only on its own admin screens instead of on every admin page.",
+			"<strong>Fixed:</strong> A copy of the plugin without its compiled files, such as GitHub's source download, shows a notice saying how to get the built plugin instead of a PHP notice on every page."
 		]
 	},
 	{

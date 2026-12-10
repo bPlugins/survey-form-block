@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T08:42:59+00:00\n"
+"POT-Creation-Date: 2026-12-09T10:08:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: survey-form-block\n"
@@ -508,11 +508,15 @@ msgstr ""
 msgid "That response is too long to save. Please shorten your longest answers and try again."
 msgstr ""
 
-#: survey-form-block.php:111
+#: survey-form-block.php:130
+msgid "Survey Form Block is missing its compiled files (the build folder), so the survey block and its screens cannot load. Install the plugin from its release zip, or run npm install and npm run build in its folder."
+msgstr ""
+
+#: survey-form-block.php:144
 msgid "Help & Demos"
 msgstr ""
 
-#: survey-form-block.php:118
+#: survey-form-block.php:151
 msgid "Go Pro"
 msgstr ""
 
